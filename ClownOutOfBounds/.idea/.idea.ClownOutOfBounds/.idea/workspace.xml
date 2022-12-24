@@ -5,17 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5297754a-6dbf-404f-b1e1-c695053c302d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/indexLayout.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/projectSettingsUpdater.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/ClownMaterial.physicMaterial" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/ClownMaterial.physicMaterial.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scenes/Clown.unity" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scenes/Clown.unity.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/BasketCollider.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/BasketCollider.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/NewScene.unity" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/NewScene.unity.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Stabilizers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Stabilizers.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Clown.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Clown.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/default-2021.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/default-2021.dwlt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -88,7 +78,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1671799235050</updated>
-      <workItem from="1671799257506" duration="10165000" />
+      <workItem from="1671799257506" duration="11028000" />
     </task>
     <servers />
   </component>
