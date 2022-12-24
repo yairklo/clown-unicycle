@@ -3725,7 +3725,52 @@ MonoBehaviour:
   minForceMagnitude: 2
   curve:
     serializedVersion: 2
-    m_Curve: []
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.009803612
+      value: 0.16921031
+      inSlope: 9.236683
+      outSlope: 9.236683
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.09133146
+    - serializedVersion: 3
+      time: 0.07302071
+      value: 0.5693234
+      inSlope: 2.8394377
+      outSlope: 2.8394377
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.68977076
+      outWeight: 0.019753434
+    - serializedVersion: 3
+      time: 0.188564
+      value: 0.76802415
+      inSlope: 1.0053427
+      outSlope: 1.0053427
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
