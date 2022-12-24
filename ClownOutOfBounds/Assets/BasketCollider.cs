@@ -13,7 +13,7 @@ public class BasketCollider : MonoBehaviour
         _edgeCollider2D.SetPoints(DrawCollider(100));
     }
     
-    List<Vector2> DrawCollider(int steps, float radius = 0.5f, float height = 1)
+    List<Vector2> DrawCollider(int steps, float radius = 0.5f, float height = 5)
     {
         List<Vector2> lst = new List<Vector2>();
         //left boundary
