@@ -16,12 +16,12 @@ public class AddForceTest : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.RightArrow))
         {
-            _rigidbody2D.AddForce(Vector2.right * 100);
+            _rigidbody2D.AddForce(Vector2.right * 300);
         }
 
         if (Input.GetKey(KeyCode.LeftArrow))
         {
-            _rigidbody2D.AddForce(Vector2.left * 100);           
+            _rigidbody2D.AddForce(Vector2.left * 300);           
         }
     }
 }
