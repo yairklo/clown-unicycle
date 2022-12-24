@@ -12,13 +12,10 @@ public class Stabilizers : MonoBehaviour
 
     
     
-    
-    
-    [SerializeField] private Transform clownPosition;
     [SerializeField] private PointEffector2D stabilizer;
     [SerializeField] private float maxForceMagnitude = 30;
     [SerializeField] private float minForceMagnitude = 0;
-    private float _clownMaxRotation = Mathf.PI / 2;
+    private const float ClownMaxRotation = Mathf.PI / 2;
     [SerializeField] private AnimationCurve curve; 
 
     // Start is called before the first frame update
@@ -52,29 +49,21 @@ public class Stabilizers : MonoBehaviour
             stabilizer.transform.localPosition = Vector3.left;
         }
     }
-
-
+    
 
     private float GetBasketRotation()
     {
         var wheelHeight = wheelCenter.position.y;
-        return _clownMaxRotation - Mathf.Asin((Math.Max(basketCenter.position.y, wheelHeight) - wheelHeight) / _disFromWheel);
+        return ClownMaxRotation - Mathf.Asin((Math.Max(basketCenter.position.y, wheelHeight) - wheelHeight) / _disFromWheel);
     }
-
-    /*private float GetClownRotation() // rotation of clown in RADS, absolute value
-    {
-        float angle = (360 + clownPosition.rotation.eulerAngles.z)% 360;
-        angle = angle >= 180 ? angle - 360 : angle;
-        return MathF.Min(Math.Abs(clownPosition.rotation.eulerAngles.z), _clownMaxRotation);
-    }*/
 
     private float reg()  // function is f(x) = [1 - e^(x/90)] / (1-e) where x = getClownRotation()
     {
-        return -minForceMagnitude - maxForceMagnitude * (1 - Mathf.Exp(GetBasketRotation() / _clownMaxRotation)) / (1 - Mathf.Exp(1));
+        return -minForceMagnitude - maxForceMagnitude * (1 - Mathf.Exp(GetBasketRotation() / ClownMaxRotation)) / (1 - Mathf.Exp(1));
     }
 
     private float reg2()  // function is f(x) = [1 - e^(x/90)] / (1-e) where x = getClownRotation()
     {
-        return -minForceMagnitude - maxForceMagnitude * curve.Evaluate(GetBasketRotation()/_clownMaxRotation);
+        return -minForceMagnitude - maxForceMagnitude * curve.Evaluate(GetBasketRotation()/ClownMaxRotation);
     }
 }

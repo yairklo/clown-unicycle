@@ -2,9 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AddForceTest : MonoBehaviour
+public class WheelControl : MonoBehaviour
 {
     private Rigidbody2D _rigidbody2D;
+    private float _speed = 300;
     // Start is called before the first frame update
     void Start()
     {
@@ -16,12 +17,12 @@ public class AddForceTest : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.RightArrow))
         {
-            _rigidbody2D.AddForce(Vector2.right * 150);
+            _rigidbody2D.AddForce(Vector2.right * _speed);
         }
 
         if (Input.GetKey(KeyCode.LeftArrow))
         {
-            _rigidbody2D.AddForce(Vector2.left * 150);           
+            _rigidbody2D.AddForce(Vector2.left * _speed);           
         }
     }
 }
