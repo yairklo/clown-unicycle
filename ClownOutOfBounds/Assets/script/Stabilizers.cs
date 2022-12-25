@@ -15,7 +15,7 @@ public class Stabilizers : MonoBehaviour
     [SerializeField] private PointEffector2D stabilizer;
     [SerializeField] private float maxForceMagnitude = 30;
     [SerializeField] private float minForceMagnitude = 0;
-    private const float BasketMaxangle = Mathf.PI / 2;
+    private const float BasketMaxangle = Mathf.PI/2;
     [SerializeField] private AnimationCurve curve; 
 
     // Start is called before the first frame update
@@ -26,7 +26,7 @@ public class Stabilizers : MonoBehaviour
 
     void Start()
     {
-        _disFromWheel = basketCenter.position.y - wheelCenter.position.y;   // TODO this is fucked up and you know it
+        _disFromWheel = 0.5f + wheelCenter.localScale.y/2;   // TODO this is fucked up and you know it
     }
 
     // Update is called once per frame
@@ -49,7 +49,6 @@ public class Stabilizers : MonoBehaviour
             stabilizer.transform.localPosition = Vector3.left;
         }
     }
-
 
     private float BasketRelativeHeight()
     {
