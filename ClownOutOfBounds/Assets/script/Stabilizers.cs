@@ -26,7 +26,7 @@ public class Stabilizers : MonoBehaviour
 
     void Start()
     {
-        _disFromWheel = 0.5f + wheelCenter.localScale.y/2;   // TODO this is fucked up and you know it
+        _disFromWheel = 0.5f + wheelCenter.localScale.y/2;   // TODO verify
     }
 
     // Update is called once per frame
@@ -39,18 +39,18 @@ public class Stabilizers : MonoBehaviour
 
         if (Input.GetKey(KeyCode.D))
         {
-            stabilizer.forceMagnitude =  CirclePositionRegulation();
+            stabilizer.forceMagnitude =  AnimationCurveRegulation();
             stabilizer.transform.localPosition = Vector3.right;
         }
         
         if (Input.GetKey(KeyCode.A))
         {
-            stabilizer.forceMagnitude =  CirclePositionRegulation();
+            stabilizer.forceMagnitude =  AnimationCurveRegulation();
             stabilizer.transform.localPosition = Vector3.left;
         }
     }
 
-    private float BasketRelativeHeight()
+    private float BasketRelativeHeight()  // relative to wheel center position, normalized according to rotation radius (values between 0 to 1 inclusive)
     {
         var wheelHeight = wheelCenter.position.y;
         return (Math.Max(basketCenter.position.y, wheelHeight) - wheelHeight) / _disFromWheel;
