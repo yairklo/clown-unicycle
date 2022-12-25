@@ -6,17 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="5297754a-6dbf-404f-b1e1-c695053c302d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/AddForceTest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/AddForceTest.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/BasketCollider.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/BasketCollider.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/CopyClownPosition.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/CopyClownPosition.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/FollowWheelPosition.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/FollowWheelPosition.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Clown.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Clown.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Stabilizers.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Stabilizers.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/script/Stabilizers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/script/Stabilizers.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/default-2021.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/default-2021.dwlt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -88,7 +79,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1671799235050</updated>
-      <workItem from="1671799257506" duration="17408000" />
+      <workItem from="1671799257506" duration="19462000" />
     </task>
     <servers />
   </component>

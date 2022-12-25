@@ -15,7 +15,7 @@ public class Stabilizers : MonoBehaviour
     [SerializeField] private PointEffector2D stabilizer;
     [SerializeField] private float maxForceMagnitude = 30;
     [SerializeField] private float minForceMagnitude = 0;
-    private const float ClownMaxRotation = Mathf.PI / 2;
+    private const float BasketMaxangle = Mathf.PI / 2;
     [SerializeField] private AnimationCurve curve; 
 
     // Start is called before the first frame update
@@ -26,7 +26,7 @@ public class Stabilizers : MonoBehaviour
 
     void Start()
     {
-        _disFromWheel = basketCenter.position.y - wheelCenter.position.y;
+        _disFromWheel = basketCenter.position.y - wheelCenter.position.y;   // TODO this is fucked up and you know it
     }
 
     // Update is called once per frame
@@ -39,31 +39,43 @@ public class Stabilizers : MonoBehaviour
 
         if (Input.GetKey(KeyCode.D))
         {
-            stabilizer.forceMagnitude = reg();
+            stabilizer.forceMagnitude =  CirclePositionRegulation();
             stabilizer.transform.localPosition = Vector3.right;
         }
         
         if (Input.GetKey(KeyCode.A))
         {
-            stabilizer.forceMagnitude = reg();
+            stabilizer.forceMagnitude =  CirclePositionRegulation();
             stabilizer.transform.localPosition = Vector3.left;
         }
     }
-    
 
-    private float GetBasketRotation()
+
+    private float BasketRelativeHeight()
     {
         var wheelHeight = wheelCenter.position.y;
-        return ClownMaxRotation - Mathf.Asin((Math.Max(basketCenter.position.y, wheelHeight) - wheelHeight) / _disFromWheel);
+        return (Math.Max(basketCenter.position.y, wheelHeight) - wheelHeight) / _disFromWheel;
     }
 
-    private float reg()  // function is f(x) = [1 - e^(x/90)] / (1-e) where x = getClownRotation()
+    private float BasketAngle()  // relative to Y axis (absolut value between basket and y axis, always between 90 to 0)
     {
-        return -minForceMagnitude - maxForceMagnitude * (1 - Mathf.Exp(GetBasketRotation() / ClownMaxRotation)) / (1 - Mathf.Exp(1));
+        return BasketMaxangle - Mathf.Asin(BasketRelativeHeight());
     }
 
-    private float reg2()  // function is f(x) = [1 - e^(x/90)] / (1-e) where x = getClownRotation()
+    private float Exponentialregulation()  // function is f(x) = [1 - e^(x/90)] / (1-e) where x = getClownRotation()
     {
-        return -minForceMagnitude - maxForceMagnitude * curve.Evaluate(GetBasketRotation()/ClownMaxRotation);
+        return -minForceMagnitude - maxForceMagnitude * (1 - Mathf.Exp(BasketAngle() / BasketMaxangle)) / (1 - Mathf.Exp(1));
     }
+
+    private float AnimationCurveRegulation()
+    {
+        return -minForceMagnitude - maxForceMagnitude * curve.Evaluate(BasketAngle()/BasketMaxangle);
+    }
+
+    private float CirclePositionRegulation()  // When closest to the ground, value is 1, when standing upright, value is 0
+    {
+        return -minForceMagnitude - maxForceMagnitude * (1 - BasketRelativeHeight());
+    }
+
+
 }
