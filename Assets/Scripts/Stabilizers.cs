@@ -68,6 +68,7 @@ public class Stabilizers : MonoBehaviour
 
     private float AnimationCurveRegulation()
     {
+        Debug.Log(-minForceMagnitude - maxForceMagnitude * curve.Evaluate(BasketAngle()/BasketMaxangle));
         return -minForceMagnitude - maxForceMagnitude * curve.Evaluate(BasketAngle()/BasketMaxangle);
     }
 

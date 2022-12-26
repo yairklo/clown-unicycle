@@ -5,7 +5,7 @@ using UnityEngine;
 public class WheelControl : MonoBehaviour
 {
     private Rigidbody2D _rigidbody2D;
-    private float _speed = 200;
+    private float _speed = 300;
     // Start is called before the first frame update
     void Start()
     {

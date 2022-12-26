@@ -358,6 +358,7 @@ GameObject:
   - component: {fileID: 116341662}
   - component: {fileID: 116341664}
   - component: {fileID: 116341663}
+  - component: {fileID: 116341668}
   m_Layer: 7
   m_Name: Wheel
   m_TagString: Untagged
@@ -378,13 +379,13 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 100
-  m_LinearDrag: 0.5
-  m_AngularDrag: 0.05
+  m_LinearDrag: 1
+  m_AngularDrag: 0.1
   m_GravityScale: 1
   m_Material: {fileID: 0}
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
 --- !u!114 &116341663
 MonoBehaviour:
@@ -481,6 +482,20 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &116341668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116341661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76b050405f6ad6d47a5e47f74d8c851c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  basket: {fileID: 357298569}
+  size: 1
 --- !u!1 &118521186
 GameObject:
   m_ObjectHideFlags: 0
@@ -1016,7 +1031,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 357298569}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -2472,56 +2487,83 @@ MonoBehaviour:
   basketCenter: {fileID: 357298573}
   wheelCenter: {fileID: 116341667}
   stabilizer: {fileID: 2061597857}
-  maxForceMagnitude: 30
+  maxForceMagnitude: 35
   minForceMagnitude: 5
   curve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 2
-      outSlope: 2
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.009803612
-      value: 0.16921031
-      inSlope: 9.236683
-      outSlope: 9.236683
-      tangentMode: 0
+      time: -0.17052527
+      value: -2.7541227
+      inSlope: 16.346966
+      outSlope: 16.346966
+      tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.09133146
+      outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.07302071
-      value: 0.5693234
-      inSlope: 2.8394377
-      outSlope: 2.8394377
-      tangentMode: 0
+      time: -0.0020461215
+      value: 0
+      inSlope: 13.540953
+      outSlope: 13.540953
+      tangentMode: 34
       weightedMode: 0
-      inWeight: 0.68977076
-      outWeight: 0.019753434
+      inWeight: 0.33333334
+      outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.188564
-      value: 0.76802415
-      inSlope: 1.0053427
-      outSlope: 1.0053427
-      tangentMode: 0
+      time: 0.039824396
+      value: 0.4494775
+      inSlope: 7.6198273
+      outSlope: 7.6198273
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.09579487
+      value: 0.70160854
+      inSlope: 3.1656752
+      outSlope: 3.1656752
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.17309755
+      value: 0.84281236
+      inSlope: 1.1080011
+      outSlope: 1.1080011
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.49426123
+      value: 0.9678628
+      inSlope: 0.22645587
+      outSlope: 0.22645587
+      tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
+      inSlope: 0.11983134
+      outSlope: 0.11983134
+      tangentMode: 34
       weightedMode: 0
-      inWeight: 0
-      outWeight: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 2.126336
+      value: 1.1983676
+      inSlope: 0.17611758
+      outSlope: 0.17611758
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
