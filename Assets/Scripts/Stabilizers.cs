@@ -9,8 +9,6 @@ public class Stabilizers : MonoBehaviour
     [SerializeField] private Transform basketCenter;
     [SerializeField] private Transform wheelCenter;
     private float _disFromWheel;
-
-    
     
     [SerializeField] private PointEffector2D stabilizer;
     [SerializeField] private float maxForceMagnitude = 30;
@@ -68,7 +66,6 @@ public class Stabilizers : MonoBehaviour
 
     private float AnimationCurveRegulation()
     {
-        Debug.Log(-minForceMagnitude - maxForceMagnitude * curve.Evaluate(BasketAngle()/BasketMaxangle));
         return -minForceMagnitude - maxForceMagnitude * curve.Evaluate(BasketAngle()/BasketMaxangle);
     }
 

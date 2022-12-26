@@ -620,6 +620,7 @@ GameObject:
   - component: {fileID: 146812012}
   - component: {fileID: 146812011}
   - component: {fileID: 146812010}
+  - component: {fileID: 146812015}
   m_Layer: 3
   m_Name: Clown
   m_TagString: Untagged
@@ -752,6 +753,19 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 360}
+--- !u!114 &146812015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146812009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8691e6c11f130f14ca17026b3c0e3ecc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  jumpForce: 50
 --- !u!1 &214155154
 GameObject:
   m_ObjectHideFlags: 0
@@ -2493,55 +2507,46 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: -0.17052527
-      value: -2.7541227
-      inSlope: 16.346966
-      outSlope: 16.346966
+      time: -0.010864258
+      value: -0.07836914
+      inSlope: 7.2134833
+      outSlope: 7.2134833
       tangentMode: 34
       weightedMode: 0
-      inWeight: 0.33333334
+      inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: -0.0020461215
+      time: 0
       value: 0
-      inSlope: 13.540953
-      outSlope: 13.540953
+      inSlope: 5.948029
+      outSlope: 5.948029
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.039824396
-      value: 0.4494775
-      inSlope: 7.6198273
-      outSlope: 7.6198273
+      time: 0.13559753
+      value: 0.6349456
+      inSlope: 3.217448
+      outSlope: 3.217448
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.09579487
-      value: 0.70160854
-      inSlope: 3.1656752
-      outSlope: 3.1656752
+      time: 0.24912012
+      value: 0.8338736
+      inSlope: 1.1666963
+      outSlope: 1.1666963
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.17309755
-      value: 0.84281236
-      inSlope: 1.1080011
-      outSlope: 1.1080011
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.49426123
-      value: 0.9678628
-      inSlope: 0.22645587
-      outSlope: 0.22645587
+      time: 0.45538634
+      value: 0.95372903
+      inSlope: 0.33301622
+      outSlope: 0.33301622
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -2549,21 +2554,21 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0.11983134
-      outSlope: 0.11983134
+      inSlope: 0.110824265
+      outSlope: 0.110824265
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 2.126336
-      value: 1.1983676
-      inSlope: 0.17611758
-      outSlope: 0.17611758
+      time: 1.0505539
+      value: 1.0069101
+      inSlope: 0.13668744
+      outSlope: 0.13668744
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.33333334
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4

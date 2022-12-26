@@ -1,17 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class ClownControl : MonoBehaviour
 {
-    [SerializeField] private float force = 50;
+    private float _jumpForce = 800;
     private SpringJoint2D _springJoint2D;
     private Rigidbody2D _rigidbody2D;
+    private Transform _transform;
     // Start is called before the first frame update
     void Start()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _springJoint2D = GetComponent<SpringJoint2D>();
+        _transform = GetComponent<Transform>();
 
     }
 
@@ -27,7 +30,8 @@ public class ClownControl : MonoBehaviour
 
     private void Jump()
     {
+        Debug.Log(_transform.forward);
         _springJoint2D.enabled = false;
-        _rigidbody2D.AddForce(transform.forward * force);
+        _rigidbody2D.AddForce(_transform.forward * _jumpForce);
     } 
 }
