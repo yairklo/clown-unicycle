@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,6 +10,7 @@ public class ClownControl : MonoBehaviour
     private SpringJoint2D _springJoint2D;
     private Rigidbody2D _rigidbody2D;
     private Transform _transform;
+    private bool _jumpMode = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,8 +23,9 @@ public class ClownControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.W))
+        if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
         {
+            _jumpMode = true;
             Jump();
         }
         
@@ -32,5 +35,10 @@ public class ClownControl : MonoBehaviour
     {
         _springJoint2D.enabled = false;
         _rigidbody2D.AddForce(_transform.up * _jumpForce);
-    } 
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        
+    }
 }
