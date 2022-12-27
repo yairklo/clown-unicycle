@@ -7,6 +7,7 @@
     <list default="true" id="5297754a-6dbf-404f-b1e1-c695053c302d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Clown.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Clown.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/ClownControl.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ClownControl.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,7 +97,7 @@
       <workItem from="1671799257506" duration="22719000" />
       <workItem from="1672044920430" duration="2739000" />
       <workItem from="1672168873244" duration="605000" />
-      <workItem from="1672177529599" duration="151000" />
+      <workItem from="1672177529599" duration="440000" />
     </task>
     <servers />
   </component>

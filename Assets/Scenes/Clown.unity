@@ -765,6 +765,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8691e6c11f130f14ca17026b3c0e3ecc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  wheel: {fileID: 116341661}
+  basket: {fileID: 357298569}
+  stabilizer: {fileID: 2061597854}
 --- !u!1 &205868527
 GameObject:
   m_ObjectHideFlags: 0
@@ -1687,7 +1690,7 @@ GameObject:
   - component: {fileID: 1283354766}
   m_Layer: 0
   m_Name: ClownCatcher
-  m_TagString: Untagged
+  m_TagString: ClownCatcher
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1902,6 +1905,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8691e6c11f130f14ca17026b3c0e3ecc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  wheel: {fileID: 0}
+  basket: {fileID: 0}
+  stabilizer: {fileID: 0}
 --- !u!231 &1428882378
 SpringJoint2D:
   m_ObjectHideFlags: 0

@@ -10,7 +10,10 @@ public class ClownControl : MonoBehaviour
     private SpringJoint2D _springJoint2D;
     private Rigidbody2D _rigidbody2D;
     private Transform _transform;
-    private bool _jumpMode = false;
+    private bool _jumpMode;
+    public GameObject wheel;
+    public GameObject basket;
+    public GameObject stabilizer;
     // Start is called before the first frame update
     void Start()
     {
@@ -39,6 +42,10 @@ public class ClownControl : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        
+        if (other.CompareTag("ClownCatcher") & _jumpMode)
+        {
+            _jumpMode = false;
+
+        }
     }
 }
