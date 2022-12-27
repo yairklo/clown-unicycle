@@ -30,8 +30,7 @@ public class ClownControl : MonoBehaviour
 
     private void Jump()
     {
-        Debug.Log(_transform.forward);
         _springJoint2D.enabled = false;
-        _rigidbody2D.AddForce(_transform.forward * _jumpForce);
+        _rigidbody2D.AddForce(_transform.up * _jumpForce);
     } 
 }
