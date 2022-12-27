@@ -28,7 +28,7 @@ public class ClownControl : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
         {
-            _jumpMode = true;
+
             Jump();
         }
         
@@ -36,15 +36,20 @@ public class ClownControl : MonoBehaviour
 
     private void Jump()
     {
+        _jumpMode = true;
+        basket.SetActive(false);
+        stabilizer.SetActive(false);
         _springJoint2D.enabled = false;
         _rigidbody2D.AddForce(_transform.up * _jumpForce);
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter2D(Collider2D col)
     {
-        if (other.CompareTag("ClownCatcher") & _jumpMode)
+        if (col.CompareTag("ClownCatcher") & _jumpMode)
         {
             _jumpMode = false;
+            basket.SetActive(true);
+            stabilizer.SetActive(true);
 
         }
     }
