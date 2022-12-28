@@ -10,7 +10,10 @@ public class WheelSizeSelect : MonoBehaviour
 
     private void Awake()
     {
-        transform.localScale = Vector3.one * size;
+        if (size != 1)
+        {
+            transform.localScale = Vector3.one * size;
+        }
         basket.transform.position = transform.position += Vector3.up * (size / 2 + 0.5f);
         basket.GetComponent<HingeJoint2D>().anchor = Vector2.down * (size / 2 + 0.5f);
     }
