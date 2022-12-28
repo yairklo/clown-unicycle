@@ -56,7 +56,7 @@ public class Stabilizers : MonoBehaviour
 
     private float BasketAngle()  // relative to Y axis (absolut value between basket and y axis, always between 90 to 0)
     {
-        return BasketMaxangle - Mathf.Asin(BasketRelativeHeight());
+        return BasketMaxangle - Mathf.Asin(MathF.Min(BasketRelativeHeight(), 1));  // FIX: arcsin above 1 returns null
     }
 
     private float Exponentialregulation()  // function is f(x) = [1 - e^(x/90)] / (1-e) where x = getClownRotation()
