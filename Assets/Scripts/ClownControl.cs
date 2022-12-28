@@ -49,6 +49,8 @@ public class ClownControl : MonoBehaviour
         {
             _jumpMode = false;
             basket.SetActive(true);
+            basket.transform.position = wheel.transform.position += Vector3.up * (1 / 2f + 0.5f); // TODO wheele size?? 
+            basket.transform.rotation = 
             stabilizer.SetActive(true);
 
         }
