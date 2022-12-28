@@ -5,6 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5297754a-6dbf-404f-b1e1-c695053c302d" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/ClownControl.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ClownControl.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -100,7 +101,7 @@
       <workItem from="1672168873244" duration="605000" />
       <workItem from="1672177529599" duration="1422000" />
       <workItem from="1672216803516" duration="721000" />
-      <workItem from="1672235147082" duration="635000" />
+      <workItem from="1672235147082" duration="1351000" />
     </task>
     <servers />
   </component>

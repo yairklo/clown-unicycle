@@ -31,9 +31,7 @@ public class ClownControl : MonoBehaviour
 
             Jump();
         }
-        
     }
-
     private void Jump()
     {
         _jumpMode = true;
@@ -48,9 +46,11 @@ public class ClownControl : MonoBehaviour
         if (col.CompareTag("ClownCatcher") & _jumpMode)
         {
             _jumpMode = false;
+            
+            wheel.transform.rotation = Quaternion.Euler(0, 0, 0); 
+            basket.transform.position = wheel.transform.position + Vector3.up * (1 / 2f + 0.5f); // TODO wheele size?? 
+            //basket.transform.localRotation = Quaternion.Euler(0, 0, 0); 
             basket.SetActive(true);
-            basket.transform.position = wheel.transform.position += Vector3.up * (1 / 2f + 0.5f); // TODO wheele size?? 
-            basket.transform.rotation = 
             stabilizer.SetActive(true);
 
         }
