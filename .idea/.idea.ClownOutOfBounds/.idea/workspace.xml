@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5297754a-6dbf-404f-b1e1-c695053c302d" name="Changes" comment="Made camera follow clown, and added start menu and game over screen" />
+    <list default="true" id="5297754a-6dbf-404f-b1e1-c695053c302d" name="Changes" comment="made camera follow clown, added start menu and game over screen.">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/MainMenu.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/MainMenu.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -98,7 +102,7 @@
       <updated>1671799235050</updated>
       <workItem from="1671799257506" duration="22719000" />
       <workItem from="1672044920430" duration="2739000" />
-      <workItem from="1672217905506" duration="5818000" />
+      <workItem from="1672217905506" duration="6848000" />
     </task>
     <task id="LOCAL-00001" summary="Made camera follow clown, and added start menu and game over screen">
       <created>1672245329172</created>
@@ -107,7 +111,14 @@
       <option name="project" value="LOCAL" />
       <updated>1672245329172</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="made camera follow clown, added start menu and game over screen.">
+      <created>1672245675722</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1672245675722</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -131,6 +142,7 @@
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Made camera follow clown, and added start menu and game over screen" />
-    <option name="LAST_COMMIT_MESSAGE" value="Made camera follow clown, and added start menu and game over screen" />
+    <MESSAGE value="made camera follow clown, added start menu and game over screen." />
+    <option name="LAST_COMMIT_MESSAGE" value="made camera follow clown, added start menu and game over screen." />
   </component>
 </project>

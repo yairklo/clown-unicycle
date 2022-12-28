@@ -14,7 +14,9 @@ public class MainMenu : MonoBehaviour {
     {
         // Quit doesn't happen in the unity program, so just to let us know
         // the the quit worked we add a debug.log message.
-        Debug.Log("QUIT");
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
         Application.Quit();
     }
 }
