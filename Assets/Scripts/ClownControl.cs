@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,6 +10,10 @@ public class ClownControl : MonoBehaviour
     private SpringJoint2D _springJoint2D;
     private Rigidbody2D _rigidbody2D;
     private Transform _transform;
+    private bool _jumpMode;
+    public GameObject wheel;
+    public GameObject basket;
+    public GameObject stabilizer;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,17 +26,33 @@ public class ClownControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.W))
+        if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
         {
+
             Jump();
         }
-        
     }
-
     private void Jump()
     {
-        Debug.Log(_transform.forward);
+        _jumpMode = true;
+        basket.SetActive(false);
+        stabilizer.SetActive(false);
         _springJoint2D.enabled = false;
-        _rigidbody2D.AddForce(_transform.forward * _jumpForce);
-    } 
+        _rigidbody2D.AddForce(_transform.up * _jumpForce);
+    }
+
+    private void OnTriggerEnter2D(Collider2D col)
+    {
+        if (col.CompareTag("ClownCatcher") & _jumpMode)
+        {
+            _jumpMode = false;
+            
+            wheel.transform.rotation = Quaternion.Euler(0, 0, 0); 
+            basket.transform.position = wheel.transform.position + Vector3.up * (1 / 2f + 0.5f); // TODO wheele size?? 
+            //basket.transform.localRotation = Quaternion.Euler(0, 0, 0); 
+            basket.SetActive(true);
+            stabilizer.SetActive(true);
+
+        }
+    }
 }
