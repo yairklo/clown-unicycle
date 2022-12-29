@@ -7,6 +7,7 @@ TagManager:
   - unicycle
   - wheel
   - ClownCatcher
+  - Ground
   layers:
   - Default
   - TransparentFX

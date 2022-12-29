@@ -137,7 +137,7 @@ GameObject:
   - component: {fileID: 221928178}
   m_Layer: 0
   m_Name: ground
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -480,7 +480,20 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 7933673312654680711, guid: 3369b1feec48f414a97eff21860efdd3, type: 3}
+      propertyPath: m_Mass
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933673312654680711, guid: 3369b1feec48f414a97eff21860efdd3, type: 3}
+      propertyPath: m_LinearDrag
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933673312730529635, guid: 3369b1feec48f414a97eff21860efdd3, type: 3}
+      propertyPath: m_Mass
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 7933673311508708961, guid: 3369b1feec48f414a97eff21860efdd3, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 3369b1feec48f414a97eff21860efdd3, type: 3}
 --- !u!1 &1565627617
 GameObject:
