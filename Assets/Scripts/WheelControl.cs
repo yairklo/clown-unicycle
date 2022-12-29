@@ -5,11 +5,15 @@ using UnityEngine;
 public class WheelControl : MonoBehaviour
 {
     private Rigidbody2D _rigidbody2D;
+    private Transform _transform;
     private float _speed = 300;
-    // Start is called before the first frame update
-    void Start()
+    private float _jumpForce = 80000;
+
+    private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
+        _transform = GetComponent<Transform>();
+
     }
 
     // Update is called once per frame
@@ -23,6 +27,11 @@ public class WheelControl : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftArrow))
         {
             _rigidbody2D.AddForce(Vector2.left * _speed);           
+        }
+        
+        if (Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            _rigidbody2D.AddForce(Vector2.up * _jumpForce);           
         }
     }
 }
