@@ -349,7 +349,7 @@ MonoBehaviour:
   basketCenter: {fileID: 7933673312730529633}
   wheelCenter: {fileID: 7933673312489076047}
   stabilizer: {fileID: 7933673311348077133}
-  maxForceMagnitude: 35
+  maxForceMagnitude: 20
   minForceMagnitude: 5
   curve:
     serializedVersion: 2
@@ -430,7 +430,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7933673311508708967}
   - component: {fileID: 7933673311508708960}
-  - component: {fileID: 7933673311508708961}
   - component: {fileID: 7933673311508708962}
   m_Layer: 0
   m_Name: ClownCatcher
@@ -480,18 +479,6 @@ ParentConstraint:
   m_Sources:
   - sourceTransform: {fileID: 7933673312489076047}
     weight: 1
---- !u!114 &7933673311508708961
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7933673311508708966}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a6d20a21d3a1ec46bb6f257e37dc756, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &7933673311508708962
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -618,7 +605,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 100
+  m_Mass: 10
   m_LinearDrag: 1
   m_AngularDrag: 0.1
   m_GravityScale: 1
@@ -870,7 +857,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 10
   m_LinearDrag: 2
   m_AngularDrag: 0.05
   m_GravityScale: 1

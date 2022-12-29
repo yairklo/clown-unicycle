@@ -8,9 +8,10 @@ public class WheelControl : MonoBehaviour
 {
     private Rigidbody2D _rigidbody2D;
     private Transform _transform;
-    private float _speed = 3000;
-    private float _jumpForce = 10;
+    private float _speed = 100;
+    private float _jumpSpeed = 10;
     private bool _jumpMode;
+    private float _forceDirection = 1;
 
     private void Awake()
     {
@@ -24,18 +25,24 @@ public class WheelControl : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.UpArrow) & !_jumpMode)
         {
-            _rigidbody2D.velocity += Vector2.up * _jumpForce;
+            _rigidbody2D.velocity += Vector2.up * _jumpSpeed;
         }
 
-        if (Input.GetKey(KeyCode.RightArrow) & !_jumpMode)
+        if (Input.GetKey(KeyCode.RightArrow) & !_jumpMode & !Input.GetKey(KeyCode.LeftArrow))
         {
-            _rigidbody2D.AddForce(Vector2.right * _speed);
+            _forceDirection = 1;
         }
 
-        if (Input.GetKey(KeyCode.LeftArrow) & !_jumpMode)
+        if (Input.GetKey(KeyCode.LeftArrow) & !_jumpMode & !Input.GetKey(KeyCode.RightArrow))
         {
-            _rigidbody2D.AddForce(Vector2.left * _speed);           
+            _forceDirection = -1;
         }
+    }
+
+    private void FixedUpdate()
+    {
+        _rigidbody2D.AddForce(Vector2.right * (_speed * _forceDirection));
+        _forceDirection = 0;
     }
 
     private void OnCollisionExit2D(Collision2D other)
@@ -45,4 +52,14 @@ public class WheelControl : MonoBehaviour
             _jumpMode = true;
         }
     }
+    
+    private void OnCollisionStay2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            _jumpMode = false;
+        }
+    }
+    
+    
 }
