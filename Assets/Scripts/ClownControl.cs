@@ -28,10 +28,10 @@ public class ClownControl : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
         {
-
             Jump();
         }
     }
+    
     private void Jump()
     {
         _jumpMode = true;
@@ -46,13 +46,21 @@ public class ClownControl : MonoBehaviour
         if (col.CompareTag("ClownCatcher") & _jumpMode)
         {
             _jumpMode = false;
-            
-            wheel.transform.rotation = Quaternion.Euler(0, 0, 0); 
-            basket.transform.position = wheel.transform.position + Vector3.up * (1 / 2f + 0.5f); // TODO wheele size?? 
-            //basket.transform.localRotation = Quaternion.Euler(0, 0, 0); 
+            var wheelPosition = wheel.transform.position;
             basket.SetActive(true);
+            basket.GetComponent<HingeJoint2D>().enabled = false;
+            basket.transform.position = wheelPosition + Vector3.up * (1 / 2f + 0.5f); // TODO wheel size?? 
+            ZeroRotation(basket);
+            basket.GetComponent<HingeJoint2D>().enabled = true;
             stabilizer.SetActive(true);
-
+            ZeroRotation(gameObject);
+            _transform.position = wheelPosition + Vector3.up * 1.6f; //  TODO 1.6???
+            _springJoint2D.enabled = true;
         }
+    }
+    
+    private static void ZeroRotation(GameObject go)
+    {
+        go.transform.rotation = Quaternion.Euler(0, 0, 0);
     }
 }
