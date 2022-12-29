@@ -22,7 +22,6 @@ public class WheelControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //TODO ground
         if (Input.GetKeyDown(KeyCode.UpArrow) & !_jumpMode)
         {
             _rigidbody2D.velocity += Vector2.up * _jumpForce;
@@ -44,14 +43,6 @@ public class WheelControl : MonoBehaviour
         if (other.gameObject.CompareTag("Ground"))
         {
             _jumpMode = true;
-        }
-    }
-    
-    private void OnCollisionEnter2D(Collision2D other)
-    {
-        if (other.gameObject.CompareTag("Ground"))
-        {
-            _jumpMode = false;
         }
     }
 }
