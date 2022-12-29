@@ -1,13 +1,16 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class WheelControl : MonoBehaviour
 {
     private Rigidbody2D _rigidbody2D;
     private Transform _transform;
-    private float _speed = 300;
-    private float _jumpForce = 80000;
+    private float _speed = 3000;
+    private float _jumpForce = 10;
+    private bool _jumpMode;
 
     private void Awake()
     {
@@ -19,19 +22,36 @@ public class WheelControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKey(KeyCode.RightArrow))
+        //TODO ground
+        if (Input.GetKeyDown(KeyCode.UpArrow) & !_jumpMode)
+        {
+            _rigidbody2D.velocity += Vector2.up * _jumpForce;
+        }
+
+        if (Input.GetKey(KeyCode.RightArrow) & !_jumpMode)
         {
             _rigidbody2D.AddForce(Vector2.right * _speed);
         }
 
-        if (Input.GetKey(KeyCode.LeftArrow))
+        if (Input.GetKey(KeyCode.LeftArrow) & !_jumpMode)
         {
             _rigidbody2D.AddForce(Vector2.left * _speed);           
         }
-        
-        if (Input.GetKeyDown(KeyCode.UpArrow))
+    }
+
+    private void OnCollisionExit2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Ground"))
         {
-            _rigidbody2D.AddForce(Vector2.up * _jumpForce);           
+            _jumpMode = true;
+        }
+    }
+    
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            _jumpMode = false;
         }
     }
 }
