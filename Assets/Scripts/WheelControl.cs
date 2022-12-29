@@ -7,7 +7,6 @@ using UnityEngine;
 public class WheelControl : MonoBehaviour
 {
     private Rigidbody2D _rigidbody2D;
-    private Transform _transform;
     private float _speed = 100;
     private float _jumpSpeed = 10;
     private bool _jumpMode;
@@ -16,7 +15,6 @@ public class WheelControl : MonoBehaviour
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
-        _transform = GetComponent<Transform>();
 
     }
 

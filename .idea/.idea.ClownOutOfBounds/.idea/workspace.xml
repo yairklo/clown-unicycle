@@ -6,9 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="5297754a-6dbf-404f-b1e1-c695053c302d" name="Changes" comment="second try at pushing start and end menus and camera following player.">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ClownMaterial.physicsMaterial2D" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ClownMaterial.physicsMaterial2D.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Players.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Players.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Stabilizers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Stabilizers.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/WheelControl.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/WheelControl.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,7 +107,7 @@
       <workItem from="1671799257506" duration="22719000" />
       <workItem from="1672044920430" duration="2739000" />
       <workItem from="1672217905506" duration="7577000" />
-      <workItem from="1672258032005" duration="14993000" />
+      <workItem from="1672258032005" duration="16512000" />
     </task>
     <task id="LOCAL-00001" summary="Made camera follow clown, and added start menu and game over screen">
       <created>1672245329172</created>
