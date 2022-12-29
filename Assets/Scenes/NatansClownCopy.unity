@@ -533,6 +533,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cc60721141b7424daf6784a2e21e01e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 246731163}
+  leftWall: {fileID: 836566739}
+  leftPlatform: {fileID: 221928177}
+  rightPlatform: {fileID: 283173072}
 --- !u!4 &168097091
 Transform:
   m_ObjectHideFlags: 0
@@ -770,6 +774,11 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!4 &246731163 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7933673312654680706, guid: 3369b1feec48f414a97eff21860efdd3, type: 3}
+  m_PrefabInstance: {fileID: 600099}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &283173071
 GameObject:
   m_ObjectHideFlags: 0
@@ -2324,7 +2333,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1768246011
 MonoBehaviour:
   m_ObjectHideFlags: 0

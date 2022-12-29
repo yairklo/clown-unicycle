@@ -16,11 +16,11 @@ public class GameController : MonoBehaviour
 
     //[SerializeField] private float 
 
-    private Transform player;
-    private Transform leftWall;
+    [SerializeField] private Transform player;
+    [SerializeField] private Transform leftWall;
     private float platformWidth;
-    private Transform leftPlatform;
-    private Transform rightPlatform;
+    [SerializeField] private Transform leftPlatform;
+    [SerializeField] private Transform rightPlatform;
 
     
 
@@ -28,7 +28,7 @@ public class GameController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        for (int i = 0; i < transform.childCount; i++)
+        /*for (int i = 0; i < transform.childCount; i++)
         {
             Transform temp = transform.GetChild(i);
             if (temp.name == PLAYER_GAME_OBJECT_NAME)
@@ -49,7 +49,7 @@ public class GameController : MonoBehaviour
                 rightPlatform = temp;
             if (temp.name == LEFT_WALL)
                 leftWall = temp;
-        }
+        }*/
         rightPlatform.gameObject.SetActive(false);
         platformWidth = leftPlatform.lossyScale.x;
     }
