@@ -7,7 +7,9 @@ using UnityEngine;
 
 public class GameController : MonoBehaviour
 {
-    private const string PLAYER_GAME_OBJECT_NAME = "Clown";
+    private const string PLAYER_GAME_OBJECT_NAME = "Players";
+    private const string CLOWN_GAME_OBJECT_NAME = "Clown";
+
     private const string PLATFORM_GAME_OBJECT_NAME = "ground";
     private const string PLATFORM_2_GAME_OBJECT_NAME = "ground2";
     private const string LEFT_WALL = "LeftWall";
@@ -30,7 +32,17 @@ public class GameController : MonoBehaviour
         {
             Transform temp = transform.GetChild(i);
             if (temp.name == PLAYER_GAME_OBJECT_NAME)
-                player = temp;
+            {
+                for (int j = 0; j < temp.childCount; j++)
+                {
+                    Transform temp2 = temp.GetChild(j);
+                    if (temp2.name == CLOWN_GAME_OBJECT_NAME)
+                    {
+                        player = temp2;
+                    }
+                }
+            }
+
             if (temp.name == PLATFORM_GAME_OBJECT_NAME)
                 leftPlatform = temp;
             if (temp.name == PLATFORM_2_GAME_OBJECT_NAME)
