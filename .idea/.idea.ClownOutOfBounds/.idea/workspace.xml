@@ -4,7 +4,33 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5297754a-6dbf-404f-b1e1-c695053c302d" name="Changes" comment="second try at pushing start and end menus and camera following player." />
+    <list default="true" id="5297754a-6dbf-404f-b1e1-c695053c302d" name="Changes" comment="second try at pushing start and end menus and camera following player.">
+      <change afterPath="$PROJECT_DIR$/Assets/Scenes/PedalExp.unity" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scenes/PedalExp.unity.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/GameOver.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/GameOver.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/MainMenu.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/MainMenu.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/Avatar PSB.psb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/Avatar PSB.psb.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameOver.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameOver.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/MainMenu.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/MainMenu.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/OldScreepts.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/OldScreepts/CopyClownPosition.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/OldScreepts/CopyClownPosition.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/OldScreepts/FollowWheelPosition.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/OldScreepts/FollowWheelPosition.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Avatar PSB.psb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Avatar PSB.psb.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Clown.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Clown.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/NatansClownCopy.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/NatansClownCopy.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Stabilizers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Stabilizers.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/WheelControl.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/WheelControl.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -12,8 +38,6 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/c399efc08928422d8828d74a2b19ffba158600/e1/60f0f056/Mathf.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/GameOver.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/MainMenu.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/MaterialReferenceManager.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MarkdownSettingsMigration">
@@ -100,7 +124,8 @@
       <workItem from="1671799257506" duration="22719000" />
       <workItem from="1672044920430" duration="2739000" />
       <workItem from="1672217905506" duration="7577000" />
-      <workItem from="1672258032005" duration="17121000" />
+      <workItem from="1672258032005" duration="18040000" />
+      <workItem from="1672421121272" duration="51000" />
     </task>
     <task id="LOCAL-00001" summary="Made camera follow clown, and added start menu and game over screen">
       <created>1672245329172</created>

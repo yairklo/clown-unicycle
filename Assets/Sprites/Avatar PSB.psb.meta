@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: cc38ffbc762485642a4d2f165b0227d0
+guid: 70e7c72297b924f4e86e1bc59ad64d90
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -104,7 +104,7 @@ ScriptedImporter:
       y: 4
       width: 204
       height: 204
-    spriteID: aefc10029fd2efd40adbd894f3f5dfc2
+    spriteID: b8570d9121ec4e442bd864f798c4ca2b
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -126,7 +126,7 @@ ScriptedImporter:
       y: 4
       width: 150
       height: 467
-    spriteID: 6a67c9781eb4a6743bf6d7dc8cc63b2e
+    spriteID: 69d20d71e93a7b74c81060b23c790894
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -148,7 +148,7 @@ ScriptedImporter:
       y: 400
       width: 358
       height: 41
-    spriteID: d533b972da09b9f4cadf24407c531db6
+    spriteID: c52e94d436aa6f940bf191ea3c8c604e
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -170,7 +170,7 @@ ScriptedImporter:
       y: 4
       width: 72
       height: 388
-    spriteID: c2d642872b3e8364982014b832fc27a7
+    spriteID: b817f14d7465f644f834bb0b8461752f
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -192,7 +192,7 @@ ScriptedImporter:
       y: 449
       width: 358
       height: 41
-    spriteID: 2886da91527e1964bbbdfd08d3ed3656
+    spriteID: 1674b0e2a748d184f84b2becb2b882b0
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -214,7 +214,7 @@ ScriptedImporter:
       y: 4
       width: 206
       height: 456
-    spriteID: 11413da80db06b043b7d6b5b477ef8c5
+    spriteID: 1798195c92b5fa1498a1a5ecbaa59b5a
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -259,7 +259,7 @@ ScriptedImporter:
     spriteName: Head
     isGroup: 0
     parentIndex: -1
-    spriteID: aefc10029fd2efd40adbd894f3f5dfc2
+    spriteID: b8570d9121ec4e442bd864f798c4ca2b
     layerID: 19
     mosaicPosition: {x: 376, y: 4}
     flatten: 0
@@ -269,7 +269,7 @@ ScriptedImporter:
     spriteName: Front Leg
     isGroup: 0
     parentIndex: -1
-    spriteID: 6a67c9781eb4a6743bf6d7dc8cc63b2e
+    spriteID: 69d20d71e93a7b74c81060b23c790894
     layerID: 25
     mosaicPosition: {x: 218, y: 4}
     flatten: 0
@@ -279,7 +279,7 @@ ScriptedImporter:
     spriteName: Front Arm
     isGroup: 0
     parentIndex: -1
-    spriteID: d533b972da09b9f4cadf24407c531db6
+    spriteID: c52e94d436aa6f940bf191ea3c8c604e
     layerID: 23
     mosaicPosition: {x: 588, y: 400}
     flatten: 0
@@ -289,7 +289,7 @@ ScriptedImporter:
     spriteName: Torso
     isGroup: 0
     parentIndex: -1
-    spriteID: c2d642872b3e8364982014b832fc27a7
+    spriteID: b817f14d7465f644f834bb0b8461752f
     layerID: 3
     mosaicPosition: {x: 588, y: 4}
     flatten: 0
@@ -299,7 +299,7 @@ ScriptedImporter:
     spriteName: Back Arm
     isGroup: 0
     parentIndex: -1
-    spriteID: 2886da91527e1964bbbdfd08d3ed3656
+    spriteID: 1674b0e2a748d184f84b2becb2b882b0
     layerID: 22
     mosaicPosition: {x: 588, y: 449}
     flatten: 0
@@ -309,7 +309,7 @@ ScriptedImporter:
     spriteName: Back Leg
     isGroup: 0
     parentIndex: -1
-    spriteID: 11413da80db06b043b7d6b5b477ef8c5
+    spriteID: 1798195c92b5fa1498a1a5ecbaa59b5a
     layerID: 21
     mosaicPosition: {x: 4, y: 4}
     flatten: 0
