@@ -184,7 +184,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7933673311339003406, guid: 3369b1feec48f414a97eff21860efdd3, type: 3}
       propertyPath: m_LocalPosition.y
+<<<<<<< HEAD
       value: 2.0000002
+=======
+      value: 2
+>>>>>>> 444d0afe97072634411fa0a8bb4ec47fbf0f8db7
       objectReference: {fileID: 0}
     - target: {fileID: 7933673311348077133, guid: 3369b1feec48f414a97eff21860efdd3, type: 3}
       propertyPath: m_ColliderMask.m_Bits
@@ -2357,7 +2361,7 @@ MonoBehaviour:
   m_Priority: 10
   m_StandbyUpdate: 2
   m_LookAt: {fileID: 0}
-  m_Follow: {fileID: 146812014}
+  m_Follow: {fileID: 246731163}
   m_Lens:
     FieldOfView: 60
     OrthographicSize: 3.82
@@ -2384,7 +2388,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1768246010}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+<<<<<<< HEAD
   m_LocalPosition: {x: -5.4099994, y: 2.45, z: -10}
+=======
+  m_LocalPosition: {x: -5.08, y: 5.1400003, z: -10}
+>>>>>>> 444d0afe97072634411fa0a8bb4ec47fbf0f8db7
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2692,7 +2700,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1831043085}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+<<<<<<< HEAD
   m_LocalPosition: {x: -5.4099994, y: 2.45, z: -10}
+=======
+  m_LocalPosition: {x: -5.08, y: 5.1400003, z: -10}
+>>>>>>> 444d0afe97072634411fa0a8bb4ec47fbf0f8db7
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
