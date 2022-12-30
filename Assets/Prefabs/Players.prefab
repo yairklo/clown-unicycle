@@ -349,7 +349,7 @@ MonoBehaviour:
   basketCenter: {fileID: 7933673312730529633}
   wheelCenter: {fileID: 7933673312489076047}
   stabilizer: {fileID: 7933673311348077133}
-  maxForceMagnitude: 30
+  maxForceMagnitude: 35
   minForceMagnitude: 5
   curve:
     serializedVersion: 2

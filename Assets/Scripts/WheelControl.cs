@@ -23,8 +23,9 @@ public class WheelControl : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.UpArrow) & !_jumpMode)
         {
-            _rigidbody2D.velocity += Vector2.up * _jumpSpeed + 0.5f * _rigidbody2D.velocity;
-            _basket.velocity += Vector2.up * _jumpSpeed + 0.5f * _rigidbody2D.velocity;
+            _rigidbody2D.velocity *= 1.7f;
+            _rigidbody2D.velocity += Vector2.up * _jumpSpeed;
+            _basket.velocity += Vector2.up * (3 * _jumpSpeed);
         }
 
         if (Input.GetKey(KeyCode.RightArrow) & !_jumpMode & !Input.GetKey(KeyCode.LeftArrow))
