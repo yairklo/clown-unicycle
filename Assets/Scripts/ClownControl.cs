@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 
 public class ClownControl : MonoBehaviour
 {
-    private float _jumpForce = 800;
+    private float _jumpForce = 600;
     private SpringJoint2D _springJoint2D;
     private Rigidbody2D _rigidbody2D;
     private Transform _transform;
@@ -62,5 +62,10 @@ public class ClownControl : MonoBehaviour
     private static void ZeroRotation(GameObject go)
     {
         go.transform.rotation = Quaternion.Euler(0, 0, 0);
+    }
+
+    public bool ClownInJump()
+    {
+        return _jumpMode;
     }
 }
