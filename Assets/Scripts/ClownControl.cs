@@ -51,7 +51,7 @@ public class ClownControl : MonoBehaviour
             var wheelPosition = wheel.transform.position;
             basket.SetActive(true);
             basket.GetComponent<HingeJoint2D>().enabled = false;
-            basket.transform.position = wheelPosition + Vector3.up * (1 / 2f + 0.5f); // TODO wheel size?? 
+            basket.transform.position = wheelPosition + Vector3.up * (1 / 2f + 0.56f); // TODO wheel size?? 
             ZeroRotation(basket);
             basket.GetComponent<HingeJoint2D>().enabled = true;
             stabilizer.SetActive(true);
