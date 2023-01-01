@@ -14,6 +14,7 @@ public class ClownControl : MonoBehaviour
     public GameObject wheel;
     public GameObject basket;
     public GameObject stabilizer;
+    public Collider2D clownCatcher;
     // Start is called before the first frame update
     void Start()
     {
@@ -39,6 +40,7 @@ public class ClownControl : MonoBehaviour
         stabilizer.SetActive(false);
         _springJoint2D.enabled = false;
         _rigidbody2D.AddForce(_transform.up * _jumpForce);
+        clownCatcher.enabled = true;
     }
 
     private void OnTriggerEnter2D(Collider2D col)
@@ -56,6 +58,7 @@ public class ClownControl : MonoBehaviour
             ZeroRotation(gameObject);
             _transform.position = wheelPosition + Vector3.up * 1.6f; //  TODO 1.6???
             _springJoint2D.enabled = true;
+            clownCatcher.enabled = false;
         }
     }
     
