@@ -5,11 +5,33 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5297754a-6dbf-404f-b1e1-c695053c302d" name="Changes" comment="second try at pushing start and end menus and camera following player.">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ClownOutOfBounds/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Resources/Players.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Resources/Players.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ClownControl.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ClownControl.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/WheelControl.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/WheelControl.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scenes/NewClown 1.unity" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scenes/NewClown 1.unity.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/Asset 2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/Asset 2.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/Color_seat.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/Color_seat.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/Color_wheel.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/Color_wheel.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/New_color_clown.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/New_color_clown.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/circus exit.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/circus exit.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/circus tent.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/circus tent.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/garbage.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/garbage.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/ground.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/ground.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/large building.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/large building.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/store.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/store.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/NewClown.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/NewClown.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/CurrentMaximizeLayout.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/CurrentMaximizeLayout.dwlt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/default-2021.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/default-2021.dwlt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -107,7 +129,7 @@
       <workItem from="1672044920430" duration="2739000" />
       <workItem from="1672217905506" duration="7577000" />
       <workItem from="1672258032005" duration="18040000" />
-      <workItem from="1672421121272" duration="7281000" />
+      <workItem from="1672421121272" duration="8029000" />
     </task>
     <task id="LOCAL-00001" summary="Made camera follow clown, and added start menu and game over screen">
       <created>1672245329172</created>
