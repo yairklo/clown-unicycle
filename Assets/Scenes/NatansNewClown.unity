@@ -179,6 +179,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   flipClown: 0
   Players: {fileID: 0}
+  _speedAtJump: 0
   _basket: {fileID: 0}
 --- !u!58 &116341664
 CircleCollider2D:
@@ -1234,6 +1235,18 @@ PrefabInstance:
     - target: {fileID: 7933673311339003406, guid: 68451f42cea515c448174b1300b290e1, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.0000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933673312489076083, guid: 68451f42cea515c448174b1300b290e1, type: 3}
+      propertyPath: _speedAtJump
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933673312654680705, guid: 68451f42cea515c448174b1300b290e1, type: 3}
+      propertyPath: m_FlipX
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933673312730529632, guid: 68451f42cea515c448174b1300b290e1, type: 3}
+      propertyPath: m_FlipX
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 68451f42cea515c448174b1300b290e1, type: 3}
