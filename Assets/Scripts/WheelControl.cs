@@ -3,24 +3,27 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class WheelControl : MonoBehaviour
 {
-    [SerializeField] private bool flipClown;
-    [SerializeField] private Transform Players;
-    [SerializeField] private float _speedAtJump;
+    [SerializeField] private float horizontalJumpSpeed = 1.7f;
+    [SerializeField] private SpriteRenderer clownSprite;
+    [SerializeField] private SpriteRenderer seatSprite;
+    [SerializeField] private Rigidbody2D basket;
     
-    private Rigidbody2D _rigidbody2D;
-    [SerializeField] private Rigidbody2D _basket;
+    public ClownControl clownControl;
     private float _speed = 100;
     private float _jumpSpeed = 10;
     private bool _jumpMode;
     private float _forceDirection = 1;
-    private bool _isTurnRight = true;
+    private Rigidbody2D _rigidbody2D;
+    private FaceDirection _direction = FaceDirection.Right;  
 
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
+        FlipClownAndSeat();
     }
 
     // Update is called once per frame
@@ -28,29 +31,30 @@ public class WheelControl : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.UpArrow) & !_jumpMode)
         {
-            _rigidbody2D.velocity *= _speedAtJump;
+            _rigidbody2D.velocity *= horizontalJumpSpeed;
             _rigidbody2D.velocity += Vector2.up * _jumpSpeed;
-            _basket.velocity += Vector2.up * (3 * _jumpSpeed);
+            basket.velocity += Vector2.up * (3 * _jumpSpeed);
         }
 
         if (Input.GetKey(KeyCode.RightArrow) & !_jumpMode & !Input.GetKey(KeyCode.LeftArrow))
         {
             _forceDirection = 1;
-            if (flipClown && !_isTurnRight)
+            if (_direction != FaceDirection.Right & !clownControl.ClownInJump())
             {
-                //Players.RotateAround(transform.position, transform.up, 180);
-                _isTurnRight = true;
+                FlipClownAndSeat();
+                _direction = FaceDirection.Right;
             }
+
 
         }
 
         if (Input.GetKey(KeyCode.LeftArrow) & !_jumpMode & !Input.GetKey(KeyCode.RightArrow))
         {
             _forceDirection = -1;
-            if (flipClown && _isTurnRight)
+            if (_direction != FaceDirection.Left  & !clownControl.ClownInJump())
             {
-                //Players.RotateAround(transform.position, transform.up, 180);
-                _isTurnRight = false;
+                FlipClownAndSeat();
+                _direction = FaceDirection.Left;
             }
         }
     }
@@ -68,7 +72,7 @@ public class WheelControl : MonoBehaviour
             _jumpMode = true;
         }
     }
-    
+
     private void OnCollisionStay2D(Collision2D other)
     {
         if (other.gameObject.CompareTag("Ground"))
@@ -76,6 +80,18 @@ public class WheelControl : MonoBehaviour
             _jumpMode = false;
         }
     }
-    
-    
+
+    private void FlipClownAndSeat()
+    {
+        clownSprite.flipX = !clownSprite.flipX;
+        seatSprite.flipX = !seatSprite.flipX;
+    }
+
+    private enum FaceDirection
+    {
+        Right,
+        Left
+    }
+
+
 }
