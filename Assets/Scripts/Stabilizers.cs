@@ -8,7 +8,7 @@ public class Stabilizers : MonoBehaviour
 {
     [SerializeField] private Transform basketCenter;
     [SerializeField] private Transform wheelCenter;
-    private float _disFromWheel;
+    private float _disFromWheel = 1;
     
     [SerializeField] private PointEffector2D stabilizer;
     [SerializeField] private float maxForceMagnitude = 30;
@@ -23,7 +23,7 @@ public class Stabilizers : MonoBehaviour
     
     void Start()
     {
-        _disFromWheel = 0.5f + wheelCenter.localScale.y/2;   // TODO verify
+        //_disFromWheel = 0.5f + wheelCenter.localScale.y/2;   // TODO verify
     }
 
     // Update is called once per frame
