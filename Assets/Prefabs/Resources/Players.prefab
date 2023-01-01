@@ -402,7 +402,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7933673311508708966}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Density: 1
   m_Material: {fileID: 0}
   m_IsTrigger: 0
@@ -410,7 +410,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.49
+  m_Radius: 0.4
 --- !u!1 &7933673312489076081
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,6 +727,7 @@ MonoBehaviour:
   wheel: {fileID: 7933673312489076081}
   basket: {fileID: 7933673312730529637}
   stabilizer: {fileID: 7933673311348077170}
+  clownCatcher: {fileID: 6728852624344064621}
 --- !u!1 &7933673312730529637
 GameObject:
   m_ObjectHideFlags: 0
