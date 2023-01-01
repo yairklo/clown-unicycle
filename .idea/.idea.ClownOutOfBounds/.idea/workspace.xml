@@ -29,6 +29,7 @@
       <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/store.png" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/Assets/Sprites/background/store.png.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/NewClown.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/NewClown.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/CurrentMaximizeLayout.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/CurrentMaximizeLayout.dwlt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/default-2021.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/default-2021.dwlt" afterDir="false" />
@@ -129,7 +130,7 @@
       <workItem from="1672044920430" duration="2739000" />
       <workItem from="1672217905506" duration="7577000" />
       <workItem from="1672258032005" duration="18040000" />
-      <workItem from="1672421121272" duration="8029000" />
+      <workItem from="1672421121272" duration="8341000" />
     </task>
     <task id="LOCAL-00001" summary="Made camera follow clown, and added start menu and game over screen">
       <created>1672245329172</created>
