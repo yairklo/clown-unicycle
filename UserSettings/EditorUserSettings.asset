@@ -20,11 +20,19 @@ EditorUserSettings:
     RecentlyUsedSceneGuid-4:
       value: 5753000053050b580c0a5b7716715a4446151e7b782e75352b784b60bbe56239
       flags: 0
+<<<<<<< HEAD
     RecentlyUsedSceneGuid-5:
       value: 5b500d0555530f090b590e704420094014151d7b2971246079794d37bbe5656a
       flags: 0
     RecentlyUsedSceneGuid-6:
       value: 515702005c510f5e5e0c5972112559441016497f29712563797a4837bbe2673b
+=======
+    RecentlyUsedSceneGuid-7:
+      value: 515702005c510f5e5e0c5972112559441016497f29712563797a4837bbe2673b
+      flags: 0
+    RecentlyUsedSceneGuid-8:
+      value: 5b500d0555530f090b590e704420094014151d7b2971246079794d37bbe5656a
+>>>>>>> aa836735fe4bd6dcc3f14a10691244a16715942c
       flags: 0
     RecentlyUsedSceneGuid-7:
       value: 5306560452515a0f545b0d2440200a44144f4f78282925347b2d4f30b6e46468
