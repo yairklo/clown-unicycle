@@ -61,7 +61,7 @@ public class ClownControl : MonoBehaviour
             clownCatcher.enabled = false;
         }
     }
-    
+
     private static void ZeroRotation(GameObject go)
     {
         go.transform.rotation = Quaternion.Euler(0, 0, 0);
