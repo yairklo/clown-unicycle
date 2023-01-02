@@ -12,7 +12,8 @@ public class ResetPlayers : MonoBehaviour
     private Killer _killer;
     public CinemachineVirtualCamera cameraFollower;
     private const int ClownIndex = 0;
-    private const int WheelIndex = 1; 
+    private const int WheelIndex = 1;
+    [SerializeField] private BirdManager _birdManager;
     
     void Start()
     {
@@ -31,6 +32,7 @@ public class ResetPlayers : MonoBehaviour
         _players.transform.position = _checkPoint;
         _killer = _players.transform.GetChild(ClownIndex).GetChild(0).GetComponent<Killer>();
         cameraFollower.Follow = _players.transform.GetChild(ClownIndex);  //TO change Camera Follower to other object change index (lines 12-13);
+        _birdManager.clown = _players.transform.GetChild(ClownIndex);
     }
 
     // Update is called once per frame

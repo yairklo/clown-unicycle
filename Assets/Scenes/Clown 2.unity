@@ -1213,6 +1213,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2085609399275588931, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: _birdManager
+      value: 
+      objectReference: {fileID: 1422497499}
+    - target: {fileID: 2085609399275588931, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
       propertyPath: cameraFollower
       value: 
       objectReference: {fileID: 812998162}

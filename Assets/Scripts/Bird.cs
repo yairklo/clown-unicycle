@@ -6,6 +6,7 @@ public class Bird : MonoBehaviour
 {
     [SerializeField] private float speed;
     [SerializeField] private float distanceFromClown;
+    [SerializeField] private float high;
 
     private bool isActive;
     // Start is called before the first frame update
@@ -25,7 +26,8 @@ public class Bird : MonoBehaviour
 
     public void CreateBird(Vector3 clownPosition)
     {
-        transform.position = clownPosition + Vector3.right * distanceFromClown;
+        transform.position = clownPosition + Vector3.right * distanceFromClown +
+                             Vector3.up * high;
         Activate();
     }
 

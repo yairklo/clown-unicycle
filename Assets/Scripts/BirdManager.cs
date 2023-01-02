@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class BirdManager : MonoBehaviour
 {
-    private Bird _bird;
+    private GameObject _bird;
 
-    [SerializeField] private Transform clown;
+    [SerializeField] public Transform clown;
 
     [SerializeField] private float birdCreationRate;
 
@@ -14,7 +14,10 @@ public class BirdManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        _bird =  Instantiate(Resources.Load("Bird")) as Bird;
+        _bird =  Instantiate(Resources.Load("Bird")) as GameObject;
+
+        StartCoroutine(CreateBird());
+
         
     }
 
@@ -27,7 +30,7 @@ public class BirdManager : MonoBehaviour
     private IEnumerator CreateBird()
     {
         yield return new WaitForSeconds(birdCreationRate);
-        _bird.CreateBird(clown.position);
+        _bird.GetComponent<Bird>().CreateBird(clown.position);
         StartCoroutine(KellBird());
         StartCoroutine(CreateBird());
     }
@@ -35,6 +38,6 @@ public class BirdManager : MonoBehaviour
     private IEnumerator KellBird()
     {
         yield return new WaitForSeconds(birdTimeLife);
-        _bird.StopActivity();
+        _bird.GetComponent<Bird>().StopActivity();
     }
 }
