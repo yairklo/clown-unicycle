@@ -21,7 +21,8 @@ public class CheckPoint : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D col)
     {
-        _checkPoint.SetCheckPoint(transform.position + Vector3.up * 2);
+        Debug.Log("hi");
+        _checkPoint.SetCheckPoint(transform.position + Vector3.up);
         Destroy(gameObject);
     }
 }

@@ -251,7 +251,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8824210383514181752, guid: 84018101b6fc0204da2755a094b447f0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 18.185534
+      value: 9.99
       objectReference: {fileID: 0}
     - target: {fileID: 8824210383514181752, guid: 84018101b6fc0204da2755a094b447f0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -303,7 +303,7 @@ GameObject:
   - component: {fileID: 221928176}
   - component: {fileID: 221928175}
   - component: {fileID: 221928178}
-  m_Layer: 9
+  m_Layer: 3
   m_Name: ground
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -1368,7 +1368,7 @@ GameObject:
   - component: {fileID: 1693642967}
   - component: {fileID: 1693642966}
   - component: {fileID: 1693642970}
-  m_Layer: 9
+  m_Layer: 3
   m_Name: large building
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1722,7 +1722,7 @@ GameObject:
   - component: {fileID: 1932519492}
   - component: {fileID: 1932519491}
   - component: {fileID: 1932519493}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: store
   m_TagString: Untagged
   m_Icon: {fileID: 0}

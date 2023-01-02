@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7449898875249395448}
-  - component: {fileID: 1961379741354385093}
   m_Layer: 0
   m_Name: Players
   m_TagString: Untagged
@@ -37,19 +36,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1961379741354385093
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1342547519562306141}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 32af2958489bedc449dab4da7adc538f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cameraFollower: {fileID: 0}
 --- !u!1 &7933673311339003404
 GameObject:
   m_ObjectHideFlags: 0
@@ -255,7 +241,7 @@ PointEffector2D:
   m_UseColliderMask: 1
   m_ColliderMask:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 512
   m_ForceMagnitude: 0
   m_ForceVariation: 0
   m_DistanceScale: 1
@@ -438,7 +424,7 @@ GameObject:
   - component: {fileID: 7933673312489076082}
   - component: {fileID: 7933673312489076044}
   - component: {fileID: 7933673312489076083}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Wheel
   m_TagString: wheel
   m_Icon: {fileID: 0}
@@ -580,7 +566,7 @@ GameObject:
   - component: {fileID: 7933673312654680711}
   - component: {fileID: 7933673312654680710}
   - component: {fileID: 7933673312654680707}
-  m_Layer: 3
+  m_Layer: 9
   m_Name: Clown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -742,7 +728,7 @@ GameObject:
   - component: {fileID: 7933673312730529638}
   - component: {fileID: 7933673312730529635}
   - component: {fileID: 7933673312730529634}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: Basket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -907,7 +893,7 @@ GameObject:
   - component: {fileID: 1720916301619467858}
   - component: {fileID: 8279767215694991107}
   - component: {fileID: 5720322928710892888}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: ClownCatalyst
   m_TagString: ClownCatalyst
   m_Icon: {fileID: 0}

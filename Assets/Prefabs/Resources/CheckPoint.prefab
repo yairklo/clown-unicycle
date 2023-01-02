@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7459885861982310619}
   - component: {fileID: 2703935843680723766}
   - component: {fileID: 7656496747284837822}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: CheckPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,7 +86,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_Sprite: {fileID: 21300000, guid: d5640b78fcdb94b45a87f6e733e97eb7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

@@ -3,19 +3,23 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Ground
+  - ClownCatalyst
+  - ClownCatcher
+  - wheel
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ground
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Wheel
+  - ClownCatalyst
+  - Basket
+  - Clown
+  - CheckPoint
   - 
   - 
   - 
