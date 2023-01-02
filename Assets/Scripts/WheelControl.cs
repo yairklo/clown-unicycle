@@ -43,8 +43,6 @@ public class WheelControl : MonoBehaviour
                 FlipClownAndSeat();
                 _direction = FaceDirection.Right;
             }
-
-
         }
 
         if (Input.GetKey(KeyCode.LeftArrow) & !_jumpMode & !Input.GetKey(KeyCode.RightArrow))

@@ -8,6 +8,7 @@ TagManager:
   - wheel
   - ClownCatcher
   - Ground
+  - ClownCatalyst
   layers:
   - Default
   - TransparentFX
@@ -17,8 +18,8 @@ TagManager:
   - UI
   - Unicycle
   - wheel
-  - 
-  - 
+  - ClownCatalyst
+  - ground
   - 
   - 
   - 
