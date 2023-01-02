@@ -20,7 +20,11 @@ TagManager:
   - wheel
   - ClownCatalyst
   - ground
+<<<<<<< HEAD
+  - CheckPoint
+=======
   - CameraLImits
+>>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
   - 
   - 
   - 

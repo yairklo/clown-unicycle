@@ -18,10 +18,11 @@ public class ResetPlayers : MonoBehaviour
     {
         Reset();
     }
-    
-    
-    // TODO updateCheckPoint
-    //private void updateCheckPoint();
+
+    public void SetCheckPoint(Vector3 location)
+    {
+        _checkPoint = location;
+    }
 
 
     private void Reset()
