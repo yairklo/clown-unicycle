@@ -234,10 +234,16 @@ Transform:
   m_Father: {fileID: 0}
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+  m_RootOrder: 6
+=======
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
+<<<<<<< HEAD
   m_RootOrder: 8
 =======
   m_RootOrder: 7
 >>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
+<<<<<<< HEAD
 =======
   m_RootOrder: 9
 >>>>>>> parent of f0e8af5 (put colliders on large building)
@@ -323,6 +329,71 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+=======
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &141525584
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2085609399275588931, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: cameraFollower
+      value: 
+      objectReference: {fileID: 812998162}
+    - target: {fileID: 6410804059832994015, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_Name
+      value: PlayersManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_RootOrder
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.0315825
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.7801669
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.069440894
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132571924858286309, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3849391dd024f1c47bfcc1764c7c5880, type: 3}
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
 --- !u!1 &221928174
 GameObject:
   m_ObjectHideFlags: 0
@@ -592,13 +663,22 @@ Transform:
   m_Father: {fileID: 0}
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+  m_RootOrder: 7
+=======
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
+<<<<<<< HEAD
   m_RootOrder: 9
 =======
   m_RootOrder: 8
 >>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
+<<<<<<< HEAD
 =======
   m_RootOrder: 10
 >>>>>>> parent of f0e8af5 (put colliders on large building)
+=======
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &398667743
 GameObject:
@@ -795,10 +875,16 @@ Transform:
   m_Father: {fileID: 0}
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+  m_RootOrder: 10
+=======
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
+<<<<<<< HEAD
   m_RootOrder: 13
 =======
   m_RootOrder: 11
 >>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
+<<<<<<< HEAD
 =======
   m_RootOrder: 14
 >>>>>>> parent of f0e8af5 (put colliders on large building)
@@ -892,6 +978,10 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+=======
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
 --- !u!1 &812998161
 GameObject:
   m_ObjectHideFlags: 0
@@ -927,8 +1017,13 @@ MonoBehaviour:
   m_StreamingVersion: 20170927
   m_Priority: 10
   m_StandbyUpdate: 2
+<<<<<<< HEAD
   m_LookAt: {fileID: 448631225}
   m_Follow: {fileID: 448631225}
+=======
+  m_LookAt: {fileID: 0}
+  m_Follow: {fileID: 0}
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
   m_Lens:
     FieldOfView: 60
     OrthographicSize: 5
@@ -963,13 +1058,22 @@ Transform:
   m_Father: {fileID: 0}
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+  m_RootOrder: 11
+=======
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
+<<<<<<< HEAD
   m_RootOrder: 14
 =======
   m_RootOrder: 12
 >>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
+<<<<<<< HEAD
 =======
   m_RootOrder: 15
 >>>>>>> parent of f0e8af5 (put colliders on large building)
+=======
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &925404770
 GameObject:
@@ -1268,13 +1372,22 @@ Transform:
   m_Father: {fileID: 0}
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+  m_RootOrder: 4
+=======
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
+<<<<<<< HEAD
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 =======
   m_RootOrder: 5
+<<<<<<< HEAD
 =======
   m_RootOrder: 7
 >>>>>>> parent of f0e8af5 (put colliders on large building)
+=======
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1354592537
 GameObject:
@@ -1305,10 +1418,16 @@ Transform:
   m_LocalPosition: {x: 0, y: 1.01, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
+<<<<<<< HEAD
   m_Children:
   - {fileID: 695336559}
   m_Father: {fileID: 223256440}
   m_RootOrder: 0
+=======
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 13
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 <<<<<<< HEAD
 >>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
@@ -1449,6 +1568,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+<<<<<<< HEAD
+=======
 --- !u!1001 &1477747910
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1717,10 +1838,14 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 =======
 >>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
+<<<<<<< HEAD
 =======
   m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 >>>>>>> parent of f0e8af5 (put colliders on large building)
+=======
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
 --- !u!1 &1565627617
 GameObject:
   m_ObjectHideFlags: 0
@@ -1938,13 +2063,22 @@ Transform:
   m_Father: {fileID: 0}
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+  m_RootOrder: 8
+=======
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
+<<<<<<< HEAD
   m_RootOrder: 11
 =======
   m_RootOrder: 9
 >>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
+<<<<<<< HEAD
 =======
   m_RootOrder: 12
 >>>>>>> parent of f0e8af5 (put colliders on large building)
+=======
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1745789927
 GameObject:
@@ -2030,13 +2164,22 @@ Transform:
   m_Father: {fileID: 0}
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+  m_RootOrder: 3
+=======
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
+<<<<<<< HEAD
   m_RootOrder: 5
 =======
   m_RootOrder: 4
 >>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
+<<<<<<< HEAD
 =======
   m_RootOrder: 6
 >>>>>>> parent of f0e8af5 (put colliders on large building)
+=======
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1831043085
 GameObject:
@@ -2240,13 +2383,22 @@ Transform:
   m_Father: {fileID: 0}
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+  m_RootOrder: 5
+=======
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
+<<<<<<< HEAD
   m_RootOrder: 7
 =======
   m_RootOrder: 6
 >>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
+<<<<<<< HEAD
 =======
   m_RootOrder: 8
 >>>>>>> parent of f0e8af5 (put colliders on large building)
+=======
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1971936465
 GameObject:
@@ -2281,9 +2433,15 @@ Transform:
   m_Father: {fileID: 0}
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+  m_RootOrder: 9
+=======
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
+<<<<<<< HEAD
   m_RootOrder: 12
 =======
   m_RootOrder: 10
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1981498742
 GameObject:
@@ -2436,10 +2594,17 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+<<<<<<< HEAD
 =======
 >>>>>>> parent of f0e8af5 (put colliders on large building)
+=======
+<<<<<<< HEAD
+  m_RootOrder: 12
+=======
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
   m_RootOrder: 13
 >>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
+>>>>>>> f1e2327f4e132a4331baf026d1a08e02f2639901
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2111112996
 GameObject:

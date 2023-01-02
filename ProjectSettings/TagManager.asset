@@ -3,19 +3,13 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags:
-  - unicycle
-  - wheel
-  - ClownCatcher
-  - Ground
-  - ClownCatalyst
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Clown
   - Water
   - UI
+<<<<<<< HEAD
   - Unicycle
   - wheel
   - ClownCatalyst
@@ -29,6 +23,13 @@ TagManager:
 =======
   - 
 >>>>>>> parent of f0e8af5 (put colliders on large building)
+=======
+  - 
+  - 
+  - 
+  - 
+  - 
+>>>>>>> 810533f982a4a75fb67d56adb21f2fa98b3da8ff
   - 
   - 
   - 
@@ -51,15 +52,6 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: background
-    uniqueID: 4159094929
-    locked: 0
   - name: Default
     uniqueID: 0
-    locked: 0
-  - name: Player
-    uniqueID: 293732787
-    locked: 0
-  - name: foreground
-    uniqueID: 4152692743
     locked: 0
