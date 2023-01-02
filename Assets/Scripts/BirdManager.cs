@@ -20,6 +20,16 @@ public class BirdManager : MonoBehaviour
 
         
     }
+    
+    void OnEnable ()
+    {
+        EventManager.StartListening ("Reset", SetClown);
+    }
+
+    void SetClown(object obj)
+    {
+        clown = (Transform)obj;
+    }
 
     // Update is called once per frame
     void Update()
