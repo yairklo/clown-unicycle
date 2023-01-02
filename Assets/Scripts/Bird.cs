@@ -19,7 +19,7 @@ public class Bird : MonoBehaviour
     {
         if (isActive)
         {
-            transform.position += Vector3.left * (speed * Time.deltaTime); 
+            transform.position += Vector3.left * (speed * Time.deltaTime);
         }   
     }
 
@@ -29,7 +29,7 @@ public class Bird : MonoBehaviour
         Activate();
     }
 
-    private void StopActivity()
+    public void StopActivity()
     {
         isActive = false;
         gameObject.SetActive(false);
