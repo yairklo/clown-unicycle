@@ -47,6 +47,7 @@ public class ClownControl : MonoBehaviour
     {
         if (col.CompareTag("ClownCatcher") & _jumpMode)
         {
+            Debug.Log("hi");
             _jumpMode = false;
             var wheelPosition = wheel.transform.position;
             basket.SetActive(true);
@@ -71,4 +72,7 @@ public class ClownControl : MonoBehaviour
     {
         return _jumpMode;
     }
+    
+    
+    // TODO change catalyst direction, and collision with ground
 }

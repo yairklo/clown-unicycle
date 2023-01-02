@@ -13,12 +13,13 @@ public class WheelControl : MonoBehaviour
     [SerializeField] private Rigidbody2D basket;
     
     public ClownControl clownControl;
+    public GameObject clownKiller;
     private float _speed = 100;
     private float _jumpSpeed = 10;
     private bool _jumpMode;
     private float _forceDirection = 1;
     private Rigidbody2D _rigidbody2D;
-    private FaceDirection _direction = FaceDirection.Right;  
+    private FaceDirection _direction = FaceDirection.Right;
 
     private void Awake()
     {
@@ -42,6 +43,8 @@ public class WheelControl : MonoBehaviour
             {
                 FlipClownAndSeat();
                 _direction = FaceDirection.Right;
+                var clownKillerRotation = clownKiller.transform.localScale;
+                clownKiller.transform.localScale = new Vector3(-clownKillerRotation.x, clownKillerRotation.y, clownKillerRotation.z);
             }
         }
 
@@ -52,6 +55,8 @@ public class WheelControl : MonoBehaviour
             {
                 FlipClownAndSeat();
                 _direction = FaceDirection.Left;
+                var clownKillerRotation = clownKiller.transform.localScale;
+                clownKiller.transform.localScale = new Vector3(-clownKillerRotation.x, clownKillerRotation.y, clownKillerRotation.z);
             }
         }
     }
