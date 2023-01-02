@@ -150,3 +150,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9438455f5eb068c46b39776467d23e8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  speed: 4
+  distanceFromClown: 13
