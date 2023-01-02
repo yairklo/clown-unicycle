@@ -3,28 +3,19 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags:
-  - unicycle
-  - wheel
-  - ClownCatcher
-  - Ground
-  - ClownCatalyst
+  tags: []
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Clown
+  - 
   - Water
   - UI
-  - Unicycle
-  - wheel
-  - ClownCatalyst
-  - ground
-<<<<<<< HEAD
-  - CheckPoint
-=======
-  - CameraLImits
->>>>>>> ccfd6127fd3dac85bea5f3aa761cb9deaa22c66c
+  - 
+  - 
+  - 
+  - 
+  - 
   - 
   - 
   - 
@@ -47,15 +38,6 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: background
-    uniqueID: 4159094929
-    locked: 0
   - name: Default
     uniqueID: 0
-    locked: 0
-  - name: Player
-    uniqueID: 293732787
-    locked: 0
-  - name: foreground
-    uniqueID: 4152692743
     locked: 0
