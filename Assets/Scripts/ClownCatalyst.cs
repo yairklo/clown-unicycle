@@ -4,17 +4,24 @@ using UnityEngine;
 
 public class ClownCatalyst : MonoBehaviour
 {
-    private List<Transform> _children;
+    private List<Transform> _children = new List<Transform>();
     // Start is called before the first frame update
     void Start()
     {
-        foreach(Transform child in transform)
+        getChildren(_children);
+    }
+
+    private void getChildren(List<Transform> children)
+    {
+        if (transform.childCount == 0)
         {
-            if (child == null)
-            {
-                return;
-            }
-            _children.Add(child);
+            return;
+        }
+        
+        foreach (Transform child in transform)
+        {
+            children.Add(child);
+            getChildren(children); 
         }
     }
 
