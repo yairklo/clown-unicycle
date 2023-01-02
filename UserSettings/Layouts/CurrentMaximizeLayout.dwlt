@@ -29,6 +29,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 200}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
+<<<<<<< Updated upstream
   controlID: 3821
 =======
     width: 1536
@@ -38,6 +39,9 @@ MonoBehaviour:
   vertical: 0
   controlID: 28
 >>>>>>> c887edbace910309e5912ec7397bb097ac743573
+=======
+  controlID: 1520
+>>>>>>> Stashed changes
 --- !u!114 &2
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -193,6 +197,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 200}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
+<<<<<<< Updated upstream
   controlID: 3822
 =======
     width: 1153.6
@@ -202,6 +207,9 @@ MonoBehaviour:
   vertical: 1
   controlID: 29
 >>>>>>> c887edbace910309e5912ec7397bb097ac743573
+=======
+  controlID: 1521
+>>>>>>> Stashed changes
 --- !u!114 &4
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -231,6 +239,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 100}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
+<<<<<<< Updated upstream
   controlID: 3823
 =======
     width: 1153.6
@@ -240,6 +249,9 @@ MonoBehaviour:
   vertical: 0
   controlID: 30
 >>>>>>> c887edbace910309e5912ec7397bb097ac743573
+=======
+  controlID: 1502
+>>>>>>> Stashed changes
 --- !u!114 &5
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -311,12 +323,16 @@ MonoBehaviour:
 <<<<<<< HEAD
       m_SelectedIDs: 
       m_LastClickedID: 0
+<<<<<<< Updated upstream
       m_ExpandedIDs: 0eb6ffff4ab7ffff7ab8ffffecdaffffeedaffff74dbffff02dcffff84dfffffb2e0ffff6ae1ffffaee1ffffeee1ffff94e2ffff2ae3ffffbce3ffff08e4ffff4ee4ffff94e4ffffdae4ffff2ee6ffff72e6ffff76e8ffff04e9ffff50e9ffff94e9ffffdce9ffff24ecffff48eeffff8ceeffff12f0ffff68f1ffff34f3ffffc8f4ffff0af5ffff4cf6ffff8cf6ffff42f8ffff90f8ffff0cfbfffff08600000c8c0000028d0000f8970000
 =======
       m_SelectedIDs: 5a020000
       m_LastClickedID: 0
       m_ExpandedIDs: 08bffeffd0ca0000daca000008cb0000
 >>>>>>> c887edbace910309e5912ec7397bb097ac743573
+=======
+      m_ExpandedIDs: 76e8ffff04e9ffff50e9ffff94e9ffffdce9ffff24ecffff48eeffff8ceeffff12f0ffff68f1ffff34f3ffffc8f4ffff0af5ffff4cf6ffff8cf6ffff42f8ffff90f8ffff0cfbffff
+>>>>>>> Stashed changes
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
