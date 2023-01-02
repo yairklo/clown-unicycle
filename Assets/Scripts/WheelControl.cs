@@ -23,7 +23,6 @@ public class WheelControl : MonoBehaviour
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
-        FlipClownAndSeat();
     }
 
     // Update is called once per frame
@@ -44,8 +43,6 @@ public class WheelControl : MonoBehaviour
                 FlipClownAndSeat();
                 _direction = FaceDirection.Right;
             }
-
-
         }
 
         if (Input.GetKey(KeyCode.LeftArrow) & !_jumpMode & !Input.GetKey(KeyCode.RightArrow))
