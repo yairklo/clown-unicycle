@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class NewResetPlayers : MonoBehaviour
 {
-    
+    [SerializeField] private float deathDelay;
     private Vector3 _checkPoint = Vector3.zero;
     private GameObject _players;
     private Killer _killer;
@@ -42,9 +42,15 @@ public class NewResetPlayers : MonoBehaviour
     {
         if (_killer.Kill())
         {
-            Destroy(_players);
-            Reset();
+            StartCoroutine(kill());
         }
+    }
+
+    private IEnumerator kill()
+    {
+        yield return new WaitForSeconds(deathDelay);
+        Destroy(_players);
+        Reset();
     }
     
 }
