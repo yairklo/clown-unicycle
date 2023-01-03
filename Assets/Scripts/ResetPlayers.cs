@@ -44,4 +44,5 @@ public class ResetPlayers : MonoBehaviour
             Reset();
         }
     }
+    
 }

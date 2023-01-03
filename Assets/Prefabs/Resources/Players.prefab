@@ -347,7 +347,7 @@ GameObject:
   - component: {fileID: 7933673311508708967}
   - component: {fileID: 7933673311508708960}
   - component: {fileID: 6728852624344064621}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: ClownCatcher
   m_TagString: ClownCatcher
   m_Icon: {fileID: 0}
@@ -405,7 +405,7 @@ CircleCollider2D:
   m_Enabled: 0
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -552,6 +552,7 @@ MonoBehaviour:
   seatSprite: {fileID: 7933673312730529632}
   basket: {fileID: 7933673312730529635}
   clownControl: {fileID: 7933673312654680707}
+  clownKiller: {fileID: 8191330270163688953}
 --- !u!1 &7933673312654680709
 GameObject:
   m_ObjectHideFlags: 0
