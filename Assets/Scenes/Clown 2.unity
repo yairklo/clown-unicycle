@@ -536,6 +536,7 @@ GameObject:
   m_Component:
   - component: {fileID: 398667744}
   - component: {fileID: 398667745}
+  - component: {fileID: 398667746}
   m_Layer: 0
   m_Name: Spot light
   m_TagString: Untagged
@@ -637,6 +638,18 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &398667746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 398667743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c0c20cc322113348a2f1df27146f6b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &431837162
 GameObject:
   m_ObjectHideFlags: 0
@@ -1208,6 +1221,7 @@ MonoBehaviour:
   clown: {fileID: 0}
   birdCreationRate: 10
   birdTimeLife: 5
+  isActive: 0
 --- !u!4 &1422497500
 Transform:
   m_ObjectHideFlags: 0
