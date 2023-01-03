@@ -31,7 +31,7 @@ public class ResetPlayers : MonoBehaviour
         _players =  Instantiate(Resources.Load("Players")) as GameObject;
         _players.transform.position = _checkPoint;
         _killer = _players.transform.GetChild(ClownIndex).GetChild(0).GetComponent<Killer>();
-        cameraFollower.Follow = _players.transform.GetChild(ClownIndex);  //TO change Camera Follower to other object change index (lines 12-13);
+        cameraFollower.Follow = _players.transform.GetChild(ClownIndex);  //TO change Camera Follower to other object change index (lines 14-15);
         //_birdManager.clown = _players.transform.GetChild(ClownIndex);
     }
 
