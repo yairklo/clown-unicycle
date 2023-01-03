@@ -14,8 +14,8 @@ public class WheelControl : MonoBehaviour
     
     public ClownControl clownControl;
     public GameObject clownKiller;
-    private float _speed = 100;
-    private float _jumpSpeed = 10;
+    [SerializeField] private float _speed = 100;
+    [SerializeField] private float _jumpSpeed = 10;
     private bool _jumpMode;
     private float _forceDirection = 1;
     private Rigidbody2D _rigidbody2D;
