@@ -11,6 +11,8 @@ public class BirdManager : MonoBehaviour
     [SerializeField] private float birdCreationRate;
 
     [SerializeField] private float birdTimeLife;
+
+    [SerializeField] private bool isActive;
     // Start is called before the first frame update
     void Start()
     {
@@ -40,8 +42,12 @@ public class BirdManager : MonoBehaviour
     private IEnumerator CreateBird()
     {
         yield return new WaitForSeconds(birdCreationRate);
-        _bird.GetComponent<Bird>().CreateBird(clown.position);
-        StartCoroutine(KellBird());
+        if (isActive)
+        {
+            _bird.GetComponent<Bird>().CreateBird(clown.position);
+            StartCoroutine(KellBird());
+        }
+
         StartCoroutine(CreateBird());
     }
 
