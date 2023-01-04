@@ -28,8 +28,9 @@ public class NewResetPlayers : MonoBehaviour
     }
 
 
-    private void Reset()
+    public void Reset()
     {
+        Destroy(_players);
         _players =  Instantiate(Resources.Load("Players")) as GameObject;
         _players.transform.position = _checkPoint;
         _killer = _players.transform.GetChild(ClownIndex).GetChild(0).GetComponent<NewKiller>();
@@ -51,7 +52,6 @@ public class NewResetPlayers : MonoBehaviour
     private IEnumerator kill()
     {
         yield return new WaitForSeconds(deathDelay);
-        Destroy(_players);
         Reset();
     }
     
