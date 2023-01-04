@@ -7,6 +7,7 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] private GameObject startMenu;
     [SerializeField] private NewResetPlayers _players;
+    [SerializeField] private GameObject rulesImage;
     public void PlayGame()
     {
         //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
@@ -22,5 +23,9 @@ public class MainMenu : MonoBehaviour
         UnityEditor.EditorApplication.isPlaying = false;
 #endif
         Application.Quit();
+    }
+
+    public void RulesButton(){
+        rulesImage.SetActive(true);
     }
 }
