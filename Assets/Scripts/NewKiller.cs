@@ -17,9 +17,9 @@ public class NewKiller : MonoBehaviour
 
     private void CheckDeath(float angle)
     {
-        Debug.Log(angle);
+        /*Debug.Log(angle);
         if (angle > deathAngle)
-            _killMe = true;
+            _killMe = true;*/
     }
 
     private void OnCollisionEnter2D(Collision2D col)
