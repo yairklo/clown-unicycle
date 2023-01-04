@@ -43,12 +43,15 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: background
+  - name: Background
     uniqueID: 3229637453
     locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: foreground
+  - name: Foreground
     uniqueID: 757006159
+    locked: 0
+  - name: Birds
+    uniqueID: 1575477559
     locked: 0
