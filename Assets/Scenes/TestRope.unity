@@ -1127,6 +1127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deathDelay: 0
+  wheelSpeed: 100
   cameraFollower: {fileID: 812998162}
 --- !u!1 &167979280
 GameObject:
