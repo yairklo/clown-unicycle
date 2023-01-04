@@ -35,9 +35,11 @@ public class Bird : MonoBehaviour
 
     public void StopActivity()
     {
-        isActive = false; 
-        StartCoroutine(FadeOut(_rendererBird));
-
+        if (isActive)
+        {
+            StartCoroutine(FadeOut(_rendererBird));
+            isActive = false;
+        }
     }
 
     private void Activate()
@@ -51,13 +53,17 @@ public class Bird : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D col)
     {
         if (col.CompareTag("ClownCatalyst"))
+        {
+            isActive = false;
             StartCoroutine(FadeOut(_rendererBird));
+            
+        }
+
     }
     
     private IEnumerator FadeOut(SpriteRenderer renderer)
     {
         Color c = renderer.color;
-
         for (float i = 0.25f; i >= 0; i -= Time.deltaTime)
         {
             renderer.color = new Color(c.r, c.g, c.b, i * 4);
