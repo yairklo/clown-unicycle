@@ -132,6 +132,7 @@ MonoBehaviour:
   speed: 5
   distanceFromClown: 10
   high: 1
+  _rendererBird: {fileID: 3547075033670876412}
 --- !u!95 &247978060
 Animator:
   serializedVersion: 4

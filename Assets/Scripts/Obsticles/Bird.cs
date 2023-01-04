@@ -8,6 +8,7 @@ public class Bird : MonoBehaviour
     [SerializeField] private float speed;
     [SerializeField] private float distanceFromClown;
     [SerializeField] private float high;
+    [SerializeField] private SpriteRenderer _rendererBird;
 
     private bool isActive;
     // Start is called before the first frame update
@@ -34,20 +35,41 @@ public class Bird : MonoBehaviour
 
     public void StopActivity()
     {
-        isActive = false;
-        gameObject.SetActive(false);
+        if (isActive)
+        {
+            StartCoroutine(FadeOut(_rendererBird));
+            isActive = false;
+        }
     }
 
     private void Activate()
     {
         isActive = true;
         gameObject.SetActive(true);
-
+        Color c = _rendererBird.color;
+        _rendererBird.color = new Color(c.r, c.g, c.b, 1);
     }
 
     private void OnTriggerEnter2D(Collider2D col)
     {
         if (col.CompareTag("ClownCatalyst"))
-            Debug.Log("Bird touched the clown");
+        {
+            isActive = false;
+            StartCoroutine(FadeOut(_rendererBird));
+            
+        }
+
     }
+    
+    private IEnumerator FadeOut(SpriteRenderer renderer)
+    {
+        Color c = renderer.color;
+        for (float i = 0.25f; i >= 0; i -= Time.deltaTime)
+        {
+            renderer.color = new Color(c.r, c.g, c.b, i * 4);
+            yield return null;
+        }
+        gameObject.SetActive(false);
+    }
+
 }
