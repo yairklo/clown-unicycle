@@ -35,6 +35,7 @@ public class NewStabilizers : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        _checkDeath(BasketAngle() * Mathf.Rad2Deg);
         if (!Input.GetKey(KeyCode.D) & !Input.GetKey(KeyCode.A)) /*| (Input.GetKey(KeyCode.D) & Input.GetKey(KeyCode.A))*/
         {
             stabilizer.forceMagnitude = 0;
@@ -59,7 +60,7 @@ public class NewStabilizers : MonoBehaviour
         return (Math.Max(basketCenter.position.y, wheelHeight) - wheelHeight) / _disFromWheel;
     }
 
-    public float BasketAngle()  // relative to Y axis (absolut value between basket and y axis, always between 90 to 0)
+    private float BasketAngle()  // relative to Y axis (absolut value between basket and y axis, always between 90 to 0)
     {
         return BasketMaxangle - Mathf.Asin(MathF.Min(BasketRelativeHeight(), 1));  // FIX: arcsin above 1 returns null
     }

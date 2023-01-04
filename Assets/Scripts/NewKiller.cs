@@ -17,8 +17,9 @@ public class NewKiller : MonoBehaviour
 
     private void CheckDeath(float angle)
     {
+        /*Debug.Log(angle);
         if (angle > deathAngle)
-            _killMe = true;
+            _killMe = true;*/
     }
 
     private void OnCollisionEnter2D(Collision2D col)
@@ -28,9 +29,14 @@ public class NewKiller : MonoBehaviour
             _killMe = true;
         }
     }
-    
-    
-    
+
+    private void OnTriggerEnter2D(Collider2D col)
+    {
+        if (col.gameObject.CompareTag("Ground"))
+            _killMe = true;
+    }
+
+
     public bool Kill()
     {
         return _killMe;

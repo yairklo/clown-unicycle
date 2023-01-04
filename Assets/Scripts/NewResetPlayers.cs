@@ -11,7 +11,7 @@ public class NewResetPlayers : MonoBehaviour
 
     private Vector3 _checkPoint = Vector3.zero;
     private GameObject _players;
-    private Killer _killer;
+    private NewKiller _killer;
     public CinemachineVirtualCamera cameraFollower;
     private const int ClownIndex = 0;
     private const int WheelIndex = 1;
@@ -28,11 +28,12 @@ public class NewResetPlayers : MonoBehaviour
     }
 
 
-    private void Reset()
+    public void Reset()
     {
+        Destroy(_players);
         _players =  Instantiate(Resources.Load("Players")) as GameObject;
         _players.transform.position = _checkPoint;
-        _killer = _players.transform.GetChild(ClownIndex).GetChild(0).GetComponent<Killer>();
+        _killer = _players.transform.GetChild(ClownIndex).GetChild(0).GetComponent<NewKiller>();
         Transform clown = _players.transform.GetChild(ClownIndex);
         EventManager.TriggerEvent("Reset", clown);
         cameraFollower.Follow = _players.transform.GetChild(ClownIndex);  //TO change Camera Follower to other object change index (lines 12-13);
@@ -51,7 +52,6 @@ public class NewResetPlayers : MonoBehaviour
     private IEnumerator kill()
     {
         yield return new WaitForSeconds(deathDelay);
-        Destroy(_players);
         Reset();
     }
     
