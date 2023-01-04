@@ -228,7 +228,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2686197}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 29.32, y: 0.24, z: 0}
+  m_LocalPosition: {x: 30.23, y: 0.24, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -337,6 +337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deathDelay: 0
+  withoutDeath: 0
   cameraFollower: {fileID: 812998162}
 --- !u!1 &221928174
 GameObject:
@@ -572,7 +573,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3819245916578326904, guid: 75b5721e58748bd43bcfca0c9e2c382c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.212573
+      value: 3.07
       objectReference: {fileID: 0}
     - target: {fileID: 3819245916578326904, guid: 75b5721e58748bd43bcfca0c9e2c382c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -815,7 +816,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 431837162}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 42.35, y: 3.21, z: 0}
+  m_LocalPosition: {x: 42.35, y: 3.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -920,8 +921,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 443120646}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 34.09, y: -0.24, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalPosition: {x: 34.71, y: -0.69, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -1331,7 +1332,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 989749617}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.47, y: 3.34, z: 0}
+  m_LocalPosition: {x: 15.66, y: 3.34, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1603,7 +1604,7 @@ MonoBehaviour:
   clown: {fileID: 0}
   birdCreationRate: 10
   birdTimeLife: 5
-  isActive: 0
+  isActive: 1
 --- !u!4 &1422497500
 Transform:
   m_ObjectHideFlags: 0
