@@ -3,11 +3,15 @@ using UnityEngine.SceneManagement;
 
 
 
-public class MainMenu : MonoBehaviour {
-    
+public class MainMenu : MonoBehaviour
+{
+    [SerializeField] private GameObject startMenu;
+    [SerializeField] private NewResetPlayers _players;
     public void PlayGame()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        startMenu.SetActive(false);
+        _players.Reset();
     }
 
     public void QuitGame()
