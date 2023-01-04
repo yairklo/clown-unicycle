@@ -7,6 +7,8 @@ using UnityEngine;
 public class NewResetPlayers : MonoBehaviour
 {
     [SerializeField] private float deathDelay;
+    [SerializeField] private bool withoutDeath;
+
     private Vector3 _checkPoint = Vector3.zero;
     private GameObject _players;
     private Killer _killer;
@@ -40,7 +42,7 @@ public class NewResetPlayers : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (_killer.Kill())
+        if (_killer.Kill() & !withoutDeath)
         {
             StartCoroutine(kill());
         }
