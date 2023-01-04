@@ -105,6 +105,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7933673311348077171}
   - component: {fileID: 7933673311348077128}
+  - component: {fileID: 5223887736529804896}
   - component: {fileID: 7933673311348077135}
   - component: {fileID: 7933673311348077134}
   - component: {fileID: 7933673311348077133}
@@ -183,6 +184,92 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &5223887736529804896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933673311348077170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fc976a61532e964aaa11d07906cee93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  basketCenter: {fileID: 7933673312730529633}
+  wheelCenter: {fileID: 7933673312489076047}
+  stabilizer: {fileID: 7933673311348077133}
+  maxForceMagnitude: 35
+  minForceMagnitude: 5
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -0.010864258
+      value: -0.07836914
+      inSlope: 7.2134833
+      outSlope: 7.2134833
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 5.948029
+      outSlope: 5.948029
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.13559753
+      value: 0.6349456
+      inSlope: 3.217448
+      outSlope: 3.217448
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.24912012
+      value: 0.8338736
+      inSlope: 1.1666963
+      outSlope: 1.1666963
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.45538634
+      value: 0.95372903
+      inSlope: 0.33301622
+      outSlope: 0.33301622
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0.110824265
+      outSlope: 0.110824265
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.0505539
+      value: 1.0069101
+      inSlope: 0.13668744
+      outSlope: 0.13668744
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!50 &7933673311348077135
 Rigidbody2D:
   serializedVersion: 4
@@ -257,7 +344,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7933673311348077170}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d8ab9fbb1a47d8947910653d5dd849c2, type: 3}
   m_Name: 
@@ -553,6 +640,8 @@ MonoBehaviour:
   basket: {fileID: 7933673312730529635}
   clownControl: {fileID: 7933673312654680707}
   clownKiller: {fileID: 8191330270163688953}
+  _speed: 100
+  _jumpSpeed: 10
 --- !u!1 &7933673312654680709
 GameObject:
   m_ObjectHideFlags: 0
@@ -569,7 +658,7 @@ GameObject:
   - component: {fileID: 7933673312654680707}
   m_Layer: 9
   m_Name: Clown
-  m_TagString: Untagged
+  m_TagString: Clown
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -893,7 +982,7 @@ GameObject:
   - component: {fileID: 4964590800471941179}
   - component: {fileID: 1720916301619467858}
   - component: {fileID: 8279767215694991107}
-  - component: {fileID: 5720322928710892888}
+  - component: {fileID: 9183264548005572811}
   m_Layer: 7
   m_Name: ClownCatalyst
   m_TagString: ClownCatalyst
@@ -1093,7 +1182,7 @@ PolygonCollider2D:
       - {x: -0.16814804, y: -0.6616204}
       - {x: -0.14962952, y: -0.57828707}
       - {x: -0.26074064, y: -0.54125005}
---- !u!114 &5720322928710892888
+--- !u!114 &9183264548005572811
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1102,6 +1191,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 8191330270163688953}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 988c0e2b6d139b448af2b3c22510e494, type: 3}
+  m_Script: {fileID: 11500000, guid: 7ff18d3e0f66e4a4cade26875bfc639e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _stabilizers: {fileID: 5223887736529804896}
+  deathAngle: 80
