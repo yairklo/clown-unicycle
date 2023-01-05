@@ -43,13 +43,13 @@ public class NewStabilizers : MonoBehaviour
             return;
         }
 
-        if (Input.GetKey(KeyCode.LeftArrow))
+        if (Input.GetKey(KeyCode.RightArrow))
         {
             stabilizer.transform.localPosition = Vector3.right;
             stabilizer.forceMagnitude =  AnimationCurveRegulation();
         }
         
-        if (Input.GetKey(KeyCode.RightArrow))
+        if (Input.GetKey(KeyCode.LeftArrow))
         {
             stabilizer.transform.localPosition = Vector3.left;
             stabilizer.forceMagnitude =  AnimationCurveRegulation();
