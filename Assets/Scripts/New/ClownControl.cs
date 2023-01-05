@@ -7,14 +7,14 @@ using UnityEngine.Serialization;
 public class ClownControl : MonoBehaviour
 {
     private float _jumpForce = 600;
-    private SpringJoint2D _springJoint2D;
+    //private SpringJoint2D _springJoint2D;
     private Rigidbody2D _rigidbody2D;
     private Transform _transform;
     private bool _jumpMode;
     public GameObject wheel;
     public GameObject basket;
     public GameObject stabilizer;
-    public Collider2D clownCatcher;
+    //public Collider2D clownCatcher;
     // Start is called before the first frame update
 
     private bool isFrozen = false;
@@ -26,7 +26,7 @@ public class ClownControl : MonoBehaviour
     {
         _checkPoint = Vector3.zero;
         _rigidbody2D = GetComponent<Rigidbody2D>();
-        _springJoint2D = GetComponent<SpringJoint2D>();
+        //_springJoint2D = GetComponent<SpringJoint2D>();
         _transform = GetComponent<Transform>();
         startPosition = new Vector3(0.363388389f, 1.98118722f, 0);
 
@@ -41,7 +41,7 @@ public class ClownControl : MonoBehaviour
         }*/
     }
     
-    private void Jump()
+    /*private void Jump()
     {
         _jumpMode = true;
         basket.SetActive(false);
@@ -49,11 +49,11 @@ public class ClownControl : MonoBehaviour
         _springJoint2D.enabled = false;
         _rigidbody2D.AddForce(_transform.up * _jumpForce);
         clownCatcher.enabled = true;
-    }
+    }*/
 
     private void OnTriggerEnter2D(Collider2D col)
     {
-        if (col.CompareTag("ClownCatcher") & _jumpMode)
+        /*if (col.CompareTag("ClownCatcher") & _jumpMode)
         {
             Debug.Log("hi");
             _jumpMode = false;
@@ -68,7 +68,7 @@ public class ClownControl : MonoBehaviour
             _transform.position = wheelPosition + Vector3.up * 1.6f; //  TODO 1.6???
             _springJoint2D.enabled = true;
             clownCatcher.enabled = false;
-        }
+        }*/
     }
 
     private static void ZeroRotation(GameObject go)

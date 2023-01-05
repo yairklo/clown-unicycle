@@ -7,27 +7,27 @@ using UnityEngine.Serialization;
 
 public class WheelControl : MonoBehaviour
 {
-    [SerializeField] private float horizontalJumpSpeed = 1.7f;
+    [SerializeField] private float jumpSpeed = 100f;
     [SerializeField] private SpriteRenderer clownSprite;
     [SerializeField] private SpriteRenderer seatSprite;
     [SerializeField] private Rigidbody2D basket;
-    
+    private Transform _basketTransform;
     public ClownControl clownControl;
     public GameObject clownKiller;
-    [SerializeField] private float _speed = 100;
-    [SerializeField] private float _jumpSpeed = 10;
+    [SerializeField] private float _speed = 10;
+    [SerializeField] private float _jumpSpeed = 100;
     private bool _jumpMode;
     private float _forceDirection = 1;
     private Rigidbody2D _rigidbody2D;
-    private FaceDirection _direction = FaceDirection.Right;
+    //private FaceDirection _direction = FaceDirection.Right;
     private bool isFrozen = false;
     private Vector3 startPosition;
     private Vector3 _checkPoint;
-
-
+    
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
+        _basketTransform = basket.GetComponent<Transform>();
         startPosition = new Vector3(0.441942215f, 0.525164127f, 0);
         _checkPoint = Vector3.zero;
     }
@@ -41,33 +41,35 @@ public class WheelControl : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
         {
-            _rigidbody2D.velocity *= horizontalJumpSpeed;
-            _rigidbody2D.velocity += Vector2.up * _jumpSpeed;
-            basket.velocity += Vector2.up * (3 * _jumpSpeed);
+            var basketDirection = Mathf.Deg2Rad * _basketTransform.rotation.eulerAngles.z + Mathf.PI / 2;
+            var vec = Vector2.up * Mathf.Sin(basketDirection) + Vector2.right * Mathf.Cos(basketDirection);
+            _rigidbody2D.velocity += jumpSpeed * vec;
+            //_rigidbody2D.velocity += Vector2.up * _jumpSpeed;
+            //basket.velocity += Vector2.up * (3 * _jumpSpeed);
         }
 
         if (Input.GetKey(KeyCode.D) & !_jumpMode & !Input.GetKey(KeyCode.A))
         {
             _forceDirection = 1;
-            if (_direction != FaceDirection.Right & !clownControl.ClownInJump())
+            /*if (_direction != FaceDirection.Right & !clownControl.ClownInJump())
             {
                 FlipClownAndSeat();
                 _direction = FaceDirection.Right;
                 var clownKillerRotation = clownKiller.transform.localScale;
                 clownKiller.transform.localScale = new Vector3(-clownKillerRotation.x, clownKillerRotation.y, clownKillerRotation.z);
-            }
+            }*/
         }
 
         if (Input.GetKey(KeyCode.A) & !_jumpMode & !Input.GetKey(KeyCode.D))
         {
             _forceDirection = -1;
-            if (_direction != FaceDirection.Left  & !clownControl.ClownInJump())
+            /*if (_direction != FaceDirection.Left  & !clownControl.ClownInJump())
             {
                 FlipClownAndSeat();
                 _direction = FaceDirection.Left;
                 var clownKillerRotation = clownKiller.transform.localScale;
                 clownKiller.transform.localScale = new Vector3(-clownKillerRotation.x, clownKillerRotation.y, clownKillerRotation.z);
-            }
+            }*/
         }
     }
 
@@ -132,5 +134,4 @@ public class WheelControl : MonoBehaviour
         transform.position = startPosition + _checkPoint;
         transform.rotation = Quaternion.identity;
     }
-
 }

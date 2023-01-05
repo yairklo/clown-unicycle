@@ -23,7 +23,6 @@ public class NewKiller : MonoBehaviour
     }
     
     
-
     private void OnCollisionEnter2D(Collision2D col)
     {
         if (col.gameObject.CompareTag("Ground"))
@@ -35,7 +34,9 @@ public class NewKiller : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D col)
     {
         if (col.gameObject.CompareTag("Ground"))
+        {
             _killMe = true;
+        }
     }
 
 
@@ -48,6 +49,4 @@ public class NewKiller : MonoBehaviour
     {
         EventManager.StartListening ("Reset", (x)=>_killMe = false);
     }
-    
-    
 }

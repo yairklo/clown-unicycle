@@ -93,7 +93,6 @@ public class NewStabilizers : MonoBehaviour
         isFrozen = true;
     }
 
-
     void UnFreeze(object obj)
     {
         isFrozen = false;
