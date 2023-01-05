@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ResetPlayers1 : MonoBehaviour
@@ -28,11 +29,6 @@ public class ResetPlayers1 : MonoBehaviour
         Reset();
     }
 
-    public void SetCheckPoint(Vector3 location)
-    {
-        _checkPoint = location;
-    }
-    
 
     public void Reset()
     {
@@ -75,6 +71,11 @@ public class ResetPlayers1 : MonoBehaviour
     {
         isFrozen = true;
         EventManager.TriggerEvent("Freeze", _checkPoint);
+    }
+
+    void OnEnable()
+    {
+        EventManager.StartListening("CheckPoint", (x)=> _checkPoint = (Vector3)x);
     }
     
     /*private IEnumerator DoFreeze()

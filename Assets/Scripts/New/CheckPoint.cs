@@ -6,11 +6,11 @@ using UnityEngine;
 
 public class CheckPoint : MonoBehaviour
 {
-    private ResetPlayers1 _checkPoint;
+    //private ResetPlayers _checkPoint;
     // Start is called before the first frame update
     void Awake()
     {
-        _checkPoint = GameObject.FindObjectOfType<ResetPlayers1>();
+        //_checkPoint = GameObject.FindObjectOfType<ResetPlayers>();
     }
 
     // Update is called once per frame
@@ -21,7 +21,8 @@ public class CheckPoint : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D col)
     {
-        _checkPoint.SetCheckPoint(transform.position + Vector3.up);
-        //Destroy(gameObject);
+        //_checkPoint.SetCheckPoint(transform.position + Vector3.up);
+        EventManager.TriggerEvent("CheckPoint", transform.position + Vector3.up);
+        Destroy(gameObject); //Maybe the player will go back in the game, then it's not sure we want to destroy
     }
 }
