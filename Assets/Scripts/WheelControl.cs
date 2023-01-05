@@ -20,23 +20,33 @@ public class WheelControl : MonoBehaviour
     private float _forceDirection = 1;
     private Rigidbody2D _rigidbody2D;
     private FaceDirection _direction = FaceDirection.Right;
+    private bool isFrozen = false;
+    private Vector3 startPosition;
+    private Vector3 _checkPoint;
+
 
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
+        startPosition = new Vector3(0.441942215f, 0.525164127f, 0);
+        _checkPoint = Vector3.zero;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.UpArrow) & !_jumpMode)
+        if (isFrozen)
+        {
+            return;
+        }
+        if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
         {
             _rigidbody2D.velocity *= horizontalJumpSpeed;
             _rigidbody2D.velocity += Vector2.up * _jumpSpeed;
             basket.velocity += Vector2.up * (3 * _jumpSpeed);
         }
 
-        if (Input.GetKey(KeyCode.RightArrow) & !_jumpMode & !Input.GetKey(KeyCode.LeftArrow))
+        if (Input.GetKey(KeyCode.D) & !_jumpMode & !Input.GetKey(KeyCode.A))
         {
             _forceDirection = 1;
             if (_direction != FaceDirection.Right & !clownControl.ClownInJump())
@@ -48,7 +58,7 @@ public class WheelControl : MonoBehaviour
             }
         }
 
-        if (Input.GetKey(KeyCode.LeftArrow) & !_jumpMode & !Input.GetKey(KeyCode.RightArrow))
+        if (Input.GetKey(KeyCode.A) & !_jumpMode & !Input.GetKey(KeyCode.D))
         {
             _forceDirection = -1;
             if (_direction != FaceDirection.Left  & !clownControl.ClownInJump())
@@ -94,6 +104,33 @@ public class WheelControl : MonoBehaviour
         Right,
         Left
     }
+    
+    void OnEnable ()
+    {
+        EventManager.StartListening ("Freeze", Freeze);
+        EventManager.StartListening ("UnFreeze", UnFreeze);
+        EventManager.StartListening ("Reset", Reset);
 
+    }
+
+    void Freeze(object obj)
+    {
+        _rigidbody2D.constraints = RigidbodyConstraints2D.FreezeAll;
+        isFrozen = true;
+        _checkPoint = (Vector3)obj;
+    }
+
+
+    void UnFreeze(object obj)
+    {
+        _rigidbody2D.constraints = RigidbodyConstraints2D.None;
+        isFrozen = false;
+    }
+
+    private void Reset(object obj)
+    {
+        transform.position = startPosition + _checkPoint;
+        transform.rotation = Quaternion.identity;
+    }
 
 }

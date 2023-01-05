@@ -16,6 +16,7 @@ public class NewStabilizers : MonoBehaviour
     private const float BasketMaxangle = Mathf.PI/2;
     [SerializeField] private AnimationCurve curve;
     private Action<float> _checkDeath;
+    private bool isFrozen = false;
 
     // Start is called before the first frame update
     private void Awake()
@@ -36,18 +37,19 @@ public class NewStabilizers : MonoBehaviour
     void Update()
     {
         _checkDeath(BasketAngle() * Mathf.Rad2Deg);
-        if (!Input.GetKey(KeyCode.D) & !Input.GetKey(KeyCode.A)) /*| (Input.GetKey(KeyCode.D) & Input.GetKey(KeyCode.A))*/
+        if (isFrozen | (!Input.GetKey(KeyCode.RightArrow) & !Input.GetKey(KeyCode.LeftArrow))) /*| (Input.GetKey(KeyCode.D) & Input.GetKey(KeyCode.A))*/
         {
             stabilizer.forceMagnitude = 0;
+            return;
         }
 
-        if (Input.GetKey(KeyCode.D))
+        if (Input.GetKey(KeyCode.LeftArrow))
         {
             stabilizer.transform.localPosition = Vector3.right;
             stabilizer.forceMagnitude =  AnimationCurveRegulation();
         }
         
-        if (Input.GetKey(KeyCode.A))
+        if (Input.GetKey(KeyCode.RightArrow))
         {
             stabilizer.transform.localPosition = Vector3.left;
             stabilizer.forceMagnitude =  AnimationCurveRegulation();
@@ -79,6 +81,21 @@ public class NewStabilizers : MonoBehaviour
     {
         return -minForceMagnitude - maxForceMagnitude * (1 - BasketRelativeHeight());
     }
+    
+    void OnEnable ()
+    {
+        EventManager.StartListening ("Freeze", Freeze);
+        EventManager.StartListening ("UnFreeze", UnFreeze);
+    }
+
+    void Freeze(object obj)
+    {
+        isFrozen = true;
+    }
 
 
+    void UnFreeze(object obj)
+    {
+        isFrozen = false;
+    }
 }

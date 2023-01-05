@@ -21,6 +21,8 @@ public class NewKiller : MonoBehaviour
         if (angle > deathAngle)
             _killMe = true;*/
     }
+    
+    
 
     private void OnCollisionEnter2D(Collision2D col)
     {
@@ -41,4 +43,11 @@ public class NewKiller : MonoBehaviour
     {
         return _killMe;
     }
+    
+    void OnEnable ()
+    {
+        EventManager.StartListening ("Reset", (x)=>_killMe = false);
+    }
+    
+    
 }

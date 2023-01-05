@@ -16,21 +16,29 @@ public class ClownControl : MonoBehaviour
     public GameObject stabilizer;
     public Collider2D clownCatcher;
     // Start is called before the first frame update
-    void Start()
+
+    private bool isFrozen = false;
+    private Vector3 startPosition;
+    private Vector3 _checkPoint;
+
+
+    void Awake()
     {
+        _checkPoint = Vector3.zero;
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _springJoint2D = GetComponent<SpringJoint2D>();
         _transform = GetComponent<Transform>();
+        startPosition = new Vector3(0.363388389f, 1.98118722f, 0);
 
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
+        /*if (Input.GetKeyDown(KeyCode.W) & !_jumpMode & !isFrozen)
         {
             Jump();
-        }
+        }*/
     }
     
     private void Jump()
@@ -73,6 +81,33 @@ public class ClownControl : MonoBehaviour
         return _jumpMode;
     }
     
+    void OnEnable ()
+    {
+        EventManager.StartListening ("Freeze", Freeze);
+        EventManager.StartListening ("UnFreeze", UnFreeze);
+        EventManager.StartListening ("Reset", Reset);
+
+    }
+
+    void Freeze(object obj)
+    {
+        _rigidbody2D.constraints = RigidbodyConstraints2D.FreezeAll;
+        isFrozen = true;
+        _checkPoint = (Vector3)obj;
+    }
+
+
+    void UnFreeze(object obj)
+    {
+        _rigidbody2D.constraints = RigidbodyConstraints2D.None;
+        isFrozen = false;
+    }
+    
+    private void Reset(object obj)
+    {
+        transform.position = startPosition + _checkPoint;
+        transform.rotation = Quaternion.identity;
+    }
     
     // TODO change catalyst direction, and collision with ground
 }
