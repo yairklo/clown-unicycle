@@ -10,16 +10,13 @@ public class ResetPlayers1 : MonoBehaviour
     [SerializeField] private float deathDelay;
     [SerializeField] private bool withoutDeath;
     [SerializeField] private GameObject gameOverCanvas;
-    [SerializeField] private Transform clown;
     private bool isDead = false;
     private bool isFrozen = false;
     private bool isKeyDown = false;
 
     private Vector3 _checkPoint = Vector3.zero;
     [SerializeField] private NewKiller _killer;
-    public CinemachineVirtualCamera cameraFollower;
-    private const int ClownIndex = 0;
-    private const int WheelIndex = 1;
+    
 
 
     //[SerializeField] private BirdManager _birdManager;
@@ -27,12 +24,18 @@ public class ResetPlayers1 : MonoBehaviour
     void Start()
     {
         Reset();
+        InvokeRepeating(nameof(GetFps), 1, 1);
+    }
+
+    void GetFps()
+    {
+        Debug.Log((int) (1f/Time.unscaledDeltaTime));
     }
 
 
     public void Reset()
     {
-        EventManager.TriggerEvent("Reset", clown);
+        EventManager.TriggerEvent("Reset", null);
         DoFreeze();
         isDead = false;
     }
@@ -41,8 +44,8 @@ public class ResetPlayers1 : MonoBehaviour
     void Update()
     {
         if ((Input.GetKeyDown(KeyCode.A) | Input.GetKeyDown(KeyCode.D) |
-            Input.GetKeyDown(KeyCode.LeftArrow) | Input.GetKeyDown(KeyCode.UpArrow) |
-            Input.GetKeyDown(KeyCode.RightArrow)) & !isDead)
+             Input.GetKeyDown(KeyCode.LeftArrow) | Input.GetKeyDown(KeyCode.W) |
+             Input.GetKeyDown(KeyCode.RightArrow)) & !isDead)
         {
             if (isFrozen)
             {
@@ -77,31 +80,5 @@ public class ResetPlayers1 : MonoBehaviour
     {
         EventManager.StartListening("CheckPoint", (x)=> _checkPoint = (Vector3)x);
     }
-    
-    /*private IEnumerator DoFreeze()
-    {
-        isFrozen = true;
-        var clearFlags = _camera.clearFlags;
-        var cullingMask = _camera.cullingMask;
-        _camera.clearFlags = CameraClearFlags.Nothing;
-        //yield return null;
-        _camera.cullingMask = 0;
-        
-        yield return new WaitUntil(()=>isKeyDown);
-        
-        _camera.clearFlags = clearFlags;
-        _camera.cullingMask = cullingMask;
-        isFrozen = false;
-    }
-    
-    IEnumerator FreezeCam()
-    {
-        //yield return null;
-        Camera.main.clearFlags = CameraClearFlags.Nothing;
-        yield return null;
-        Camera.main.cullingMask = 0;
-    }*/
-    
-    
     
 }
