@@ -614,6 +614,10 @@ MonoBehaviour:
   deathDelay: 1
   withoutDeath: 0
   gameOverCanvas: {fileID: 0}
+  isDead: 0
+  isFrozen: 0
+  isKeyDown: 0
+  _checkPoint: {x: 0, y: 0, z: 0}
   _players: {fileID: 540268495}
   _killer: {fileID: 822440488}
   cameraFollower: {fileID: 812998162}
@@ -1665,7 +1669,7 @@ MonoBehaviour:
   m_Priority: 10
   m_StandbyUpdate: 2
   m_LookAt: {fileID: 0}
-  m_Follow: {fileID: 0}
+  m_Follow: {fileID: 1995070689}
   m_Lens:
     FieldOfView: 60
     OrthographicSize: 5
@@ -1891,7 +1895,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startMenu: {fileID: 768992420}
-  _players: {fileID: 155259523}
+  _players: {fileID: 155259526}
   rulesImage: {fileID: 381285957}
 --- !u!224 &966500676
 RectTransform:

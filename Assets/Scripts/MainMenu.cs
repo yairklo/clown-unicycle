@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private GameObject startMenu;
-    [SerializeField] private NewResetPlayers _players;
+    [SerializeField] private ResetPlayers1 _players;
     [SerializeField] private GameObject rulesImage;
     public void PlayGame()
     {

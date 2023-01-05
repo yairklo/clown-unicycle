@@ -26,7 +26,7 @@ public class NewResetPlayers : MonoBehaviour
 
     void Start()
     {
-        _players =  Instantiate(Resources.Load("Players"), _checkPoint, Quaternion.identity)
+        _players = Instantiate(Resources.Load("Players"), _checkPoint, Quaternion.identity)
             as GameObject;
         Reset();
     }
@@ -35,7 +35,7 @@ public class NewResetPlayers : MonoBehaviour
     {
         _checkPoint = location;
     }
-    
+
 
     public void Reset()
     {
@@ -43,7 +43,9 @@ public class NewResetPlayers : MonoBehaviour
         Transform clown = _players.transform.GetChild(ClownIndex);
         EventManager.TriggerEvent("Reset", clown);
         DoFreeze();
-        cameraFollower.Follow = _players.transform.GetChild(ClownIndex); //TO change Camera Follower to other object change index (lines 12-13);
+        cameraFollower.Follow =
+            _players.transform
+                .GetChild(ClownIndex); //TO change Camera Follower to other object change index (lines 12-13);
         isDead = false;
     }
 
@@ -62,6 +64,7 @@ public class NewResetPlayers : MonoBehaviour
                 EventManager.TriggerEvent("UnFreeze", _checkPoint);
             }
         }
+
         if (_killer.Kill() & !withoutDeath & !isDead)
         {
             isDead = true;
@@ -69,6 +72,7 @@ public class NewResetPlayers : MonoBehaviour
             {
                 DoFreeze();
             }
+
             StartCoroutine(kill());
         }
     }
@@ -84,31 +88,31 @@ public class NewResetPlayers : MonoBehaviour
         isFrozen = true;
         EventManager.TriggerEvent("Freeze", _checkPoint);
     }
-    
-    /*private IEnumerator DoFreeze()
-    {
-        isFrozen = true;
-        var clearFlags = _camera.clearFlags;
-        var cullingMask = _camera.cullingMask;
-        _camera.clearFlags = CameraClearFlags.Nothing;
-        //yield return null;
-        _camera.cullingMask = 0;
-        
-        yield return new WaitUntil(()=>isKeyDown);
-        
-        _camera.clearFlags = clearFlags;
-        _camera.cullingMask = cullingMask;
-        isFrozen = false;
-    }
-    
-    IEnumerator FreezeCam()
-    {
-        //yield return null;
-        Camera.main.clearFlags = CameraClearFlags.Nothing;
-        yield return null;
-        Camera.main.cullingMask = 0;
-    }*/
-    
-    
-    
 }
+/*private IEnumerator DoFreeze()
+{
+    isFrozen = true;
+    var clearFlags = _camera.clearFlags;
+    var cullingMask = _camera.cullingMask;
+    _camera.clearFlags = CameraClearFlags.Nothing;
+    //yield return null;
+    _camera.cullingMask = 0;
+    
+    yield return new WaitUntil(()=>isKeyDown);
+    
+    _camera.clearFlags = clearFlags;
+    _camera.cullingMask = cullingMask;
+    isFrozen = false;
+}
+
+IEnumerator FreezeCam()
+{
+    //yield return null;
+    Camera.main.clearFlags = CameraClearFlags.Nothing;
+    yield return null;
+    Camera.main.cullingMask = 0;
+}#1#
+
+
+
+}*/
