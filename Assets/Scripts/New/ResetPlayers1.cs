@@ -59,7 +59,6 @@ public class ResetPlayers1 : MonoBehaviour
             isDead = true;
             if (!isFrozen)
             {
-                Debug.Log("Freeze");
                 DoFreeze();
             }
             StartCoroutine(kill());

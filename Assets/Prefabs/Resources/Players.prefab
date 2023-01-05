@@ -81,7 +81,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7933673311339003404}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.46000004, y: 1.48, z: 0}
+  m_LocalPosition: {x: 0.46000004, y: 1.4799998, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -579,7 +579,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b824d7f5c0ff5da4f94d0ceb5f0718af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  horizontalJumpSpeed: 1.7
+  jumpSpeed: 100
   clownSprite: {fileID: 7933673312654680705}
   seatSprite: {fileID: 7933673312730529632}
   basket: {fileID: 7933673312730529635}
@@ -926,7 +926,13 @@ GameObject:
   - component: {fileID: 4964590800471941179}
   - component: {fileID: 1720916301619467858}
   - component: {fileID: 9183264548005572811}
-  - component: {fileID: 3418351775806506593}
+  - component: {fileID: 1916220521614076920}
+  - component: {fileID: 4710908307308151934}
+  - component: {fileID: 3114883452358495066}
+  - component: {fileID: 5293304316308626559}
+  - component: {fileID: 350328386200194482}
+  - component: {fileID: 1740656522999357968}
+  - component: {fileID: 8259323294636364606}
   m_Layer: 7
   m_Name: ClownCatalyst
   m_TagString: ClownCatalyst
@@ -1015,8 +1021,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stabilizers: {fileID: 5223887736529804896}
   deathAngle: 80
---- !u!68 &3418351775806506593
-EdgeCollider2D:
+--- !u!58 &1916220521614076920
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1028,20 +1034,132 @@ EdgeCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.1, y: 0.98}
+  serializedVersion: 2
+  m_Radius: 0.65
+--- !u!58 &4710908307308151934
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8191330270163688953}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.75, y: 0.68}
+  serializedVersion: 2
+  m_Radius: 0.42
+--- !u!58 &3114883452358495066
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8191330270163688953}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.52, y: 1.87}
+  serializedVersion: 2
+  m_Radius: 0.28
+--- !u!58 &5293304316308626559
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8191330270163688953}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.65, y: 1.57}
+  serializedVersion: 2
+  m_Radius: 0.18
+--- !u!61 &350328386200194482
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8191330270163688953}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.79, y: 1.51}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.42, y: 0.215}
+    oldSize: {x: 3.2222223, y: 3.1203704}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.59, y: 0.19}
   m_EdgeRadius: 0
-  m_Points:
-  - {x: -0.17219996, y: 1.577055}
-  - {x: 0.26465464, y: 1.9712768}
-  - {x: 0.65182734, y: 2.234901}
-  - {x: 0.8675294, y: 1.5574942}
-  - {x: 0.6855526, y: 1.1117349}
-  - {x: 0.994647, y: 0.9489775}
-  - {x: 0.8905606, y: 0.41341496}
-  - {x: -0.27929592, y: 0.39573812}
-  - {x: -0.53937864, y: 0.98274565}
-  - {x: -0.16445518, y: 1.6667604}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0
+--- !u!61 &1740656522999357968
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8191330270163688953}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.07, y: 1.75}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.42, y: 0.215}
+    oldSize: {x: 3.2222223, y: 3.1203704}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 1.15, y: 0.23}
+  m_EdgeRadius: 0
+--- !u!61 &8259323294636364606
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8191330270163688953}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.31, y: 0.22}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.42, y: 0.215}
+    oldSize: {x: 3.2222223, y: 3.1203704}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.31, y: 0.81}
+  m_EdgeRadius: 0
