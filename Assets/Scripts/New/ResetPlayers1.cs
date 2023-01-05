@@ -44,14 +44,12 @@ public class ResetPlayers1 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.A) | Input.GetKeyDown(KeyCode.D) |
+        if ((Input.GetKeyDown(KeyCode.A) | Input.GetKeyDown(KeyCode.D) |
             Input.GetKeyDown(KeyCode.LeftArrow) | Input.GetKeyDown(KeyCode.UpArrow) |
-            Input.GetKeyDown(KeyCode.RightArrow))
+            Input.GetKeyDown(KeyCode.RightArrow)) & !isDead)
         {
-            Debug.Log("key down");
             if (isFrozen)
             {
-                Debug.Log("UnFreeze event");
                 isFrozen = false;
                 EventManager.TriggerEvent("UnFreeze", _checkPoint);
             }
@@ -61,6 +59,7 @@ public class ResetPlayers1 : MonoBehaviour
             isDead = true;
             if (!isFrozen)
             {
+                Debug.Log("Freeze");
                 DoFreeze();
             }
             StartCoroutine(kill());
