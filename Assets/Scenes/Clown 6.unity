@@ -630,7 +630,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42b82a249e6b47dc907a7a4c6adfd716, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  deathDelay: 0
+  deathDelay: 1
   withoutDeath: 0
   gameOverCanvas: {fileID: 0}
   clown: {fileID: 1995070689}
