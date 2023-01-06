@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 
 public class ClownControl : MonoBehaviour
 {
-    private float _jumpForce = 600;
+    //private float _jumpForce = 600;
     //private SpringJoint2D _springJoint2D;
     private Rigidbody2D _rigidbody2D;
     private Transform _transform;
@@ -108,6 +108,4 @@ public class ClownControl : MonoBehaviour
         transform.position = startPosition + _checkPoint;
         transform.rotation = Quaternion.identity;
     }
-    
-    // TODO change catalyst direction, and collision with ground
 }
