@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class Collectable : MonoBehaviour
 {
+    [SerializeField] private int id;
     // Start is called before the first frame update
     void Start()
     {
@@ -19,7 +20,9 @@ public class Collectable : MonoBehaviour
     {
         if (col.CompareTag("ClownCatalyst") || col.CompareTag("wheel"))
         {
+            EventManager.TriggerEvent("PointTaken", id);
             Destroy(gameObject);
         }
     }
+    
 }
