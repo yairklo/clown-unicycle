@@ -50,7 +50,7 @@ public class Bird : MonoBehaviour
         _rendererBird.color = new Color(c.r, c.g, c.b, 1);
     }
 
-    private void OnTriggerEnter2D(Collider2D col)
+    private void OnCollisionEnter2D(Collider2D col)
     {
         if (col.CompareTag("ClownCatalyst"))
         {
