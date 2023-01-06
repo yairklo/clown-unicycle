@@ -9,6 +9,11 @@ TagManager:
   - ClownCatcher
   - wheel
   - Clown
+  - Jumpable & Undeadly
+  - Jumpable & Deadly
+  - Jumpable Only
+  - Deadly Only
+  - Collectable
   layers:
   - Default
   - TransparentFX
@@ -21,11 +26,11 @@ TagManager:
   - Basket
   - Clown
   - CheckPoint
-  - ClownCatcher
-  - 
-  - 
-  - 
-  - 
+  - Jumpable & Deadly
+  - Jumpable & Undeadly
+  - Jumpable Only
+  - Deadly Only
+  - Collectable
   - 
   - 
   - 

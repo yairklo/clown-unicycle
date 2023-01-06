@@ -22,7 +22,7 @@ public class CheckPoint : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D col)
     {
         //_checkPoint.SetCheckPoint(transform.position + Vector3.up);
-        EventManager.TriggerEvent("CheckPoint", transform.position + Vector3.up);
-        Destroy(gameObject); //Maybe the player will go back in the game, then it's not sure we want to destroy
+        EventManager.TriggerEvent("CheckPoint", transform.position);
+        Destroy(gameObject); 
     }
 }
