@@ -35,7 +35,12 @@ public class NewKiller : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D col)
     {
-           
+        if (col.gameObject.CompareTag("Ground")
+            || col.gameObject.CompareTag("Jumpable & Deadly")
+            || col.gameObject.CompareTag("Deadly Only"))
+        {
+            _killMe = true;
+        }  
     }
 
 
