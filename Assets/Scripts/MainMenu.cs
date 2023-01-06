@@ -12,7 +12,7 @@ public class MainMenu : MonoBehaviour
     {
         //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         startMenu.SetActive(false);
-        _players.Reset();
+        _players.ResetPlayer();
     }
 
     public void QuitGame()

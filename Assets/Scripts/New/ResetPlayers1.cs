@@ -12,7 +12,6 @@ public class ResetPlayers1 : MonoBehaviour
     [SerializeField] private GameObject gameOverCanvas;
     private bool isDead = false;
     private bool isFrozen = false;
-    private bool isKeyDown = false;
 
     private Vector3 _checkPoint = Vector3.zero;
     [SerializeField] private NewKiller _killer;
@@ -23,7 +22,7 @@ public class ResetPlayers1 : MonoBehaviour
 
     void Start()
     {
-        Reset();
+        ResetPlayer();
         InvokeRepeating(nameof(GetFps), 1, 1);
     }
 
@@ -33,19 +32,22 @@ public class ResetPlayers1 : MonoBehaviour
     }
 
 
-    public void Reset()
+    public void ResetPlayer()
     {
         EventManager.TriggerEvent("Reset", null);
-        DoFreeze();
+        if (!isFrozen)
+        {
+            DoFreeze();
+        }
         isDead = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if ((Input.GetKeyDown(KeyCode.A) | Input.GetKeyDown(KeyCode.D) |
-             Input.GetKeyDown(KeyCode.LeftArrow) | Input.GetKeyDown(KeyCode.W) |
-             Input.GetKeyDown(KeyCode.RightArrow)) & !isDead)
+        if (!isDead & Input.anyKeyDown)//(Input.GetKeyDown(KeyCode.A) | Input.GetKeyDown(KeyCode.D) |
+                      //Input.GetKeyDown(KeyCode.LeftArrow) | Input.GetKeyDown(KeyCode.W) |
+                      //Input.GetKeyDown(KeyCode.RightArrow)))
         {
             if (isFrozen)
             {
@@ -67,7 +69,7 @@ public class ResetPlayers1 : MonoBehaviour
     private IEnumerator kill()
     {
         yield return new WaitForSeconds(deathDelay);
-        Reset();
+        ResetPlayer();
     }
 
     private void DoFreeze()
