@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -16,10 +17,15 @@ public class NewBirdManager : MonoBehaviour
     [SerializeField] private bool isActive;
 
     private bool oldIsActive; // for debug
+
+    private void Awake()
+    {
+        oldIsActive = isActive;
+    }
+
     // Start is called before the first frame update
     void Start()
     {
-        oldIsActive = isActive;
         _bird =  Instantiate(Resources.Load("Bird"),
             Vector3.down*30, Quaternion.identity) as GameObject;
         
