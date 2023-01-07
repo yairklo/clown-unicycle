@@ -35,7 +35,7 @@ public class Bird : MonoBehaviour
 
     public void StopActivity()
     {
-        if (isActive)
+        if (isActive & gameObject.activeSelf)
         {
             StartCoroutine(FadeOut(_rendererBird));
             isActive = false;
@@ -58,7 +58,6 @@ public class Bird : MonoBehaviour
             StartCoroutine(FadeOut(_rendererBird));
             
         }
-
     }
     
     private IEnumerator FadeOut(SpriteRenderer renderer)

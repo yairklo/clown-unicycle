@@ -8,17 +8,26 @@ public class NewResetPlayers : MonoBehaviour
 {
     [SerializeField] private float deathDelay;
     [SerializeField] private bool withoutDeath;
+    [SerializeField] private GameObject gameOverCanvas;
+    private bool isDead = false;
+    private bool isFrozen = false;
+    private bool isKeyDown = false;
 
     private Vector3 _checkPoint = Vector3.zero;
-    private GameObject _players;
-    private NewKiller _killer;
+    [SerializeField] private GameObject _players;
+    [SerializeField] private NewKiller _killer;
     public CinemachineVirtualCamera cameraFollower;
     private const int ClownIndex = 0;
     private const int WheelIndex = 1;
+
+    [SerializeField] private Camera _camera;
+
     //[SerializeField] private BirdManager _birdManager;
-    
+
     void Start()
     {
+        _players = Instantiate(Resources.Load("Players"), _checkPoint, Quaternion.identity)
+            as GameObject;
         Reset();
     }
 
@@ -30,21 +39,40 @@ public class NewResetPlayers : MonoBehaviour
 
     public void Reset()
     {
-        Destroy(_players);
-        _players =  Instantiate(Resources.Load("Players")) as GameObject;
-        _players.transform.position = _checkPoint;
         _killer = _players.transform.GetChild(ClownIndex).GetChild(0).GetComponent<NewKiller>();
         Transform clown = _players.transform.GetChild(ClownIndex);
         EventManager.TriggerEvent("Reset", clown);
-        cameraFollower.Follow = _players.transform.GetChild(ClownIndex);  //TO change Camera Follower to other object change index (lines 12-13);
-        //_birdManager.clown = _players.transform.GetChild(ClownIndex);
+        DoFreeze();
+        cameraFollower.Follow =
+            _players.transform
+                .GetChild(ClownIndex); //TO change Camera Follower to other object change index (lines 12-13);
+        isDead = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (_killer.Kill() & !withoutDeath)
+        if (Input.GetKeyDown(KeyCode.A) | Input.GetKeyDown(KeyCode.D) |
+            Input.GetKeyDown(KeyCode.LeftArrow) | Input.GetKeyDown(KeyCode.UpArrow) |
+            Input.GetKeyDown(KeyCode.RightArrow))
         {
+            Debug.Log("key down");
+            if (isFrozen)
+            {
+                Debug.Log("UnFreeze event");
+                isFrozen = false;
+                EventManager.TriggerEvent("UnFreeze", _checkPoint);
+            }
+        }
+
+        if (_killer.Kill() & !withoutDeath & !isDead)
+        {
+            isDead = true;
+            if (!isFrozen)
+            {
+                DoFreeze();
+            }
+
             StartCoroutine(kill());
         }
     }
@@ -54,5 +82,37 @@ public class NewResetPlayers : MonoBehaviour
         yield return new WaitForSeconds(deathDelay);
         Reset();
     }
-    
+
+    private void DoFreeze()
+    {
+        isFrozen = true;
+        EventManager.TriggerEvent("Freeze", _checkPoint);
+    }
 }
+/*private IEnumerator DoFreeze()
+{
+    isFrozen = true;
+    var clearFlags = _camera.clearFlags;
+    var cullingMask = _camera.cullingMask;
+    _camera.clearFlags = CameraClearFlags.Nothing;
+    //yield return null;
+    _camera.cullingMask = 0;
+    
+    yield return new WaitUntil(()=>isKeyDown);
+    
+    _camera.clearFlags = clearFlags;
+    _camera.cullingMask = cullingMask;
+    isFrozen = false;
+}
+
+IEnumerator FreezeCam()
+{
+    //yield return null;
+    Camera.main.clearFlags = CameraClearFlags.Nothing;
+    yield return null;
+    Camera.main.cullingMask = 0;
+}#1#
+
+
+
+}*/

@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class FollowClown : MonoBehaviour
 {
-    private Transform clown;
+    [SerializeField] private Transform clown;
     [SerializeField] private Transform camera;
     [SerializeField] private float delay;
 

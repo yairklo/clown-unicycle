@@ -16,8 +16,9 @@ public class BirdManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        _bird =  Instantiate(Resources.Load("Bird")) as GameObject;
-
+        _bird =  Instantiate(Resources.Load("Bird"),
+            Vector3.down*30, Quaternion.identity) as GameObject;
+        
         StartCoroutine(CreateBird());
 
         
@@ -31,7 +32,11 @@ public class BirdManager : MonoBehaviour
     void SetClown(object obj)
     {
         clown = (Transform)obj;
+        if (_bird != null)
+            _bird.SetActive(false);
+
     }
+
 
     // Update is called once per frame
     void Update()
