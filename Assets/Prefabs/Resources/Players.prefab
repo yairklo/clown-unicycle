@@ -579,7 +579,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b824d7f5c0ff5da4f94d0ceb5f0718af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  jumpSpeed: 13
+  jumpSpeed: 14
   clownSprite: {fileID: 7933673312654680705}
   seatSprite: {fileID: 7933673312730529632}
   basket: {fileID: 7933673312730529635}
