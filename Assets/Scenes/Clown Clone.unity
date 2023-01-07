@@ -2839,7 +2839,7 @@ GameObject:
   - component: {fileID: 1547116434}
   - component: {fileID: 1547116436}
   - component: {fileID: 1547116435}
-  m_Layer: 12
+  m_Layer: 14
   m_Name: trigger
   m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
@@ -2873,7 +2873,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ef8e6a9d088c6743bb5a9d25fe9fb3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cable: {fileID: 431837165}
+  cableEffector: {fileID: 431837165}
 --- !u!60 &1547116436
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -3275,9 +3275,10 @@ GameObject:
   - component: {fileID: 1693642972}
   - component: {fileID: 1693642971}
   - component: {fileID: 1693642973}
-  m_Layer: 11
+  - component: {fileID: 1693642974}
+  m_Layer: 3
   m_Name: large building
-  m_TagString: Jumpable & Deadly
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3374,8 +3375,9 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -7.2069054, y: -0.38023758}
-      - {x: -4.401396, y: -0.38443422}
+    - - {x: -7.257267, y: 0.54639053}
+      - {x: -5.653427, y: 0.5524931}
+      - {x: -4.429922, y: 0.5570159}
       - {x: -4.4059772, y: 0.68433905}
       - {x: -7.2052937, y: 0.70020914}
 --- !u!60 &1693642967
@@ -3403,8 +3405,8 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 3.3729095, y: -8.725893}
-      - {x: 6.195238, y: -8.700542}
+    - - {x: 3.3729095, y: -7.904349}
+      - {x: 6.2343616, y: -7.8789983}
       - {x: 6.173353, y: -7.631768}
       - {x: 3.3658733, y: -7.6413655}
 --- !u!60 &1693642968
@@ -3432,8 +3434,8 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -7.555458, y: -0.8755493}
-      - {x: -4.7612667, y: -0.88351774}
+    - - {x: -7.5163345, y: -0.0931263}
+      - {x: -4.8003864, y: -0.061975002}
       - {x: -4.7912197, y: 0.17068148}
       - {x: -7.5651646, y: 0.16118002}
 --- !u!60 &1693642969
@@ -3461,8 +3463,8 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -10.156799, y: 2.0840034}
-      - {x: -7.3872623, y: 2.097794}
+    - - {x: -10.195919, y: 2.905548}
+      - {x: -7.309019, y: 2.9584584}
       - {x: -7.3738613, y: 3.1665673}
       - {x: -10.19116, y: 3.1464639}
 --- !u!60 &1693642970
@@ -3571,6 +3573,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!114 &1693642974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1693642962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcfd7fdd45328ee43ab83e828966044c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  platformEffector: {fileID: 1693642971}
 --- !u!1 &1802967588
 GameObject:
   m_ObjectHideFlags: 0

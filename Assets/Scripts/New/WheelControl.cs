@@ -15,6 +15,8 @@ public class WheelControl : MonoBehaviour
     public ClownControl clownControl;
     public GameObject clownKiller;
     [SerializeField] private float _speed = 10;
+
+    [SerializeField] private float speedForAnimation;
     //[SerializeField] private float _jumpSpeed = 100;
     private bool _jumpMode;
     private float _forceDirection = 1;
@@ -35,6 +37,7 @@ public class WheelControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        speedForAnimation = _rigidbody2D.velocity.x;
         if (isFrozen)
         {
             return;

@@ -5,11 +5,14 @@ using UnityEngine;
 
 public class RopeScript : MonoBehaviour
 {
-    [SerializeField] private PlatformEffector2D cable;
+    [SerializeField] private PlatformEffector2D cableEffector;
+    private int colliderMask;
+    
+    
     // Start is called before the first frame update
     void Start()
     {
-        
+        colliderMask = cableEffector.colliderMask;
     }
 
     // Update is called once per frame
@@ -20,9 +23,9 @@ public class RopeScript : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D col)
     {
-        if (col.CompareTag("Clown"))
+        if (col.CompareTag("ClownCatalyst"))
         {
-            cable.colliderMask = 0;
+            cableEffector.colliderMask = 0;
 
         }
         
@@ -30,9 +33,9 @@ public class RopeScript : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     { 
-        if (other.CompareTag("Clown"))
+        if (other.CompareTag("ClownCatalyst"))
         {
-            cable.colliderMask = 64;
+            cableEffector.colliderMask = colliderMask;
 
         }
     }
