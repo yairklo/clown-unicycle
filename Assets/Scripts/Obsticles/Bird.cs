@@ -58,7 +58,6 @@ public class Bird : MonoBehaviour
             StartCoroutine(FadeOut(_rendererBird));
             
         }
-
     }
     
     private IEnumerator FadeOut(SpriteRenderer renderer)
