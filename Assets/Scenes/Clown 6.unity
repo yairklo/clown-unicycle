@@ -309,7 +309,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2072464875941560257, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
 --- !u!1001 &72974422
 PrefabInstance:
@@ -614,10 +615,6 @@ MonoBehaviour:
   deathDelay: 1
   withoutDeath: 0
   gameOverCanvas: {fileID: 0}
-  isDead: 0
-  isFrozen: 0
-  isKeyDown: 0
-  _checkPoint: {x: 0, y: 0, z: 0}
   _players: {fileID: 540268495}
   _killer: {fileID: 822440488}
   cameraFollower: {fileID: 812998162}

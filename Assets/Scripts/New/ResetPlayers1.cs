@@ -28,7 +28,7 @@ public class ResetPlayers1 : MonoBehaviour
 
     void GetFps()
     {
-        Debug.Log((int) (1f/Time.unscaledDeltaTime));
+        //Debug.Log((int) (1f/Time.unscaledDeltaTime));
     }
 
 
