@@ -91,9 +91,9 @@ public class ClownControl : MonoBehaviour
 
     void Freeze(object obj)
     {
-        Invoke(nameof(FreezeRigidbody), 0.1f);
         isFrozen = true;
         _checkPoint = (Vector3)obj;
+        Invoke(nameof(FreezeRigidbody), 0.1f);
     }
 
     void FreezeRigidbody()

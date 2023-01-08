@@ -638,7 +638,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 155259522}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 42b82a249e6b47dc907a7a4c6adfd716, type: 3}
   m_Name: 
@@ -647,6 +647,23 @@ MonoBehaviour:
   withoutDeath: 0
   gameOverCanvas: {fileID: 0}
   _killer: {fileID: 822440488}
+--- !u!114 &155259529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 155259522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90afcf40adc64f29acb3d6edc054d474, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  deathDelay: 1
+  withoutDeath: 0
+  gameOverCanvas: {fileID: 0}
+  _killer: {fileID: 822440488}
+  _capsuleCollider2D: {fileID: 1995070693}
 --- !u!1 &155885469
 GameObject:
   m_ObjectHideFlags: 0
@@ -5148,6 +5165,11 @@ Transform:
 --- !u!4 &1995070689 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7933673312654680706, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
+  m_PrefabInstance: {fileID: 17674560}
+  m_PrefabAsset: {fileID: 0}
+--- !u!70 &1995070693 stripped
+CapsuleCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7933673312654680704, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
   m_PrefabInstance: {fileID: 17674560}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2018479046
