@@ -6,18 +6,21 @@ public class AnimatorSpeedRegulator : MonoBehaviour
 {
 
     public Rigidbody2D wheel;
-    private Animator _pedaling;
+    private Animator _animator;
+    [SerializeField] private float speedmul = 1;
 
     private const float _regulator = 10;
     // Start is called before the first frame update
     void Start()
     {
-        _pedaling = GetComponent<Animator>();
+        _animator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        _pedaling.speed = wheel.velocity.x / _regulator;
+        _animator.SetFloat("Speed", wheel.velocity.x * speedmul);
+        _animator.SetFloat("AbsSpeed", Mathf.Abs(wheel.velocity.x * speedmul));
+
     }
 }
