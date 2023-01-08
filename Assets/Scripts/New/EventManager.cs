@@ -71,6 +71,7 @@ public class EventManager : MonoBehaviour {
 
     public static void TriggerEvent (string eventName, object obj)
     {
+        //Debug.Log("trigger event name: " + eventName);
         FloatEvent thisEvent = null;
         if (instance.eventDictionary.TryGetValue (eventName, out thisEvent))
         {

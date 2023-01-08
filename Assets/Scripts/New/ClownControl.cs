@@ -91,9 +91,14 @@ public class ClownControl : MonoBehaviour
 
     void Freeze(object obj)
     {
-        _rigidbody2D.constraints = RigidbodyConstraints2D.FreezeAll;
+        Invoke(nameof(FreezeRigidbody), 0.1f);
         isFrozen = true;
         _checkPoint = (Vector3)obj;
+    }
+
+    void FreezeRigidbody()
+    {
+        _rigidbody2D.constraints = RigidbodyConstraints2D.FreezeAll;
     }
 
 
