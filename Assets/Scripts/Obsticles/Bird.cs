@@ -11,6 +11,8 @@ public class Bird : MonoBehaviour
     [SerializeField] private SpriteRenderer _rendererBird;
 
     private bool isActive;
+
+    private Action<float> _CheckIfBirdOutOfScreen;
     // Start is called before the first frame update
     void Start()
     {
@@ -23,8 +25,16 @@ public class Bird : MonoBehaviour
         if (isActive)
         {
             transform.position += Vector3.left * (speed * Time.deltaTime);
+            _CheckIfBirdOutOfScreen(transform.position.x);
         }   
     }
+
+    internal void Initialize(Action<float> CheckIfBirdOutOfScreen)
+    {
+        _CheckIfBirdOutOfScreen = CheckIfBirdOutOfScreen;
+    }
+
+    
 
     public void CreateBird(Vector3 clownPosition)
     {

@@ -6,34 +6,44 @@ using UnityEngine;
 
 public class NewBirdManager : MonoBehaviour
 {
-    private GameObject _bird;
+    private Bird _bird;
 
     [SerializeField] public Transform clown;
 
     [SerializeField] private float birdCreationRate;
 
-    [SerializeField] private float birdTimeLife;
+    //[SerializeField] private float birdTimeLife;
 
     [SerializeField] private bool isActive;
+    [SerializeField] private float distanceFromClownForDestroy = 13;
 
-    private bool oldIsActive; // for debug
 
-    private void Awake()
+    //private bool oldIsActive; // for debug
+
+    /*private void Awake()
     {
         oldIsActive = isActive;
-    }
+    }*/
 
     // Start is called before the first frame update
     void Start()
     {
-        _bird =  Instantiate(Resources.Load("Bird"),
+        var temp =  Instantiate(Resources.Load("Bird"),
             Vector3.down*30, Quaternion.identity) as GameObject;
-        
-        StartCoroutine(CreateBird());
+        _bird = temp.GetComponent<Bird>();
+        _bird.Initialize(CheckIfBirdOutOfScreen);
 
-        
+        StartCoroutine(CreateBird());
     }
     
+    void CheckIfBirdOutOfScreen(float birdXPosition)
+    {
+        if (clown.position.x > birdXPosition + distanceFromClownForDestroy)
+            _bird.StopActivity();
+    }
+
+    
+    /*
     void OnEnable ()
     {
         EventManager.StartListening ("Reset", TurnOffBird);
@@ -43,9 +53,10 @@ public class NewBirdManager : MonoBehaviour
     void TurnOffBird(object obj)
     {
         if (_bird != null)
-            _bird.GetComponent<Bird>().StopActivity();
+            _bird.StopActivity();
         isActive = false;
     }
+    */
 
 
     // Update is called once per frame
@@ -59,16 +70,16 @@ public class NewBirdManager : MonoBehaviour
         yield return new WaitForSeconds(birdCreationRate);
         if (isActive)
         {
-            _bird.GetComponent<Bird>().CreateBird(clown.position);
-            StartCoroutine(KellBird());
+            _bird.CreateBird(clown.position);
+            //StartCoroutine(KellBird());
         }
 
         StartCoroutine(CreateBird());
     }
 
-    private IEnumerator KellBird()
+    /*private IEnumerator KellBird()
     {
         yield return new WaitForSeconds(birdTimeLife);
         _bird.GetComponent<Bird>().StopActivity();
-    }
+    }*/
 }
