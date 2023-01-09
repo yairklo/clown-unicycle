@@ -145,3 +145,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   platformEffector: {fileID: 2262892840540352891}
+  _collider2D: {fileID: 2262892840540352888}

@@ -95,10 +95,10 @@ public class WheelControl : MonoBehaviour
 
     private void OnCollisionStay2D(Collision2D other)
     {
-        if (other.gameObject.CompareTag("Ground") 
+        if (other.enabled & (other.gameObject.CompareTag("Ground") 
             || other.gameObject.CompareTag("Jumpable Only")
             || other.gameObject.CompareTag("Jumpable & Deadly")
-            || other.gameObject.CompareTag("Jumpable & Undeadly"))
+            || other.gameObject.CompareTag("Jumpable & Undeadly")))
         {
             _jumpMode = false;
         }
