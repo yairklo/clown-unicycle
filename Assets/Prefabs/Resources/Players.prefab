@@ -175,6 +175,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wheel: {fileID: 7933673312489076082}
+  speedmul: 1
 --- !u!1 &7933673311339003404
 GameObject:
   m_ObjectHideFlags: 0
