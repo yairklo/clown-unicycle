@@ -267,7 +267,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5223887736529804896, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: maxForceMagnitude
-      value: 50
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 7449898875249395448, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_RootOrder
