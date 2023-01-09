@@ -5413,7 +5413,7 @@ GameObject:
   - component: {fileID: 912751553}
   - component: {fileID: 912751552}
   m_Layer: 12
-  m_Name: Static Sprite
+  m_Name: Tree
   m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
