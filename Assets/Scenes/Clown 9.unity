@@ -3810,9 +3810,9 @@ GameObject:
   - component: {fileID: 1422497501}
   - component: {fileID: 1422497502}
   - component: {fileID: 1422497503}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: BirdManager
-  m_TagString: Untagged
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
