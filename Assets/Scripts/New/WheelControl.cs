@@ -85,10 +85,10 @@ public class WheelControl : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D other)
     {
-        if (other.enabled & (other.gameObject.CompareTag("Ground") 
+        if (other.gameObject.CompareTag("Ground") 
             || other.gameObject.CompareTag("Jumpable Only")
             || other.gameObject.CompareTag("Jumpable & Deadly")
-            || other.gameObject.CompareTag("Jumpable & Undeadly")))
+            || other.gameObject.CompareTag("Jumpable & Undeadly"))
         {
             //Debug.Log("Exit");
 
