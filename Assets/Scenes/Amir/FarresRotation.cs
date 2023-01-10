@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class FarresRotation : MonoBehaviour
 {
-    private float _rotationSpeed = 5.0f;
+    private float _rotationSpeed = 1.0f;
 
     // Start is called before the first frame update
     void Start()
