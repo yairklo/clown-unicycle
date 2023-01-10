@@ -37,6 +37,7 @@ public class WheelControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //Debug.Log("_jumpMode = " + _jumpMode);
         speedForAnimation = _rigidbody2D.velocity.x;
         if (isFrozen)
         {
@@ -84,11 +85,13 @@ public class WheelControl : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D other)
     {
-        if (other.gameObject.CompareTag("Ground") 
+        if (other.enabled & (other.gameObject.CompareTag("Ground") 
             || other.gameObject.CompareTag("Jumpable Only")
             || other.gameObject.CompareTag("Jumpable & Deadly")
-            || other.gameObject.CompareTag("Jumpable & Undeadly"))
+            || other.gameObject.CompareTag("Jumpable & Undeadly")))
         {
+            //Debug.Log("Exit");
+
             _jumpMode = true;
         }
     }
@@ -100,6 +103,7 @@ public class WheelControl : MonoBehaviour
             || other.gameObject.CompareTag("Jumpable & Deadly")
             || other.gameObject.CompareTag("Jumpable & Undeadly")))
         {
+            //Debug.Log("Stay");
             _jumpMode = false;
         }
     }

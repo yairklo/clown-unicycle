@@ -4475,15 +4475,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1693642964}
   - component: {fileID: 1693642963}
-  - component: {fileID: 1693642965}
-  - component: {fileID: 1693642969}
-  - component: {fileID: 1693642968}
-  - component: {fileID: 1693642967}
   - component: {fileID: 1693642970}
-  - component: {fileID: 1693642972}
-  - component: {fileID: 1693642971}
   - component: {fileID: 1693642973}
-  - component: {fileID: 1693642974}
   m_Layer: 11
   m_Name: large building
   m_TagString: Jumpable & Deadly
@@ -4558,123 +4551,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 13
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!60 &1693642965
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1693642962}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 1
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 24.453703, y: 12.62037}
-    newSize: {x: 24.453703, y: 12.62037}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: -7.257267, y: 0.54639053}
-      - {x: -5.653427, y: 0.5524931}
-      - {x: -4.429922, y: 0.5570159}
-      - {x: -4.4059772, y: 0.68433905}
-      - {x: -7.2052937, y: 0.70020914}
---- !u!60 &1693642967
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1693642962}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 1
-  m_UsedByComposite: 0
-  m_Offset: {x: 5, y: 5}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 24.453703, y: 12.62037}
-    newSize: {x: 24.453703, y: 12.62037}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 3.3729095, y: -7.904349}
-      - {x: 6.2343616, y: -7.8789983}
-      - {x: 6.173353, y: -7.631768}
-      - {x: 3.3658733, y: -7.6413655}
---- !u!60 &1693642968
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1693642962}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 1
-  m_UsedByComposite: 0
-  m_Offset: {x: 12, y: 4}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 24.453703, y: 12.62037}
-    newSize: {x: 24.453703, y: 12.62037}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: -7.5163345, y: -0.0931263}
-      - {x: -4.8003864, y: -0.061975002}
-      - {x: -4.7912197, y: 0.17068148}
-      - {x: -7.5651646, y: 0.16118002}
---- !u!60 &1693642969
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1693642962}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 1
-  m_UsedByComposite: 0
-  m_Offset: {x: -1, y: 1}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 24.453703, y: 12.62037}
-    newSize: {x: 24.453703, y: 12.62037}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: -10.146984, y: 2.9707918}
-      - {x: -7.3872623, y: 2.9584584}
-      - {x: -7.3738613, y: 3.1665673}
-      - {x: -10.152121, y: 3.1542716}
 --- !u!60 &1693642970
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -4715,51 +4591,6 @@ PolygonCollider2D:
       - {x: 7.1356945, y: -11.400082}
       - {x: 7.0399494, y: -7.5824904}
       - {x: 4.7616253, y: -7.5857563}
---- !u!251 &1693642971
-PlatformEffector2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1693642962}
-  m_Enabled: 1
-  m_UseColliderMask: 1
-  m_ColliderMask:
-    serializedVersion: 2
-    m_Bits: 64
-  m_RotationalOffset: 0
-  m_UseOneWay: 1
-  m_UseOneWayGrouping: 0
-  m_SurfaceArc: 90
-  m_UseSideFriction: 0
-  m_UseSideBounce: 0
-  m_SideArc: 1
---- !u!61 &1693642972
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1693642962}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 1
-  m_UsedByComposite: 0
-  m_Offset: {x: 1.4642906, y: -2.7104337}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 24.453703, y: 12.62037}
-    newSize: {x: 24.453703, y: 12.62037}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1.7589569, y: 0.17444372}
-  m_EdgeRadius: 0
 --- !u!50 &1693642973
 Rigidbody2D:
   serializedVersion: 4
@@ -4781,19 +4612,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
---- !u!114 &1693642974
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1693642962}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bcfd7fdd45328ee43ab83e828966044c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  platformEffector: {fileID: 1693642971}
 --- !u!1 &1802967588
 GameObject:
   m_ObjectHideFlags: 0
@@ -5637,7 +5455,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1981498742}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.6487057, y: 7.121187, z: -10}
+  m_LocalPosition: {x: -1.7029593, y: 7.121187, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
