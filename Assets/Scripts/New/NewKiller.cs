@@ -26,9 +26,9 @@ public class NewKiller : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D col)
     {
         //Debug.Log(col.gameObject.tag);
-        if (col.gameObject.CompareTag("Ground")
+        if (col.enabled & (col.gameObject.CompareTag("Ground")
             || col.gameObject.CompareTag("Jumpable & Deadly")
-            || col.gameObject.CompareTag("Deadly Only"))
+            || col.gameObject.CompareTag("Deadly Only")))
         {
             _killMe = true;
         }
