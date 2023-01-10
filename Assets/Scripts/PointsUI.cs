@@ -34,6 +34,8 @@ public class PointsUI : MonoBehaviour
     private void FadeIn(object obj)
     {
         int i = (int)obj;
+        if (i >= transform.childCount)
+            return;
         var temp = _images[i].color;
         _images[i].color = new Color(temp.r, temp.g, temp.b, 1);
     }
