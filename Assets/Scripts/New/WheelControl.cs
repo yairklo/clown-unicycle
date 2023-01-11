@@ -25,7 +25,7 @@ public class WheelControl : MonoBehaviour
     private bool isFrozen = false;
     private Vector3 startPosition;
     private Vector3 _checkPoint;
-    
+    private float _jumpThreshold = 1;
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
@@ -45,9 +45,17 @@ public class WheelControl : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
         {
-            var basketDirection = Mathf.Deg2Rad * _basketTransform.rotation.eulerAngles.z + Mathf.PI / 2;
-            var vec = Vector2.up * Mathf.Sin(basketDirection) + Vector2.right * Mathf.Cos(basketDirection);
-            _rigidbody2D.velocity += jumpSpeed * vec;
+            if (Mathf.Abs(_rigidbody2D.velocity.x) <= _jumpThreshold)
+            {
+                var basketDirection = Mathf.Deg2Rad * _basketTransform.rotation.eulerAngles.z + Mathf.PI / 2;
+                var vec = Vector2.up * Mathf.Sin(basketDirection) + Vector2.right * Mathf.Cos(basketDirection);
+                _rigidbody2D.velocity += jumpSpeed * vec;
+            }
+            else
+            {
+                _rigidbody2D.velocity += jumpSpeed * Vector2.up + Vector2.right * _rigidbody2D.velocity.x;
+            }
+            
             //_rigidbody2D.velocity += Vector2.up * _jumpSpeed;
             //basket.velocity += Vector2.up * (3 * _jumpSpeed);
         }
