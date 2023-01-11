@@ -261,6 +261,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 412129549613433727, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
+      propertyPath: _resetPlayers2
+      value: 
+      objectReference: {fileID: 155259529}
     - target: {fileID: 1342547519562306141, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_Name
       value: Players
@@ -7372,8 +7376,10 @@ GameObject:
   - component: {fileID: 1272414894}
   - component: {fileID: 1272414893}
   - component: {fileID: 1272414892}
+  - component: {fileID: 1272414898}
+  - component: {fileID: 1272414897}
   m_Layer: 11
-  m_Name: Static Sprite
+  m_Name: Flag
   m_TagString: Jumpable & Deadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7519,6 +7525,51 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 37
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!251 &1272414897
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272414891}
+  m_Enabled: 1
+  m_UseColliderMask: 1
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 64
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 180
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
+--- !u!61 &1272414898
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272414891}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 1
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.04397583, y: 4.5989747}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 5.185185, y: 9.398149}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.32980347, y: 0.20020008}
+  m_EdgeRadius: 0
 --- !u!1001 &1285085129
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8306,7 +8357,7 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: 0, y: 1}
-      - {x: 0.8114494, y: 0.99574715}
+      - {x: 0.80371684, y: 1.2783608}
       - {x: 0.86997175, y: 1.412692}
       - {x: 1.0579016, y: 1.3213485}
       - {x: 1.4718366, y: 0.5731683}
@@ -8317,8 +8368,9 @@ PolygonCollider2D:
       - {x: 1.4727744, y: -0.45323583}
       - {x: 1.4612823, y: -0.5269356}
       - {x: 1.2337652, y: -0.68297577}
-      - {x: 1.0091627, y: -0.19357988}
-      - {x: 0.87605774, y: 0.020837989}
+      - {x: 1.0052963, y: -0.19357988}
+      - {x: 0.8894116, y: -0.07891383}
+      - {x: 0.81612986, y: -0.04510521}
       - {x: 0, y: 0}
 --- !u!4 &1377160417
 Transform:
@@ -11513,7 +11565,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1981498742}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.7029593, y: 7.121187, z: -10}
+  m_LocalPosition: {x: 0.091082335, y: 7.121187, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

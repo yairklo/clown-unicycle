@@ -34,11 +34,11 @@ public class ResetPlayers2 : MonoBehaviour
 
     void GetFps()
     {
-        //Debug.Log("Fps: " + (int) (1f/Time.unscaledDeltaTime));
+        Debug.Log("Fps: " + (int) (1f/Time.unscaledDeltaTime));
     }
 
 
-    public void ResetPlayer()
+    private void ResetPlayer()
     {
         _capsuleCollider2D.enabled = false;
         EventManager.TriggerEvent("Reset", null);
@@ -47,6 +47,11 @@ public class ResetPlayers2 : MonoBehaviour
             DoFreeze();
         }
         isDead = false;
+    }
+
+    public bool IsDead()
+    {
+        return isDead;
     }
 
     // Update is called once per frame
