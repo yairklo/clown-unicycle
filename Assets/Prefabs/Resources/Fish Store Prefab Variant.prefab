@@ -7,6 +7,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7902232581409794464, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7902232581409794465, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7902232581409794470, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
       propertyPath: m_Name
       value: Fish Store Prefab Variant
@@ -55,8 +63,64 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7902232581409794464, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
+    - {fileID: 7902232581409794465, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
+    - {fileID: 7902232581409794466, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
+    - {fileID: 7902232581409794467, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
+    - {fileID: 7902232581409794468, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
+    - {fileID: 7902232581409794469, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
+--- !u!1 &4953078636777075522 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7902232581409794470, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}
+  m_PrefabInstance: {fileID: 2960695011401702116}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &8735247478249768701
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4953078636777075522}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 1
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.016979218, y: 11.083064}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 11.731482, y: 22.296297}
+    newSize: {x: 11.731482, y: 22.296297}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 10.745277, y: 0.13027}
+  m_EdgeRadius: 0
+--- !u!251 &8557769885136329699
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4953078636777075522}
+  m_Enabled: 1
+  m_UseColliderMask: 1
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 90
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!4 &4953078636777075530 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7902232581409794478, guid: 0968f015be68e2d4f9abe9b16dd0a6c3, type: 3}

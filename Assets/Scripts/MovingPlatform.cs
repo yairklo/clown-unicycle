@@ -27,6 +27,7 @@ public class MovingPlatform : MonoBehaviour
             if (i == points.Length)// check if the platform was on the last point after the index increase.
             {
                 i = 0; // reset the index;
+                transform.position = points[indexOfStartPoint].position;// move back to position of first point.
             }
         }
         
@@ -34,15 +35,4 @@ public class MovingPlatform : MonoBehaviour
         transform.position = Vector2.MoveTowards(transform.position, points[i].position, speed * Time.deltaTime);
     }
 
-    // //Makes the player stay on platform after landing on it.
-    // //Sets the platform as the parent of the player.
-    // private void OnCollisionEnter2D(Collision2D col)
-    // {
-    //     col.transform.SetParent(transform);
-    // }
-    //
-    // private void OnCollisionExit2D(Collision2D other)
-    // {
-    //     other.transform.SetParent(null);
-    // }
 }
