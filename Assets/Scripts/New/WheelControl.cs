@@ -25,7 +25,7 @@ public class WheelControl : MonoBehaviour
     private bool isFrozen = false;
     private Vector3 startPosition;
     private Vector3 _checkPoint;
-    private float _jumpThreshold = 1;
+    private float _jumpThreshold = 0.2f;
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
