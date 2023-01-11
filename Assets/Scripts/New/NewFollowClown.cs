@@ -10,6 +10,8 @@ public class NewFollowClown : MonoBehaviour
     [SerializeField] private float delay;
 
     private Vector3 startPosition;
+
+    private Vector3 cameraPosition;
     // Start is called before the first frame update
     void Start()
     {
@@ -19,7 +21,8 @@ public class NewFollowClown : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position = camera.position.x * Vector3.right + startPosition;
+        cameraPosition = camera.position;
+        transform.position = cameraPosition.x * Vector3.right + cameraPosition.y * Vector3.up + startPosition;
         float angle = Vector3.Angle(Vector3.down, clown.position - transform.position);
         
         if (clown.position.x > transform.position.x)

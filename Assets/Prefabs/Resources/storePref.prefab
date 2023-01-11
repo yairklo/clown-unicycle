@@ -203,6 +203,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3493908103764792549, guid: 04346d09e8ab08847bf307a7cc36c7d8, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 04346d09e8ab08847bf307a7cc36c7d8, type: 3}
 --- !u!4 &934214928457096177 stripped
@@ -269,11 +273,19 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2262892840540352888, guid: 04346d09e8ab08847bf307a7cc36c7d8, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2262892840540352889, guid: 04346d09e8ab08847bf307a7cc36c7d8, type: 3}
       propertyPath: m_Name
       value: roof
       objectReference: {fileID: 0}
     - target: {fileID: 2262892840540352890, guid: 04346d09e8ab08847bf307a7cc36c7d8, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3493908103764792549, guid: 04346d09e8ab08847bf307a7cc36c7d8, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
