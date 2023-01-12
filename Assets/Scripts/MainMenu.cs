@@ -6,13 +6,13 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private GameObject startMenu;
-    [SerializeField] private ResetPlayers1 _players;
+    [SerializeField] private NewKiller _players;
     [SerializeField] private GameObject rulesImage;
     public void PlayGame()
     {
         //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         startMenu.SetActive(false);
-        _players.ResetPlayer();
+        //_players.ResetPlayer();
     }
 
     public void QuitGame()

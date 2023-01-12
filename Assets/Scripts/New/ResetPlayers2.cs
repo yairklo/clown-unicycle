@@ -1,4 +1,4 @@
-using System;
+/*using System;
 using System.Collections;
 using System.Collections.Generic;
 using Cinemachine;
@@ -96,4 +96,4 @@ public class ResetPlayers2 : MonoBehaviour
         EventManager.StartListening("CheckPoint", (x)=> _checkPoint = (Vector3)x);
     }
     
-}
+}*/
