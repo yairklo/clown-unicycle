@@ -36,7 +36,7 @@ public class NewStabilizers : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _checkDeath(BasketAngle() * Mathf.Rad2Deg);
+        //_checkDeath(BasketAngle() * Mathf.Rad2Deg);
         if (isFrozen | (!Input.GetKey(KeyCode.RightArrow) & !Input.GetKey(KeyCode.LeftArrow))) /*| (Input.GetKey(KeyCode.D) & Input.GetKey(KeyCode.A))*/
         {
             stabilizer.forceMagnitude = 0;

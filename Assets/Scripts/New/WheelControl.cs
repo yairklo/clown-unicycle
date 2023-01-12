@@ -16,6 +16,9 @@ public class WheelControl : MonoBehaviour
     public GameObject clownKiller;
     [SerializeField] private float _speed = 10;
     [SerializeField] private float speedForAnimation;
+    private float _fallGravity = 2.5f;
+    private float _gravityThershold = 0.1f;
+
     private bool _jumpMode;
     private float _forceDirection = 1;
     private Rigidbody2D _rigidbody2D;
@@ -97,6 +100,11 @@ public class WheelControl : MonoBehaviour
                 clownKiller.transform.localScale = new Vector3(-clownKillerRotation.x, clownKillerRotation.y, clownKillerRotation.z);
             }*/
         }
+
+        if (_jumpMode & Mathf.Abs(_rigidbody2D.velocity.y) <= _gravityThershold)
+        {
+            _rigidbody2D.gravityScale = _fallGravity;
+        }
     }
 
     private float JumpCurve(float xVelocity)
@@ -135,6 +143,7 @@ public class WheelControl : MonoBehaviour
             || other.gameObject.CompareTag("Jumpable & Undeadly")))
         {
             _jumpMode = false;
+            _rigidbody2D.gravityScale = 1;
         }
     }
 

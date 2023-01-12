@@ -9,7 +9,6 @@ public class AnimatorSpeedRegulator : MonoBehaviour
     private Animator _animator;
     [SerializeField] private float speedmul = 1;
     [SerializeField] private NewKiller _resetPlayers2;
-
     private const float _regulator = 10;
     private float _maxAnimation = 1.8f; 
     // Start is called before the first frame update
