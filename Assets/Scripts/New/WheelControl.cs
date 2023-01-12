@@ -10,14 +10,12 @@ public class WheelControl : MonoBehaviour
     [SerializeField] private float jumpSpeed = 20f;
     [SerializeField] private SpriteRenderer clownSprite;
     [SerializeField] private SpriteRenderer seatSprite;
-    [SerializeField] private Rigidbody2D basket;
+    [FormerlySerializedAs("basket")] [SerializeField] private Rigidbody2D clown;
     private Transform _basketTransform;
     public ClownControl clownControl;
     public GameObject clownKiller;
     [SerializeField] private float _speed = 10;
-
     [SerializeField] private float speedForAnimation;
-    //[SerializeField] private float _jumpSpeed = 100;
     private bool _jumpMode;
     private float _forceDirection = 1;
     private Rigidbody2D _rigidbody2D;
@@ -25,11 +23,11 @@ public class WheelControl : MonoBehaviour
     private bool isFrozen = false;
     private Vector3 startPosition;
     private Vector3 _checkPoint;
-    private float _jumpThreshold = 0.2f;
+    private float _jumpThreshold = Mathf.PI;
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
-        _basketTransform = basket.GetComponent<Transform>();
+        _basketTransform = clown.GetComponent<Transform>();
         startPosition = new Vector3(0.441942215f, 0.525164127f, 0);
         _checkPoint = Vector3.zero;
     }
@@ -37,7 +35,6 @@ public class WheelControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //Debug.Log("_jumpMode = " + _jumpMode);
         speedForAnimation = _rigidbody2D.velocity.x;
         if (isFrozen)
         {
@@ -45,8 +42,23 @@ public class WheelControl : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
         {
-            if (Mathf.Abs(_rigidbody2D.velocity.x) <= _jumpThreshold)
+            var xVelocity =  _rigidbody2D.velocity.x;
+            var momentumFrac = JumpCurve(xVelocity);
+            var clownAngFrac = 1 - momentumFrac;
+            
+            // Momentum Direction Section
+            _rigidbody2D.velocity += momentumFrac * jumpSpeed * Vector2.up + momentumFrac * xVelocity * Vector2.right;
+            clown.velocity += momentumFrac * jumpSpeed * Vector2.up + momentumFrac * xVelocity * Vector2.right;
+            
+            // Clown Direction section
+            var clownDirection = Mathf.Deg2Rad * _basketTransform.rotation.eulerAngles.z + Mathf.PI / 2;
+            var vec = Vector2.up * Mathf.Sin(clownDirection) + Vector2.right * Mathf.Cos(clownDirection);
+            _rigidbody2D.velocity += jumpSpeed * clownAngFrac * vec;
+            
+            
+            /*if (Mathf.Abs(xVelocity) <= _jumpThreshold)
             {
+                
                 var basketDirection = Mathf.Deg2Rad * _basketTransform.rotation.eulerAngles.z + Mathf.PI / 2;
                 var vec = Vector2.up * Mathf.Sin(basketDirection) + Vector2.right * Mathf.Cos(basketDirection);
                 _rigidbody2D.velocity += jumpSpeed * vec;
@@ -55,7 +67,7 @@ public class WheelControl : MonoBehaviour
             {
                 _rigidbody2D.velocity += jumpSpeed * Vector2.up + Vector2.right * _rigidbody2D.velocity.x;
                 basket.velocity += jumpSpeed * Vector2.up + Vector2.right * _rigidbody2D.velocity.x;
-            }
+            }*/
             
             //_rigidbody2D.velocity += Vector2.up * _jumpSpeed;
             //basket.velocity += Vector2.up * (3 * _jumpSpeed);
@@ -86,6 +98,17 @@ public class WheelControl : MonoBehaviour
         }
     }
 
+    private float JumpCurve(float xVelocity)
+    {
+        if (Mathf.Abs(xVelocity) <= _jumpThreshold)
+        {
+            return (Mathf.Cos(Mathf.Abs(xVelocity) - Mathf.PI) + 1) / 2;
+        }
+        return 1;
+
+
+    }
+
     private void FixedUpdate()
     {
         _rigidbody2D.AddForce(Vector2.right * (_speed * _forceDirection));
@@ -99,8 +122,6 @@ public class WheelControl : MonoBehaviour
             || other.gameObject.CompareTag("Jumpable & Deadly")
             || other.gameObject.CompareTag("Jumpable & Undeadly"))
         {
-            //Debug.Log("Exit");
-
             _jumpMode = true;
         }
     }
@@ -112,7 +133,6 @@ public class WheelControl : MonoBehaviour
             || other.gameObject.CompareTag("Jumpable & Deadly")
             || other.gameObject.CompareTag("Jumpable & Undeadly")))
         {
-            //Debug.Log("Stay");
             _jumpMode = false;
         }
     }

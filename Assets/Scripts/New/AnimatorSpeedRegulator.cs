@@ -11,6 +11,7 @@ public class AnimatorSpeedRegulator : MonoBehaviour
     [SerializeField] private ResetPlayers2 _resetPlayers2;
 
     private const float _regulator = 10;
+    private float _maxAnimation = 1.8f; 
     // Start is called before the first frame update
     void Start()
     {
@@ -21,7 +22,7 @@ public class AnimatorSpeedRegulator : MonoBehaviour
     void Update()
     {
         _animator.SetFloat("Speed", wheel.velocity.x * speedmul);
-        _animator.SetFloat("AbsSpeed", Mathf.Abs(wheel.velocity.x * speedmul));
+        _animator.SetFloat("AbsSpeed", Mathf.Abs(Mathf.Max(wheel.velocity.x * speedmul, _maxAnimation)));
         _animator.SetBool("isDead", _resetPlayers2.IsDead());
 
     }

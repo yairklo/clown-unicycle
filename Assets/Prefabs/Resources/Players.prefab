@@ -367,6 +367,57 @@ MonoBehaviour:
   clownControl: {fileID: 0}
   clownKiller: {fileID: 6118912007635183489}
   _speed: 100
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.43484765
+      value: 0.015151133
+      inSlope: -0.004703295
+      outSlope: -0.004703295
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.2402308
+      value: 0.12341283
+      inSlope: -0.021996407
+      outSlope: -0.021996407
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 37.17015
+      value: 1.8969288
+      inSlope: -0.5725549
+      outSlope: -0.5725549
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 90
+      value: 1
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   speedForAnimation: 0
 --- !u!1 &6118912007635183489
 GameObject:
@@ -1503,6 +1554,12 @@ MonoBehaviour:
   clownControl: {fileID: 7933673312654680707}
   clownKiller: {fileID: 8191330270163688953}
   _speed: 100
+  curve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   speedForAnimation: 0
 --- !u!1 &7933673312654680709
 GameObject:
