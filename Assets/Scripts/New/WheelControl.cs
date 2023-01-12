@@ -27,12 +27,9 @@ public class WheelControl : MonoBehaviour
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
-<<<<<<< HEAD
         _basketTransform = clown.GetComponent<Transform>();
         startPosition = new Vector3(0.441942215f, 0.525164127f, 0);
-=======
-        _basketTransform = basket.GetComponent<Transform>();
->>>>>>> 60a8963962a6828b37ca25f98a97047ff22e0503
+        _basketTransform = clown.GetComponent<Transform>();
         _checkPoint = Vector3.zero;
     }
 

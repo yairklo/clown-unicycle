@@ -8,7 +8,7 @@ public class AnimatorSpeedRegulator : MonoBehaviour
     public Rigidbody2D wheel;
     private Animator _animator;
     [SerializeField] private float speedmul = 1;
-    [SerializeField] private ResetPlayers2 _resetPlayers2;
+    [SerializeField] private NewKiller _resetPlayers2;
 
     private const float _regulator = 10;
     private float _maxAnimation = 1.8f; 
@@ -23,7 +23,11 @@ public class AnimatorSpeedRegulator : MonoBehaviour
     {
         _animator.SetFloat("Speed", wheel.velocity.x * speedmul);
         _animator.SetFloat("AbsSpeed", Mathf.Abs(Mathf.Max(wheel.velocity.x * speedmul, _maxAnimation)));
-        _animator.SetBool("isDead", _resetPlayers2.IsDead());
-
+        _animator.SetBool("isDead", _resetPlayers2.IsDead());   
+        
     }
+    
+    
+    
+    
 }
