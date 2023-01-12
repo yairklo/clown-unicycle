@@ -7,7 +7,7 @@ using UnityEngine.Serialization;
 
 public class WheelControl : MonoBehaviour
 {
-    [SerializeField] private float jumpSpeed = 100f;
+    [SerializeField] private float jumpSpeed = 20f;
     [SerializeField] private SpriteRenderer clownSprite;
     [SerializeField] private SpriteRenderer seatSprite;
     [SerializeField] private Rigidbody2D basket;
@@ -54,6 +54,7 @@ public class WheelControl : MonoBehaviour
             else
             {
                 _rigidbody2D.velocity += jumpSpeed * Vector2.up + Vector2.right * _rigidbody2D.velocity.x;
+                basket.velocity += jumpSpeed * Vector2.up + Vector2.right * _rigidbody2D.velocity.x;
             }
             
             //_rigidbody2D.velocity += Vector2.up * _jumpSpeed;
