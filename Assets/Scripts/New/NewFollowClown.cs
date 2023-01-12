@@ -31,7 +31,7 @@ public class NewFollowClown : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        transform.GetChild(0).GetComponent<SpotLightMovingScript>().Initialize(SetIsOnGround);
+        //transform.GetChild(0).GetComponent<SpotLightMovingScript>().Initialize(SetIsOnGround);
         startPosition = new Vector3(0, transform.position.y, transform.position.z);
     }
 

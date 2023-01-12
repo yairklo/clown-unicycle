@@ -19,6 +19,7 @@ public class BasketCollider : MonoBehaviour
         _edgeCollider2D.SetPoints(DrawCollider(100));
         _rigidbody2D = GetComponent<Rigidbody2D>();
         startPosition = new Vector3(0.388069272f, 1.52371192f, 0);
+        //Vector3(5.07696295,-1.93785059,0)
         _checkPoint = Vector3.zero;
     }
     

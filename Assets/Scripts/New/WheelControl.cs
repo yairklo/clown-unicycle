@@ -23,14 +23,13 @@ public class WheelControl : MonoBehaviour
     private Rigidbody2D _rigidbody2D;
     //private FaceDirection _direction = FaceDirection.Right;
     private bool isFrozen = false;
-    private Vector3 startPosition;
+    private Vector3 startPosition = Vector3.zero;
     private Vector3 _checkPoint;
     private float _jumpThreshold = 0.2f;
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _basketTransform = basket.GetComponent<Transform>();
-        startPosition = new Vector3(0.441942215f, 0.525164127f, 0);
         _checkPoint = Vector3.zero;
     }
 
@@ -153,7 +152,7 @@ public class WheelControl : MonoBehaviour
 
     private void Reset(object obj)
     {
-        transform.position = startPosition + _checkPoint;
+        transform.localPosition = Vector3.zero;
         transform.rotation = Quaternion.identity;
     }
 }

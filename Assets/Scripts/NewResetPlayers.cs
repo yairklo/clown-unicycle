@@ -1,4 +1,4 @@
-using System;
+/*using System;
 using System.Collections;
 using System.Collections.Generic;
 using Cinemachine;
@@ -65,7 +65,7 @@ public class NewResetPlayers : MonoBehaviour
             }
         }
 
-        if (_killer.Kill() & !withoutDeath & !isDead)
+        if (_ & !withoutDeath & !isDead)
         {
             isDead = true;
             if (!isFrozen)
@@ -111,8 +111,8 @@ IEnumerator FreezeCam()
     Camera.main.clearFlags = CameraClearFlags.Nothing;
     yield return null;
     Camera.main.cullingMask = 0;
-}#1#
+}#2#
 
 
 
-}*/
+}#1#*/

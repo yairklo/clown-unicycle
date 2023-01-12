@@ -18,7 +18,7 @@ public class ClownControl : MonoBehaviour
     // Start is called before the first frame update
 
     private bool isFrozen = false;
-    private Vector3 startPosition;
+    private Vector3 startPosition = Vector3.zero;
     private Vector3 _checkPoint;
 
 
@@ -28,7 +28,7 @@ public class ClownControl : MonoBehaviour
         _rigidbody2D = GetComponent<Rigidbody2D>();
         //_springJoint2D = GetComponent<SpringJoint2D>();
         _transform = GetComponent<Transform>();
-        startPosition = new Vector3(0.363388389f, 1.98118722f, 0);
+        //Vector3(5.07487249,-1.47708583,0)
 
     }
 
@@ -86,7 +86,6 @@ public class ClownControl : MonoBehaviour
         EventManager.StartListening ("Freeze", Freeze);
         EventManager.StartListening ("UnFreeze", UnFreeze);
         EventManager.StartListening ("Reset", Reset);
-
     }
 
     void Freeze(object obj)
@@ -110,7 +109,7 @@ public class ClownControl : MonoBehaviour
     
     private void Reset(object obj)
     {
-        transform.position = startPosition + _checkPoint;
+        transform.position = Vector3.zero;
         transform.rotation = Quaternion.identity;
     }
 }
