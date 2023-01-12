@@ -177,7 +177,6 @@ public class WheelControl : MonoBehaviour
 
     private void Reset(object obj)
     {
-        transform.position = startPosition + _checkPoint;
         transform.localPosition = Vector3.zero;
         transform.rotation = Quaternion.identity;
     }
