@@ -330,7 +330,7 @@ Rigidbody2D:
   m_Mass: 20
   m_LinearDrag: 1
   m_AngularDrag: 0.1
-  m_GravityScale: 3
+  m_GravityScale: 1
   m_Material: {fileID: 0}
   m_Interpolate: 0
   m_SleepingMode: 1
@@ -364,7 +364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b824d7f5c0ff5da4f94d0ceb5f0718af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  jumpSpeed: 12
+  jumpSpeed: 13
   clownSprite: {fileID: 0}
   seatSprite: {fileID: 3619669220307813689}
   clown: {fileID: 7078017805105248879}
