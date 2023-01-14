@@ -164,7 +164,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 1
   m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 2
   m_Material: {fileID: 0}
   m_Interpolate: 0
   m_SleepingMode: 1
@@ -222,6 +222,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ff18d3e0f66e4a4cade26875bfc639e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathDelay: 0
+  withoutDeath: 0
+  gameOverCanvas: {fileID: 0}
+  _capsuleCollider2D: {fileID: 0}
   _stabilizers: {fileID: 8363681209716987239}
   deathAngle: 80
 --- !u!1 &4583043449604469011
@@ -326,7 +330,7 @@ Rigidbody2D:
   m_Mass: 20
   m_LinearDrag: 1
   m_AngularDrag: 0.1
-  m_GravityScale: 5
+  m_GravityScale: 3
   m_Material: {fileID: 0}
   m_Interpolate: 0
   m_SleepingMode: 1
@@ -360,64 +364,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b824d7f5c0ff5da4f94d0ceb5f0718af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  jumpSpeed: 25
+  jumpSpeed: 12
   clownSprite: {fileID: 0}
   seatSprite: {fileID: 3619669220307813689}
-  basket: {fileID: 7078017805105248879}
+  clown: {fileID: 7078017805105248879}
   clownControl: {fileID: 0}
   clownKiller: {fileID: 6118912007635183489}
   _speed: 100
-  curve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.43484765
-      value: 0.015151133
-      inSlope: -0.004703295
-      outSlope: -0.004703295
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1.2402308
-      value: 0.12341283
-      inSlope: -0.021996407
-      outSlope: -0.021996407
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 37.17015
-      value: 1.8969288
-      inSlope: -0.5725549
-      outSlope: -0.5725549
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 90
-      value: 1
-      inSlope: 2
-      outSlope: 2
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   speedForAnimation: 0
 --- !u!1 &6118912007635183489
 GameObject:
@@ -464,6 +417,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ff18d3e0f66e4a4cade26875bfc639e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathDelay: 0
+  withoutDeath: 0
+  gameOverCanvas: {fileID: 0}
+  _capsuleCollider2D: {fileID: 0}
   _stabilizers: {fileID: 8363681209716987239}
   deathAngle: 80
 --- !u!70 &6614947124451135747
@@ -585,7 +542,7 @@ MonoBehaviour:
   basketCenter: {fileID: 2463765052844335302}
   wheelCenter: {fileID: 425871941236024454}
   stabilizer: {fileID: 4847792903662219810}
-  maxForceMagnitude: 35
+  maxForceMagnitude: 70
   minForceMagnitude: 5
   curve:
     serializedVersion: 2
@@ -1550,16 +1507,10 @@ MonoBehaviour:
   jumpSpeed: 14
   clownSprite: {fileID: 7933673312654680705}
   seatSprite: {fileID: 7933673312730529632}
-  basket: {fileID: 7933673312730529635}
+  clown: {fileID: 7933673312730529635}
   clownControl: {fileID: 7933673312654680707}
   clownKiller: {fileID: 8191330270163688953}
   _speed: 100
-  curve:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   speedForAnimation: 0
 --- !u!1 &7933673312654680709
 GameObject:
@@ -1995,6 +1946,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ff18d3e0f66e4a4cade26875bfc639e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathDelay: 0
+  withoutDeath: 0
+  gameOverCanvas: {fileID: 0}
+  _capsuleCollider2D: {fileID: 0}
   _stabilizers: {fileID: 5223887736529804896}
   deathAngle: 80
 --- !u!58 &1916220521614076920
