@@ -299,15 +299,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449898875249395448, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.5
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 7449898875249395448, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.5
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 7449898875249395448, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.5
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 7449898875249395448, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1227,17 +1227,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3174f414272ca1b4ebe91da6f22bfc31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  deathDelay: 1
-  withoutDeath: 0
-  gameOverCanvas: {fileID: 0}
-  isDead: 0
-  isFrozen: 0
-  isKeyDown: 0
-  _checkPoint: {x: 0, y: 0, z: 0}
-  _players: {fileID: 540268495}
-  _killer: {fileID: 822440488}
-  cameraFollower: {fileID: 812998162}
-  _camera: {fileID: 1981498746}
 --- !u!114 &155259526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1250,13 +1239,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42b82a249e6b47dc907a7a4c6adfd716, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  deathDelay: 1
-  withoutDeath: 0
-  gameOverCanvas: {fileID: 0}
-  isDead: 0
-  isFrozen: 0
-  _checkPoint: {x: 0, y: 0, z: 0}
-  _killer: {fileID: 822440488}
 --- !u!114 &155259529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1269,14 +1251,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90afcf40adc64f29acb3d6edc054d474, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  deathDelay: 1
-  withoutDeath: 0
-  gameOverCanvas: {fileID: 0}
-  isDead: 0
-  isFrozen: 0
-  _checkPoint: {x: 0, y: 0, z: 0}
-  _killer: {fileID: 822440488}
-  _capsuleCollider2D: {fileID: 1995070693}
 --- !u!1 &155885469
 GameObject:
   m_ObjectHideFlags: 0
@@ -4065,11 +4039,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 56
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &540268495 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1342547519562306141, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
-  m_PrefabInstance: {fileID: 17674560}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &558087228
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5384,7 +5353,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 812998161}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.280002, y: 5.1400003, z: -10}
+  m_LocalPosition: {x: -3.2800004, y: 5.1400003, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5482,17 +5451,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 04346d09e8ab08847bf307a7cc36c7d8, type: 3}
---- !u!114 &822440488 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9183264548005572811, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
-  m_PrefabInstance: {fileID: 17674560}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ff18d3e0f66e4a4cade26875bfc639e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &850861820
 GameObject:
   m_ObjectHideFlags: 0
@@ -11632,7 +11590,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1981498742}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 56.580685, y: 3.7455063, z: -10}
+  m_LocalPosition: {x: -1.2111108, y: 5.1400003, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11642,11 +11600,6 @@ Transform:
 --- !u!4 &1995070689 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7933673312654680706, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
-  m_PrefabInstance: {fileID: 17674560}
-  m_PrefabAsset: {fileID: 0}
---- !u!70 &1995070693 stripped
-CapsuleCollider2D:
-  m_CorrespondingSourceObject: {fileID: 7933673312654680704, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
   m_PrefabInstance: {fileID: 17674560}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1996917014
