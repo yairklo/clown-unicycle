@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 4803534548118091279}
   - component: {fileID: 7617145877027247678}
   - component: {fileID: 6090001404475087315}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg42
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -171,9 +171,9 @@ GameObject:
   - component: {fileID: 3968101517675404224}
   - component: {fileID: 1889318705008449631}
   - component: {fileID: 2060185820821405023}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg29
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -329,9 +329,9 @@ GameObject:
   - component: {fileID: 6977693873907719581}
   - component: {fileID: 3479430322341666145}
   - component: {fileID: 3639361915689267993}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg22
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -487,9 +487,9 @@ GameObject:
   - component: {fileID: 495697289806972386}
   - component: {fileID: 5364263630695110652}
   - component: {fileID: 6007264505143731745}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg13
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -645,9 +645,9 @@ GameObject:
   - component: {fileID: 6847427918745082396}
   - component: {fileID: 1146459502234228817}
   - component: {fileID: 4395482459272035835}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg33
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -803,9 +803,9 @@ GameObject:
   - component: {fileID: 7765552088362772577}
   - component: {fileID: 4170771621486812648}
   - component: {fileID: 7442989774226249643}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg31
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -961,9 +961,9 @@ GameObject:
   - component: {fileID: 8706130708472404057}
   - component: {fileID: 1305866825734977125}
   - component: {fileID: 7224275430901766203}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg39
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1119,9 +1119,9 @@ GameObject:
   - component: {fileID: 915095408084643523}
   - component: {fileID: 212318718485897271}
   - component: {fileID: 8552597899721968026}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg59
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1277,9 +1277,9 @@ GameObject:
   - component: {fileID: 2035996126122771729}
   - component: {fileID: 2035996126122771734}
   - component: {fileID: 2035996126122771730}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg2
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1433,9 +1433,9 @@ GameObject:
   - component: {fileID: 2035996126261522491}
   - component: {fileID: 2035996126261522488}
   - component: {fileID: 2035996126261522489}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: LeftBOrder
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1541,9 +1541,9 @@ GameObject:
   - component: {fileID: 2035996126530292382}
   - component: {fileID: 2035996126530292376}
   - component: {fileID: 2035996126530292377}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg6
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1699,9 +1699,9 @@ GameObject:
   - component: {fileID: 2035996126885838382}
   - component: {fileID: 2035996126885838377}
   - component: {fileID: 2035996126885838378}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg1
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1857,9 +1857,9 @@ GameObject:
   - component: {fileID: 2035996127096646499}
   - component: {fileID: 2035996127096645789}
   - component: {fileID: 2035996127096646498}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg4
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2015,9 +2015,9 @@ GameObject:
   - component: {fileID: 2035996127453022050}
   - component: {fileID: 2035996127453022051}
   - component: {fileID: 2035996127453021343}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg3
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2173,9 +2173,9 @@ GameObject:
   - component: {fileID: 2035996127694138318}
   - component: {fileID: 2035996127694138312}
   - component: {fileID: 2035996127694138313}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg5
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2331,9 +2331,9 @@ GameObject:
   - component: {fileID: 2035996127730037008}
   - component: {fileID: 2035996127730037010}
   - component: {fileID: 2035996127730037011}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg8
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2488,9 +2488,9 @@ GameObject:
   - component: {fileID: 2035996127823585206}
   - component: {fileID: 2035996127823585207}
   - component: {fileID: 2035996127823585204}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: RightBorder
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2620,9 +2620,9 @@ GameObject:
   - component: {fileID: 2035996127982291894}
   - component: {fileID: 2035996127982291888}
   - component: {fileID: 2035996127982291889}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg7
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2778,9 +2778,9 @@ GameObject:
   - component: {fileID: 97821698520694969}
   - component: {fileID: 3647115462998889968}
   - component: {fileID: 7432659009916943528}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg28
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2936,9 +2936,9 @@ GameObject:
   - component: {fileID: 2474374133667686455}
   - component: {fileID: 7760344843389576428}
   - component: {fileID: 5437382625802867513}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg43
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3094,9 +3094,9 @@ GameObject:
   - component: {fileID: 2622863716625807378}
   - component: {fileID: 8802180652061343155}
   - component: {fileID: 5790493024179120584}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg11
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3252,9 +3252,9 @@ GameObject:
   - component: {fileID: 4185241987443277409}
   - component: {fileID: 852052553088401917}
   - component: {fileID: 4719379550168403146}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg48
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3410,9 +3410,9 @@ GameObject:
   - component: {fileID: 2718004105953714877}
   - component: {fileID: 7824881848221429333}
   - component: {fileID: 6606465603807201780}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg47
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3568,9 +3568,9 @@ GameObject:
   - component: {fileID: 975994589947646716}
   - component: {fileID: 5289771660019750570}
   - component: {fileID: 3770941305691875559}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg52
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3726,9 +3726,9 @@ GameObject:
   - component: {fileID: 5303806915469182851}
   - component: {fileID: 7988745178278450928}
   - component: {fileID: 5089266682334561117}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg54
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3884,9 +3884,9 @@ GameObject:
   - component: {fileID: 2890627673602476810}
   - component: {fileID: 1844713853671032154}
   - component: {fileID: 3206751108076732581}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg23
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4042,9 +4042,9 @@ GameObject:
   - component: {fileID: 7905143622193533381}
   - component: {fileID: 4911787439219426064}
   - component: {fileID: 4479681606646676694}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg49
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4200,9 +4200,9 @@ GameObject:
   - component: {fileID: 8773787296679214310}
   - component: {fileID: 6278945069721801974}
   - component: {fileID: 7156262546095318878}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg21
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4358,9 +4358,9 @@ GameObject:
   - component: {fileID: 5092503514271574386}
   - component: {fileID: 7058789319534978077}
   - component: {fileID: 583416813394591880}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg25
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4516,9 +4516,9 @@ GameObject:
   - component: {fileID: 3275007336737356147}
   - component: {fileID: 2216642668708143642}
   - component: {fileID: 8852721976691744050}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg20
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4674,9 +4674,9 @@ GameObject:
   - component: {fileID: 8642800120574967751}
   - component: {fileID: 4381815899674202288}
   - component: {fileID: 4005867209026379506}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg16
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4832,9 +4832,9 @@ GameObject:
   - component: {fileID: 5806009546665033101}
   - component: {fileID: 1298954498261905737}
   - component: {fileID: 2316968853970458105}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg37
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4990,9 +4990,9 @@ GameObject:
   - component: {fileID: 6206622886697914369}
   - component: {fileID: 8919518617436196541}
   - component: {fileID: 249725163831397249}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg38
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5148,9 +5148,9 @@ GameObject:
   - component: {fileID: 4068095686343494862}
   - component: {fileID: 3109397425367250237}
   - component: {fileID: 8238817489493520803}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg58
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5306,9 +5306,9 @@ GameObject:
   - component: {fileID: 149836590824196439}
   - component: {fileID: 639798557215828081}
   - component: {fileID: 4791908390235429500}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg50
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5464,9 +5464,9 @@ GameObject:
   - component: {fileID: 5754457799477431055}
   - component: {fileID: 4886338115091509978}
   - component: {fileID: 7077293069020654518}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg57
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5622,9 +5622,9 @@ GameObject:
   - component: {fileID: 3961708078519667722}
   - component: {fileID: 4138621022566328443}
   - component: {fileID: 7356945425179413431}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg15
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5780,9 +5780,9 @@ GameObject:
   - component: {fileID: 224950634660629598}
   - component: {fileID: 6051094986832473044}
   - component: {fileID: 7121875273655229227}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg10
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6031,9 +6031,9 @@ GameObject:
   - component: {fileID: 3002933930875977276}
   - component: {fileID: 4968200554377568575}
   - component: {fileID: 3274321689366692918}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg12
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6189,9 +6189,9 @@ GameObject:
   - component: {fileID: 8452120219412631191}
   - component: {fileID: 4885552635134670569}
   - component: {fileID: 1079064508359058442}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg51
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6347,9 +6347,9 @@ GameObject:
   - component: {fileID: 2745018277164636020}
   - component: {fileID: 6288904600072590561}
   - component: {fileID: 992320935231383961}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg18
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6505,9 +6505,9 @@ GameObject:
   - component: {fileID: 4382008295215494979}
   - component: {fileID: 7702476935250202358}
   - component: {fileID: 3241530975190571404}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg24
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6663,9 +6663,9 @@ GameObject:
   - component: {fileID: 5096341901028483779}
   - component: {fileID: 6378610294391672122}
   - component: {fileID: 9030836603128362136}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg55
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6821,9 +6821,9 @@ GameObject:
   - component: {fileID: 8039610100904357625}
   - component: {fileID: 5159799903780993700}
   - component: {fileID: 4930657975704188188}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg41
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6979,9 +6979,9 @@ GameObject:
   - component: {fileID: 5458548035714685537}
   - component: {fileID: 41137179762508102}
   - component: {fileID: 4937154736640736240}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg36
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7137,9 +7137,9 @@ GameObject:
   - component: {fileID: 8945106127166540813}
   - component: {fileID: 8660836989590511038}
   - component: {fileID: 4137258514667209590}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg27
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7295,9 +7295,9 @@ GameObject:
   - component: {fileID: 1622310082626851304}
   - component: {fileID: 2308206360797606682}
   - component: {fileID: 2412184443371033710}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg9
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7453,9 +7453,9 @@ GameObject:
   - component: {fileID: 2324575898506155965}
   - component: {fileID: 991725401004008056}
   - component: {fileID: 5012075384361588274}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg26
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7611,9 +7611,9 @@ GameObject:
   - component: {fileID: 6660525728657233420}
   - component: {fileID: 219986148812332448}
   - component: {fileID: 3761902631190855870}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg32
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7769,9 +7769,9 @@ GameObject:
   - component: {fileID: 3080146406758928989}
   - component: {fileID: 5463674661756681090}
   - component: {fileID: 7722219591730360271}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg53
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7927,9 +7927,9 @@ GameObject:
   - component: {fileID: 8715938116107360197}
   - component: {fileID: 3388751501412079073}
   - component: {fileID: 1172421536067799326}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg45
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8085,9 +8085,9 @@ GameObject:
   - component: {fileID: 6790791175478057973}
   - component: {fileID: 2364528987172089842}
   - component: {fileID: 3957268406336506429}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg14
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8243,9 +8243,9 @@ GameObject:
   - component: {fileID: 7972975138569624673}
   - component: {fileID: 2015490778210515103}
   - component: {fileID: 7504008300205939515}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg40
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8401,9 +8401,9 @@ GameObject:
   - component: {fileID: 214099535998309926}
   - component: {fileID: 6079864410072949426}
   - component: {fileID: 3160496467922339313}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg19
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8559,9 +8559,9 @@ GameObject:
   - component: {fileID: 7996836744102072038}
   - component: {fileID: 8175376541300429837}
   - component: {fileID: 343510295180280651}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg30
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8717,9 +8717,9 @@ GameObject:
   - component: {fileID: 774794066033059637}
   - component: {fileID: 5876452274822225200}
   - component: {fileID: 209105073268764178}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg34
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8875,9 +8875,9 @@ GameObject:
   - component: {fileID: 855836711222877354}
   - component: {fileID: 294861275976931164}
   - component: {fileID: 2533027475874975507}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg46
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9033,9 +9033,9 @@ GameObject:
   - component: {fileID: 1069241691416028078}
   - component: {fileID: 1173485226229953133}
   - component: {fileID: 3556178031766699522}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg60
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9191,9 +9191,9 @@ GameObject:
   - component: {fileID: 2061927260897499589}
   - component: {fileID: 4880038549771782981}
   - component: {fileID: 7983137980334346975}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg35
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9349,9 +9349,9 @@ GameObject:
   - component: {fileID: 461139814789182631}
   - component: {fileID: 4319567560768255812}
   - component: {fileID: 5681163231049623530}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg44
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9507,9 +9507,9 @@ GameObject:
   - component: {fileID: 4342363894651712102}
   - component: {fileID: 6998172681947336946}
   - component: {fileID: 6147948407340211982}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg56
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9665,9 +9665,9 @@ GameObject:
   - component: {fileID: 3040447372644087718}
   - component: {fileID: 8256729539463580629}
   - component: {fileID: 148880692746566800}
-  m_Layer: 3
+  m_Layer: 12
   m_Name: Seg17
-  m_TagString: Ground
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
