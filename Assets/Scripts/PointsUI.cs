@@ -29,6 +29,7 @@ public class PointsUI : MonoBehaviour
     private void OnEnable()
     {
         EventManager.StartListening("PointTaken", FadeIn);
+        EventManager.StartListening("Restart", FadeOutAll);
     }
 
     private void FadeIn(object obj)
@@ -38,5 +39,14 @@ public class PointsUI : MonoBehaviour
             return;
         var temp = _images[i].color;
         _images[i].color = new Color(temp.r, temp.g, temp.b, 1);
+    }
+
+    private void FadeOutAll(object obj)
+    {
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            var temp = _images[i].color;
+            _images[i].color = new Color(temp.r, temp.g, temp.b, 0.1f);
+        }
     }
 }

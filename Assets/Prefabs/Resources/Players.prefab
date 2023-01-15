@@ -221,6 +221,7 @@ MonoBehaviour:
   deathDelay: 0
   withoutDeath: 0
   gameOverCanvas: {fileID: 0}
+  lifeInBeginning: 3
   _capsuleCollider2D: {fileID: 0}
   _stabilizers: {fileID: 8363681209716987239}
   deathAngle: 80
@@ -417,6 +418,7 @@ MonoBehaviour:
   deathDelay: 0
   withoutDeath: 0
   gameOverCanvas: {fileID: 0}
+  lifeInBeginning: 0
   _capsuleCollider2D: {fileID: 0}
   _stabilizers: {fileID: 8363681209716987239}
   deathAngle: 80

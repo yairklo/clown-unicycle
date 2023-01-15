@@ -16,12 +16,18 @@ public class Collectable : MonoBehaviour
     {
     }
 
+    private void OnEnable()
+    {
+        EventManager.StartListening("Restart", (x)=> gameObject.SetActive(true));
+    }
+
     private void OnTriggerEnter2D(Collider2D col)
     {
         if (col.CompareTag("ClownCatalyst") || col.CompareTag("wheel"))
         {
             EventManager.TriggerEvent("PointTaken", id);
-            Destroy(gameObject);
+            gameObject.SetActive(false);
+            //Destroy(gameObject);
         }
     }
     

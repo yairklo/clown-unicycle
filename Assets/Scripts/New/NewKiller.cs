@@ -11,8 +11,12 @@ public class NewKiller : MonoBehaviour
     [SerializeField] private float deathDelay;
     [SerializeField] private bool withoutDeath;
     [SerializeField] private GameObject gameOverCanvas;
+    [SerializeField] private int lifeInBeginning;
+    private int life;
+    
     private bool isDead = false;
     private bool isFrozen = false;
+    private Vector3 startPosition;
 
     private Vector3 _checkPoint = Vector3.zero;
     //[SerializeField] private NewKiller _killer;
@@ -25,11 +29,13 @@ public class NewKiller : MonoBehaviour
 
     private void Start()
     {
+        life = lifeInBeginning;
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _checkPoint = transform.parent.position;
+        startPosition = _checkPoint;
         _stabilizers.Initialize(CheckDeath);
         _capsuleCollider2D = transform.GetComponent<CapsuleCollider2D>();
-        EventManager.TriggerEvent("Reset", null);
+        EventManager.TriggerEvent("Reset", life);
         if (!isFrozen)
         {
             DoFreeze();
@@ -37,10 +43,27 @@ public class NewKiller : MonoBehaviour
         isDead = false;
         InvokeRepeating(nameof(GetFps), 1, 1);
     }
+
+    private void RestartGame()
+    {
+        EventManager.TriggerEvent("Restart", null);
+        life = lifeInBeginning;
+        transform.parent.position = startPosition;
+        _checkPoint = startPosition;
+        if (!isFrozen)
+        {
+            DoFreeze();
+        }
+        isDead = false;
+        transform.position = Vector3.zero;
+        transform.rotation = Quaternion.identity;
+        EventManager.TriggerEvent("Reset", life);
+        _killMe = false;
+    }
     
     void GetFps()
     {
-        //Debug.Log("Fps: " + (int) (1f/Time.unscaledDeltaTime));
+        Debug.Log("Fps: " + (int) (1f/Time.unscaledDeltaTime));
     }
 
 
@@ -50,7 +73,7 @@ public class NewKiller : MonoBehaviour
         transform.parent.position = _checkPoint;
         transform.position = Vector3.zero;
         transform.rotation = Quaternion.identity;
-        EventManager.TriggerEvent("Reset", null);
+        EventManager.TriggerEvent("Reset", life);
         
         _killMe = false;
         if (!isFrozen)
@@ -101,6 +124,8 @@ public class NewKiller : MonoBehaviour
     void OnEnable ()
     {
         EventManager.StartListening("CheckPoint", (x)=> _checkPoint = (Vector3)x);
+        EventManager.StartListening("LifeTaken", (x)=> life = (life + (int)x) > lifeInBeginning ?
+                                                                            lifeInBeginning : (life + (int)x));
     }
     
     // Update is called once per frame
@@ -132,7 +157,15 @@ public class NewKiller : MonoBehaviour
     private IEnumerator kill()
     {
         yield return new WaitForSeconds(deathDelay);
-        ResetPlayer();
+        life -= 1;
+        if (life <= 0)
+        {
+            RestartGame();
+        }
+        else
+        {
+            ResetPlayer();
+        }
     }
 
     private void DoFreeze()
