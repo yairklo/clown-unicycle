@@ -7,6 +7,8 @@ using UnityEngine.UI;
 public class PointsUI : MonoBehaviour
 {
     private Image[] _images;
+    [Range(0,1)]
+    [SerializeField] private float fadeOut;
     // Start is called before the first frame update
     void Start()
     {
@@ -15,7 +17,7 @@ public class PointsUI : MonoBehaviour
         {
             _images[i] = transform.GetChild(i).GetComponent<Image>();
             var temp = _images[i].color;
-            _images[i].color = new Color(temp.r, temp.g, temp.b, 0.1f);
+            _images[i].color = new Color(temp.r, temp.g, temp.b, fadeOut);
         }
         
     }
@@ -46,7 +48,7 @@ public class PointsUI : MonoBehaviour
         for (int i = 0; i < transform.childCount; i++)
         {
             var temp = _images[i].color;
-            _images[i].color = new Color(temp.r, temp.g, temp.b, 0.1f);
+            _images[i].color = new Color(temp.r, temp.g, temp.b, fadeOut);
         }
     }
 }
