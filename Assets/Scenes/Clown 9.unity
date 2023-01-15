@@ -271,7 +271,7 @@ PrefabInstance:
       objectReference: {fileID: 6200000, guid: 89767d268b6fa4e508b05f2c9b06f98b, type: 2}
     - target: {fileID: 456194344425322446, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_GravityScale
-      value: 4
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1342547519562306141, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_Name
@@ -284,6 +284,10 @@ PrefabInstance:
     - target: {fileID: 5223887736529804896, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: maxForceMagnitude
       value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 6827871841386743890, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
+      propertyPath: _fallGravity
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 7449898875249395448, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_RootOrder
