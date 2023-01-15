@@ -3416,7 +3416,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &768992421
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3580,7 +3580,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 812998161}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.0550008, y: 7.417, z: -10}
+  m_LocalPosition: {x: -3.0550005, y: 4.777, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4115,10 +4115,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Players
       objectReference: {fileID: 0}
-    - target: {fileID: 7355535023993736441, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
-      propertyPath: _resetPlayers2
-      value: 
-      objectReference: {fileID: 1050796188}
     - target: {fileID: 7449898875249395448, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_RootOrder
       value: 10
@@ -4129,7 +4125,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449898875249395448, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.14
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7449898875249395448, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4170,17 +4166,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2463765052844335302, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
   m_PrefabInstance: {fileID: 1050796182}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1050796188 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5475373840930041881, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
-  m_PrefabInstance: {fileID: 1050796182}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ff18d3e0f66e4a4cade26875bfc639e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1069796621
 GameObject:
   m_ObjectHideFlags: 0
@@ -5309,7 +5294,7 @@ Transform:
   m_GameObject: {fileID: 1377160415}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -10.1, y: -1.25, z: -10.0257}
-  m_LocalScale: {x: 87.71559, y: 18, z: 1}
+  m_LocalScale: {x: 181.64, y: 18, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -7736,7 +7721,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1981498742}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.472694, y: 7.417, z: -10}
+  m_LocalPosition: {x: -1.2111113, y: 4.777, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

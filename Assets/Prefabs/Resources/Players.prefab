@@ -361,7 +361,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b824d7f5c0ff5da4f94d0ceb5f0718af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  jumpSpeed: 13
+  jumpSpeed: 12
   clownSprite: {fileID: 0}
   seatSprite: {fileID: 3619669220307813689}
   clown: {fileID: 7078017805105248879}
@@ -541,7 +541,7 @@ MonoBehaviour:
   basketCenter: {fileID: 2463765052844335302}
   wheelCenter: {fileID: 425871941236024454}
   stabilizer: {fileID: 4847792903662219810}
-  maxForceMagnitude: 35
+  maxForceMagnitude: 25
   minForceMagnitude: 5
   curve:
     serializedVersion: 2
@@ -799,7 +799,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wheel: {fileID: 456194344425322446}
   speedmul: 1
-  _resetPlayers2: {fileID: 0}
+  _resetPlayers2: {fileID: 5475373840930041881}
 --- !u!1 &6828024207069797342
 GameObject:
   m_ObjectHideFlags: 0
