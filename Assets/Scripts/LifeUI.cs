@@ -39,6 +39,8 @@ public class LifeUI : MonoBehaviour
 
     private void ChangeLife(object obj)
     {
+        if (obj == null)
+            return;
         int newLife = (int)obj;
         if (newLife == life)
             return;
@@ -63,6 +65,7 @@ public class LifeUI : MonoBehaviour
 
     void FadeInLife(int lifeIndex)
     {
+        lifeIndex = lifeIndex > maxLife ? maxLife : lifeIndex;
         for (int i = 0; i < lifeIndex; i++)
         {
             var temp = _images[i].color;
