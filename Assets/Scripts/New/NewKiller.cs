@@ -36,10 +36,7 @@ public class NewKiller : MonoBehaviour
         _stabilizers.Initialize(CheckDeath);
         _capsuleCollider2D = transform.GetComponent<CapsuleCollider2D>();
         EventManager.TriggerEvent("Reset", life);
-        if (!isFrozen)
-        {
-            DoFreeze();
-        }
+        DoFreeze();
         isDead = false;
         InvokeRepeating(nameof(GetFps), 1, 1);
     }
@@ -50,10 +47,7 @@ public class NewKiller : MonoBehaviour
         life = lifeInBeginning;
         transform.parent.position = startPosition;
         _checkPoint = startPosition;
-        if (!isFrozen)
-        {
-            DoFreeze();
-        }
+        DoFreeze();
         isDead = false;
         transform.position = Vector3.zero;
         transform.rotation = Quaternion.identity;
@@ -63,7 +57,7 @@ public class NewKiller : MonoBehaviour
     
     void GetFps()
     {
-        Debug.Log("Fps: " + (int) (1f/Time.unscaledDeltaTime));
+        //Debug.Log("Fps: " + (int) (1f/Time.unscaledDeltaTime));
     }
 
 
@@ -76,10 +70,7 @@ public class NewKiller : MonoBehaviour
         EventManager.TriggerEvent("Reset", life);
         
         _killMe = false;
-        if (!isFrozen)
-        {
-            DoFreeze();
-        }
+        DoFreeze();
         isDead = false;
     }
 
@@ -126,19 +117,21 @@ public class NewKiller : MonoBehaviour
         EventManager.StartListening("CheckPoint", (x)=> _checkPoint = (Vector3)x);
         EventManager.StartListening("LifeTaken", (x)=> life = (life + (int)x) > lifeInBeginning ?
                                                                             lifeInBeginning : (life + (int)x));
+        EventManager.StartListening("Freeze", (x)=>DoFreeze());
+        EventManager.StartListening("UnFreeze", (x)=>UnFreeze());
     }
     
     // Update is called once per frame
     void Update()
     {
-        if (!isDead & Input.anyKeyDown)//(Input.GetKeyDown(KeyCode.A) | Input.GetKeyDown(KeyCode.D) |
-            //Input.GetKeyDown(KeyCode.LeftArrow) | Input.GetKeyDown(KeyCode.W) |
-            //Input.GetKeyDown(KeyCode.RightArrow)))
+        if (!isDead & (Input.GetKeyDown(KeyCode.A) | Input.GetKeyDown(KeyCode.D) |
+            Input.GetKeyDown(KeyCode.LeftArrow) | Input.GetKeyDown(KeyCode.W) |
+            Input.GetKeyDown(KeyCode.RightArrow)))
         {
             if (isFrozen)
-            {
+            { 
+                Debug.Log("hi");
                 isFrozen = false;
-               // _capsuleCollider2D.enabled = true;
                _rigidbody2D.constraints = RigidbodyConstraints2D.None;
                EventManager.TriggerEvent("UnFreeze", _checkPoint);
             }
@@ -146,10 +139,7 @@ public class NewKiller : MonoBehaviour
         if (_killMe & !withoutDeath & !isDead)
         {
             isDead = true;
-            if (!isFrozen)
-            {
-                DoFreeze();
-            }
+            DoFreeze();
             StartCoroutine(kill());
         }
     }
@@ -170,10 +160,19 @@ public class NewKiller : MonoBehaviour
 
     private void DoFreeze()
     {
+        if (isFrozen)
+            return;
         isFrozen = true;
         _rigidbody2D.constraints = RigidbodyConstraints2D.FreezeAll;
-        
         EventManager.TriggerEvent("Freeze", _checkPoint);
+    }
+
+    private void UnFreeze()
+    {
+        if (!isFrozen)
+            return;
+        isFrozen = false;
+        _rigidbody2D.constraints = RigidbodyConstraints2D.None;
     }
 
 }

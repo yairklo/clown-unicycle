@@ -3881,10 +3881,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 820662856}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d70ae73c040e43c19e15b0c27d305f29, type: 3}
+  m_Script: {fileID: 11500000, guid: 8378746df23f482688c4a19f46512675, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isPaused: 0
   pauseUI: {fileID: 519045867}
 --- !u!4 &820662858
 Transform:
