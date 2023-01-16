@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -77,6 +78,11 @@ public class NewKiller : MonoBehaviour
     public bool IsDead()
     {
         return isDead;
+    }
+
+    public Vector3 GetStartPosition()
+    {
+        return startPosition;
     }
 
 
@@ -172,6 +178,11 @@ public class NewKiller : MonoBehaviour
             return;
         isFrozen = false;
         _rigidbody2D.constraints = RigidbodyConstraints2D.None;
+    }
+
+    public void SetWithoutDeath(bool withDeath)
+    {
+        withoutDeath = withDeath;
     }
 
 }
