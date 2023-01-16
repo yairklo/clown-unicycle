@@ -190,9 +190,9 @@ public class WheelControl : MonoBehaviour
     }
 
 
-    public void ZeroJumpSpeed(float f = 0)
+    public void ZeroJumpSpeed()
     {
-        jumpSpeed = f;
+        jumpSpeed = 0;
     }
     public void ResetJumpSpeed()
     {
