@@ -27,6 +27,7 @@ public class WheelControl : MonoBehaviour
     private Vector3 startPosition = Vector3.zero;
     private Vector3 _checkPoint;
     private float _jumpThreshold = Mathf.PI;
+    
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
@@ -114,8 +115,6 @@ public class WheelControl : MonoBehaviour
             return (Mathf.Cos(Mathf.Abs(xVelocity) - Mathf.PI) + 1) / 2;
         }
         return 1;
-
-
     }
 
     private void FixedUpdate()
@@ -133,6 +132,11 @@ public class WheelControl : MonoBehaviour
         {
             _jumpMode = true;
         }
+    }
+
+    public void SetJumpMode(bool mode)
+    {
+        _jumpMode = mode;
     }
 
     private void OnCollisionStay2D(Collision2D other)
