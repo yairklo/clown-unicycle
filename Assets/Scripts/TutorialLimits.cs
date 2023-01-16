@@ -5,27 +5,23 @@ using UnityEngine;
 
 public class TutorialLimits : MonoBehaviour
 {
-    public Rigidbody2D clownRigidbody;
     public Rigidbody2D wheelRigidbody;
-
+    private bool _unfreeze;
     // Start is called before the first frame update
     void Start()
     {
-        
     }
 
     // Update is called once per frame
     void Update()
     {
-        
     }
-
+    
     private void OnCollisionEnter2D(Collision2D col)
     {
         if (col.gameObject.CompareTag("wheel"))
         {
-           // clownRigidbody.bodyType = RigidbodyType2D.Kinematic;
-            //wheelRigidbody.bodyType = RigidbodyType2D.Kinematic;
+            wheelRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
         }
     }
 }

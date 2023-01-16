@@ -15,6 +15,8 @@ public class Tuturial : MonoBehaviour
     public TextMeshProUGUI readyToContinue;
     
     private Vector3 _startPosition;
+
+    public GameObject tutorialGround;
     
     public GameObject clown;
     private Rigidbody2D _clownRigidbody;
@@ -31,11 +33,11 @@ public class Tuturial : MonoBehaviour
         "Welcome",
         "Stabilize",
         "Move",
-        "Full Control",
+        "Half Full Control",
         "Vertical Jump",
         "momentum Jump",
         "Clown Direction Jump",
-        "Full Jump",
+        "Full Control",
         "Deadly Objects",
         "collectibles",
         "Begin"
@@ -66,9 +68,9 @@ public class Tuturial : MonoBehaviour
         
         "Fantastic. Were almost done." +
         "\nNow, when moving slowly, you can control the direction of the jump by adjusting the direction of the Clown." +
-        "press the W key for demonstration",
+        "Use the left and Right arrows to direct the clown, and than click the W key to jump",
 
-        "now with full control",
+        "Now try the controller with full control over the character",
         
         "Beware of deadly objects, and always watch your head",
         
@@ -76,14 +78,13 @@ public class Tuturial : MonoBehaviour
         
         "You're ready. Press space to begin"
     };
-
-    private bool _forceAdded = false;
-
+    
     private bool _explanationMode = true;
     
     // Start is called before the first frame update
     void Start()
     {
+        tutorialGround.SetActive(false);
         _killer = clown.GetComponent<NewKiller>();
         _startPosition = _killer.GetStartPosition();
         _killer.SetWithoutDeath(true);
@@ -91,7 +92,8 @@ public class Tuturial : MonoBehaviour
         _wheelRigidbody = wheel.GetComponent<Rigidbody2D>();
         _wheelTransform = wheel.GetComponent<Transform>();
         _wheelControl = wheel.GetComponent<WheelControl>();
-        
+        _wheelControl.ZeroJumpSpeed();
+
         _clownRigidbody = clown.GetComponent<Rigidbody2D>();
         _clownTransform = clown.GetComponent<Transform>();
         
@@ -100,12 +102,13 @@ public class Tuturial : MonoBehaviour
         
         instructions.text = _instructions[_currentInstruction];
         readyToContinue.text = "";
+        
+        
     }
     
     // Update is called once per frame
     void Update()
     {
-
         // Skip
         if (Input.GetKeyDown(KeyCode.Space) & _classes[_currentClass] != "Welcome")
         {
@@ -115,15 +118,19 @@ public class Tuturial : MonoBehaviour
             _wheelRigidbody.constraints = RigidbodyConstraints2D.None;
             _clownRigidbody.bodyType = RigidbodyType2D.Kinematic;
             _wheelRigidbody.bodyType = RigidbodyType2D.Kinematic;
+            _clownRigidbody.velocity = Vector2.zero;
+            _wheelRigidbody.velocity = Vector2.zero;
             _currentClass++;
             _currentInstruction++;
             UpdateInstructions(_instructions[_currentInstruction]);
-            _forceAdded = false;
+            tutorialGround.SetActive(false);
+            _wheelControl.ResetJumpSpeed();
         }
         
         // Welcome
         if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Welcome")
         {
+            _wheelControl.ZeroJumpSpeed();
             _currentClass++;
             _currentInstruction++;
             UpdateInstructions(_instructions[_currentInstruction]);
@@ -133,9 +140,9 @@ public class Tuturial : MonoBehaviour
         // Stabilize
         if (_classes[_currentClass] == "Stabilize")
         {
-            //_explanationMode = false;
             if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.RightArrow))
             {
+                _wheelControl.ZeroJumpSpeed();
                 _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             }
         }
@@ -143,22 +150,18 @@ public class Tuturial : MonoBehaviour
         // Move
         if (_classes[_currentClass] == "Move")
         {
-            // TODO DISABLE JUMP
-
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
-            //_wheelRigidbody.constraints = RigidbodyConstraints2D.FreezePositionY;
+            _wheelControl.ZeroJumpSpeed();
         }
         
         // FullControl
-        if (_classes[_currentClass] == "Full Control")
+        if (_classes[_currentClass] == "Half Full Control")
         {
-            // TODO DISABLE JUMP
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
-            //_wheelRigidbody.constraints = RigidbodyConstraints2D.FreezePositionY;
-
+            _wheelControl.ZeroJumpSpeed();
         }
         
         // VerticalJump
@@ -168,38 +171,40 @@ public class Tuturial : MonoBehaviour
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
         }
-        
-        
+
         // momentumJump
         if (_classes[_currentClass] == "momentum Jump")
         {
             _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
-        }    
-        
-        
+        }
+
         // ClownDirJumpExample
-        if (_classes[_currentClass] == "Clown Direction Jump Example")
+        if (_classes[_currentClass] == "Clown Direction Jump")
         {
+            tutorialGround.SetActive(true);
+            _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             if (Input.GetKeyDown(KeyCode.W))
             {
-                _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
+                _wheelRigidbody.constraints = RigidbodyConstraints2D.None;
             }
         }  
+        
+        // Full Control
+        if (_classes[_currentClass] == "Full Control")
+        {
+            _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
+        }
     }
-
-
-
-
-
-
-
+    
     private void UpdateInstructions(string nextInstruction)
     {
         instructions.text = nextInstruction;
     }
+    
     private void ResetTransform(Transform t)
     {
         t.localPosition = Vector3.zero;

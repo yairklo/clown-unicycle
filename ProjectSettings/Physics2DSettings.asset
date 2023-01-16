@@ -53,4 +53,4 @@ Physics2DSettings:
   m_ColliderAsleepColor: {r: 0.5686275, g: 0.95686275, b: 0.54509807, a: 0.36078432}
   m_ColliderContactColor: {r: 1, g: 0, b: 1, a: 0.6862745}
   m_ColliderAABBColor: {r: 1, g: 1, b: 0, a: 0.2509804}
-  m_LayerCollisionMatrix: 3f00fcff3f00fcff3f00fcffcf10fcff3700fcff3700fcff08bcfeff08dcfcff0002fcff0001fcffc000fcffc000fcffc800fcff4000fcff8000fcffc000fcff0000fdff4000fcffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+  m_LayerCollisionMatrix: 3f00f8ff3f00f8ff3f00f8ffcf10f8ff3700f8ff3700f8ff08bcfeff08dcfcff0002f8ff0001f8ffc000f8ffc000f8ffc800f8ff4000f8ff8000f8ffc000f8ff0000f9ff4000f8ffc000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
