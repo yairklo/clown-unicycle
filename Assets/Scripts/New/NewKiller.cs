@@ -130,7 +130,6 @@ public class NewKiller : MonoBehaviour
         {
             if (isFrozen)
             { 
-                Debug.Log("hi");
                 isFrozen = false;
                _rigidbody2D.constraints = RigidbodyConstraints2D.None;
                EventManager.TriggerEvent("UnFreeze", _checkPoint);
