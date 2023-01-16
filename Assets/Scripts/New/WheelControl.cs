@@ -8,6 +8,7 @@ using UnityEngine.Serialization;
 public class WheelControl : MonoBehaviour
 {
     [SerializeField] private float jumpSpeed = 20f;
+    private float _originaljumpSpeed;
     [SerializeField] private SpriteRenderer clownSprite;
     [SerializeField] private SpriteRenderer seatSprite;
     [FormerlySerializedAs("basket")] [SerializeField] private Rigidbody2D clown;
@@ -30,6 +31,7 @@ public class WheelControl : MonoBehaviour
     
     private void Awake()
     {
+        _originaljumpSpeed = jumpSpeed;
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _basketTransform = clown.GetComponent<Transform>();
         startPosition = new Vector3(0.441942215f, 0.525164127f, 0);
@@ -185,5 +187,15 @@ public class WheelControl : MonoBehaviour
     {
         transform.localPosition = Vector3.zero;
         transform.rotation = Quaternion.identity;
+    }
+
+
+    public void ZeroJumpSpeed()
+    {
+        jumpSpeed = 0;
+    }
+    public void ResetJumpSpeed()
+    {
+        jumpSpeed = _originaljumpSpeed;
     }
 }

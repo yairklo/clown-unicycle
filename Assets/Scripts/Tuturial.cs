@@ -144,24 +144,26 @@ public class Tuturial : MonoBehaviour
         if (_classes[_currentClass] == "Move")
         {
             // TODO DISABLE JUMP
+
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            //_wheelRigidbody.constraints = RigidbodyConstraints2D.FreezePositionY;
         }
         
         // FullControl
         if (_classes[_currentClass] == "Full Control")
         {
             // TODO DISABLE JUMP
-            _clownRigidbody.constraints = RigidbodyConstraints2D.None;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            //_wheelRigidbody.constraints = RigidbodyConstraints2D.FreezePositionY;
+
         }
         
         // VerticalJump
         if (_classes[_currentClass] == "Vertical Jump")
         {
-            _wheelControl.SetJumpMode(false);
             _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeRotation | RigidbodyConstraints2D.FreezePositionX;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
