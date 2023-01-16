@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 3547075033670876412}
   - component: {fileID: 2703006984298345436}
   - component: {fileID: 247978060}
-  m_Layer: 3
+  m_Layer: 14
   m_Name: Bird
-  m_TagString: Ground
+  m_TagString: Deadly Only
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

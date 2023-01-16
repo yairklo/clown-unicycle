@@ -7582,7 +7582,7 @@ MonoBehaviour:
   clown: {fileID: 1050796183}
   birdCreationRate: 10
   isActive: 0
-  distanceFromClownForDestroy: 13
+  distanceFromClownForDestroy: 20
 --- !u!1 &1425974577
 GameObject:
   m_ObjectHideFlags: 0
