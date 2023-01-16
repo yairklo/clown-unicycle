@@ -79,12 +79,7 @@ public class NewKiller : MonoBehaviour
     {
         return isDead;
     }
-
-    public Vector3 GetStartPosition()
-    {
-        return startPosition;
-    }
-
+    
 
     private void CheckDeath(float angle)
     {
@@ -183,6 +178,11 @@ public class NewKiller : MonoBehaviour
     public void SetWithoutDeath(bool withDeath)
     {
         withoutDeath = withDeath;
+    }
+    
+    public Vector3 GetStartPosition()
+    {
+        return startPosition;
     }
 
 }
