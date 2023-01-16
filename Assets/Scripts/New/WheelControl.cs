@@ -134,11 +134,6 @@ public class WheelControl : MonoBehaviour
         }
     }
 
-    public void SetJumpMode(bool mode)
-    {
-        _jumpMode = mode;
-    }
-
     private void OnCollisionStay2D(Collision2D other)
     {
         if (other.enabled & (other.gameObject.CompareTag("Ground") 

@@ -91,7 +91,6 @@ public class Tuturial : MonoBehaviour
         _wheelRigidbody = wheel.GetComponent<Rigidbody2D>();
         _wheelTransform = wheel.GetComponent<Transform>();
         _wheelControl = wheel.GetComponent<WheelControl>();
-        _wheelControl.SetJumpMode(true);
         
         _clownRigidbody = clown.GetComponent<Rigidbody2D>();
         _clownTransform = clown.GetComponent<Transform>();
@@ -106,10 +105,10 @@ public class Tuturial : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
         // Skip
         if (Input.GetKeyDown(KeyCode.Space) & _classes[_currentClass] != "Welcome")
         {
-            _wheelControl.SetJumpMode(true);
             ResetTransform(_clownTransform);
             ResetTransform(_wheelTransform);
             _clownRigidbody.constraints = RigidbodyConstraints2D.None;
@@ -172,7 +171,6 @@ public class Tuturial : MonoBehaviour
         // momentumJump
         if (_classes[_currentClass] == "momentum Jump")
         {
-            _wheelControl.SetJumpMode(false);
             _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
@@ -183,7 +181,6 @@ public class Tuturial : MonoBehaviour
         if (_classes[_currentClass] == "Clown Direction Jump Example")
         {
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
-            _wheelControl.SetJumpMode(false);
             if (Input.GetKeyDown(KeyCode.W))
             {
                 _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
