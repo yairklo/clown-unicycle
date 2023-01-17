@@ -2,8 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Numerics;
+using Mono.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.Serialization;
 using Quaternion = UnityEngine.Quaternion;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
@@ -79,8 +81,8 @@ public class Tuturial : MonoBehaviour
         "You're ready. Press space to begin"
     };
     
-    private bool _explanationMode = true;
-    
+    //public TextMeshProUGUI testDisplay;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -101,14 +103,15 @@ public class Tuturial : MonoBehaviour
         _wheelRigidbody.bodyType = RigidbodyType2D.Kinematic;
         
         instructions.text = _instructions[_currentInstruction];
+        StartCoroutine(FadeIn(instructions));
         readyToContinue.text = "";
-        
-        
     }
     
     // Update is called once per frame
     void Update()
     {
+        //TODO DISABLE HORIZONTAL JUMP
+        
         // Skip
         if (Input.GetKeyDown(KeyCode.Space) & _classes[_currentClass] != "Welcome")
         {
@@ -120,9 +123,7 @@ public class Tuturial : MonoBehaviour
             _wheelRigidbody.bodyType = RigidbodyType2D.Kinematic;
             _clownRigidbody.velocity = Vector2.zero;
             _wheelRigidbody.velocity = Vector2.zero;
-            _currentClass++;
-            _currentInstruction++;
-            UpdateInstructions(_instructions[_currentInstruction]);
+            StartCoroutine(ChangeInstructions());
             tutorialGround.SetActive(false);
             _wheelControl.ResetJumpSpeed();
         }
@@ -131,10 +132,9 @@ public class Tuturial : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Welcome")
         {
             _wheelControl.ZeroJumpSpeed();
-            _currentClass++;
-            _currentInstruction++;
-            UpdateInstructions(_instructions[_currentInstruction]);
-            readyToContinue.text = _skipToNextClass;  // TODO Function
+            StartCoroutine(ChangeInstructions());
+            readyToContinue.text = _skipToNextClass;
+            StartCoroutine(FadeIn(readyToContinue));
         }
         
         // Stabilize
@@ -204,30 +204,49 @@ public class Tuturial : MonoBehaviour
     {
         instructions.text = nextInstruction;
     }
+
+    private IEnumerator ChangeInstructions()
+    {
+        StartCoroutine(FadeOut(instructions));
+        _currentClass++;
+        _currentInstruction++;
+        yield return new WaitForSeconds(_fadeDuration);
+        instructions.text = _instructions[_currentInstruction];
+        StartCoroutine(FadeIn(instructions));
+    }
     
     private void ResetTransform(Transform t)
     {
         t.localPosition = Vector3.zero;
         t.rotation = Quaternion.identity;
     }
-
-    private void FreezeWheel()
+    
+    private float _fadeDuration = 1; //Fade out over 1 seconds.
+    
+    private IEnumerator FadeOut(TextMeshProUGUI display)
     {
-        _wheelRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
+        var currentTime = 0f;
+        while (currentTime < _fadeDuration)
+        {
+            var alpha = Mathf.Lerp(1f, 0f, currentTime / _fadeDuration);
+            display.color = new Color(display.color.r, display.color.g, display.color.b, alpha);
+            currentTime += Time.deltaTime;
+            yield return null;
+        }
+        yield break;
     }
     
-    private void UnfreezeWheel()
+    private IEnumerator FadeIn(TextMeshProUGUI display)
     {
-        _wheelRigidbody.constraints = RigidbodyConstraints2D.None;
+        var currentTime = 0f;
+        while (currentTime < _fadeDuration)
+        {
+            var alpha = Mathf.Lerp(0f, 1f, currentTime / _fadeDuration);
+            display.color = new Color(display.color.r, display.color.g, display.color.b, alpha);
+            currentTime += Time.deltaTime;
+            yield return null;
+        }
+        yield break;
     }
     
-    private void FreezeClown()
-    {
-        _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
-    }
-    
-    private void UnfreezeClown()
-    {
-        _wheelRigidbody.constraints = RigidbodyConstraints2D.None;
-    }
 }
