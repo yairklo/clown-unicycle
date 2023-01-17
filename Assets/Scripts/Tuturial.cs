@@ -70,7 +70,7 @@ public class Tuturial : MonoBehaviour
         
         "Fantastic. Were almost done." +
         "\nNow, when moving slowly, you can control the direction of the jump by adjusting the direction of the Clown." +
-        "Use the left and Right arrows to direct the clown, and than click the W key to jump",
+        "\nUse the left and Right arrows to direct the clown, and than click the W key to jump",
 
         "Now try the controller with full control over the character",
         
@@ -81,7 +81,9 @@ public class Tuturial : MonoBehaviour
         "You're ready. Press space to begin"
     };
     
-    //public TextMeshProUGUI testDisplay;
+    private float _InstructionFadeRate = 1; //Fade out over 1 seconds.
+
+    private float _continueSignFadeRate = 1; //Fade out over 1 seconds.
 
     // Start is called before the first frame update
     void Start()
@@ -103,13 +105,15 @@ public class Tuturial : MonoBehaviour
         _wheelRigidbody.bodyType = RigidbodyType2D.Kinematic;
         
         instructions.text = _instructions[_currentInstruction];
-        StartCoroutine(FadeIn(instructions));
-        readyToContinue.text = "";
+        StartCoroutine(FadeIn(instructions, _InstructionFadeRate));
+        readyToContinue.text = _skipToNextClass;
     }
     
     // Update is called once per frame
     void Update()
     {
+        StartCoroutine(SkipSignFader());
+        
         //TODO DISABLE HORIZONTAL JUMP
         
         // Skip
@@ -133,8 +137,7 @@ public class Tuturial : MonoBehaviour
         {
             _wheelControl.ZeroJumpSpeed();
             StartCoroutine(ChangeInstructions());
-            readyToContinue.text = _skipToNextClass;
-            StartCoroutine(FadeIn(readyToContinue));
+
         }
         
         // Stabilize
@@ -207,28 +210,33 @@ public class Tuturial : MonoBehaviour
 
     private IEnumerator ChangeInstructions()
     {
-        StartCoroutine(FadeOut(instructions));
+        StartCoroutine(FadeOut(instructions, _InstructionFadeRate));
         _currentClass++;
         _currentInstruction++;
-        yield return new WaitForSeconds(_fadeDuration);
+        yield return new WaitForSeconds(_InstructionFadeRate);
         instructions.text = _instructions[_currentInstruction];
-        StartCoroutine(FadeIn(instructions));
+        StartCoroutine(FadeIn(instructions, _InstructionFadeRate));
     }
-    
+
+    private IEnumerator SkipSignFader()
+    {
+        StartCoroutine(FadeIn(readyToContinue, _continueSignFadeRate));
+        yield return new WaitForSeconds(_continueSignFadeRate);
+        StartCoroutine(FadeOut(readyToContinue, _continueSignFadeRate));
+    }
+
     private void ResetTransform(Transform t)
     {
         t.localPosition = Vector3.zero;
         t.rotation = Quaternion.identity;
     }
     
-    private float _fadeDuration = 1; //Fade out over 1 seconds.
-    
-    private IEnumerator FadeOut(TextMeshProUGUI display)
+    private IEnumerator FadeOut(TextMeshProUGUI display, float fadeDuration)
     {
         var currentTime = 0f;
-        while (currentTime < _fadeDuration)
+        while (currentTime < fadeDuration)
         {
-            var alpha = Mathf.Lerp(1f, 0f, currentTime / _fadeDuration);
+            var alpha = Mathf.Lerp(1f, 0f, currentTime / fadeDuration);
             display.color = new Color(display.color.r, display.color.g, display.color.b, alpha);
             currentTime += Time.deltaTime;
             yield return null;
@@ -236,12 +244,12 @@ public class Tuturial : MonoBehaviour
         yield break;
     }
     
-    private IEnumerator FadeIn(TextMeshProUGUI display)
+    private IEnumerator FadeIn(TextMeshProUGUI display, float fadeDuration)
     {
         var currentTime = 0f;
-        while (currentTime < _fadeDuration)
+        while (currentTime < fadeDuration)
         {
-            var alpha = Mathf.Lerp(0f, 1f, currentTime / _fadeDuration);
+            var alpha = Mathf.Lerp(0f, 1f, currentTime / fadeDuration);
             display.color = new Color(display.color.r, display.color.g, display.color.b, alpha);
             currentTime += Time.deltaTime;
             yield return null;
