@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
@@ -6,46 +7,42 @@ using UnityEngine;
 public class NatanSpotLight : MonoBehaviour
 {
     [SerializeField] private Transform clown;
-    [SerializeField] private Transform camera;
-    [SerializeField] private float delay;
-    private float _xOffset;
+    // [SerializeField] private Transform ground;
+    [SerializeField] private float spotLightOffset = 26.5f;
+    [SerializeField] private Transform initialGround;
+    private Transform _currGround;
 
-    private Vector3 startPosition;
-
-    private Vector3 VCameraPosition;
-
-    private bool isOnGround;
-    private bool isSeen;
     
 
-    private void SetIsOnGround(bool a)
-    {
-        isOnGround = a;
-    }
     
-    private void SetIsSeen(bool a)
-    {
-        isSeen = a;
-    }
     
     
     // Start is called before the first frame update
     void Start()
     {
-        //transform.GetChild(0).GetComponent<SpotLightMovingScript>().Initialize(SetIsOnGround);
+        _currGround = initialGround;
     }
 
     // Update is called once per frame
     void Update()
     {
-        //set Spotlight x coordinate to always be on clown x coordinate.
         Vector3 spotLightPosition = transform.position;
-        spotLightPosition.x = clown.transform.position.x;
+        //set Spotlight x coordinate to always be on clown x coordinate.
+        spotLightPosition.x = clown.position.x;
+        //set Spotlight y coordinate to always be on ground y coordinate.
+        spotLightPosition.y = _currGround.position.y + spotLightOffset;
         transform.position = spotLightPosition;
+
         
         // if clown is not on ground - move spotlight such that
         // the bottom circle of light will be out of lower camera view bound.
         
     }
 
+
+    private void OnTriggerEnter2D(Collider2D col)
+    {
+        Debug.Log("Trigger activated by object with tag: " + col.gameObject.tag);
+        _currGround = col.transform;
+        }
 }
