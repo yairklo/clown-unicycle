@@ -8774,9 +8774,9 @@ GameObject:
   - component: {fileID: 766840478}
   - component: {fileID: 766840479}
   - component: {fileID: 766840480}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: ramp
-  m_TagString: Untagged
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
