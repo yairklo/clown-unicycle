@@ -20,6 +20,8 @@ public class LifePoint : MonoBehaviour
     private void OnEnable()
     {
         EventManager.StartListening("Restart", (x)=> gameObject.SetActive(true));
+        EventManager.StartListening("Reset", (x)=> gameObject.SetActive(true));
+
     }
 
     private void OnTriggerEnter2D(Collider2D col)
