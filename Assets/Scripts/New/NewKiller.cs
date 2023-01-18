@@ -58,7 +58,7 @@ public class NewKiller : MonoBehaviour
     
     void GetFps()
     {
-        Debug.Log("Fps: " + (int) (1f/Time.unscaledDeltaTime));
+        //Debug.Log("Fps: " + (int) (1f/Time.unscaledDeltaTime));
     }
 
 
