@@ -13167,6 +13167,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6827871841386743890, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
+      propertyPath: _speed
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 6827871841386743890, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: jumpSoundEffect
       value: 
       objectReference: {fileID: 55967280}
@@ -13216,7 +13220,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8363681209716987239, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
       propertyPath: maxForceMagnitude
-      value: 35
+      value: 40
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
