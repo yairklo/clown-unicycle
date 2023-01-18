@@ -13,7 +13,7 @@ using Vector3 = UnityEngine.Vector3;
 public class Tuturial : MonoBehaviour
 {
     public GameObject canvas;
-    private GameObject[] _instructionsN = new GameObject[9];
+    private GameObject[] _instructions = new GameObject[9];
     private Vector3 _startPosition;
 
     public GameObject tutorialGround;
@@ -38,19 +38,19 @@ public class Tuturial : MonoBehaviour
         "momentum Jump",
         "Clown Direction Jump",
         "Full Control",
-        "Begin"
+        "Begin",
+        "Start"
     };
-        
     
     private int  _currentClass = 0;
     
     // Start is called before the first frame update
     void Start()
     {
-        ui.SetActive(false);
-        for (int i = 0; i < _instructionsN.Length; i++)
+        //ui.SetActive(false);
+        for (int i = 0; i < _instructions.Length; i++)
         {
-            _instructionsN[i] = canvas.transform.GetChild(i).gameObject;
+            _instructions[i] = canvas.transform.GetChild(i).gameObject;
         }
         tutorialGround.SetActive(false);
         _killer = clown.GetComponent<NewKiller>();
@@ -76,12 +76,10 @@ public class Tuturial : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //StartCoroutine(SkipSignFader());
-        
         //TODO DISABLE HORIZONTAL JUMP
         
         // Skip
-        if (Input.GetKeyDown(KeyCode.Space) & _classes[_currentClass] != "Welcome"& _classes[_currentClass] != "Begin")
+        if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] != "Welcome" && _classes[_currentClass] != "Start")
         {
             ResetTransform(_clownTransform);
             ResetTransform(_wheelTransform);
@@ -97,13 +95,18 @@ public class Tuturial : MonoBehaviour
             _wheelControl.ResetJumpSpeed();
         }
         
+        if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Start")
+        {
+            _killer.SetWithoutDeath(false);
+            ui.SetActive(true);
+            Destroy(gameObject);
+        }
+        
         // Welcome
         if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Welcome")
         {
             _wheelControl.ZeroJumpSpeed();
             UpdateInstructions();
-            //StartCoroutine(ChangeInstructions());
-
         }
         
         // Stabilize
@@ -125,7 +128,7 @@ public class Tuturial : MonoBehaviour
             _wheelControl.ZeroJumpSpeed();
         }
         
-        // FullControl
+        // Half Full Control
         if (_classes[_currentClass] == "Half Full Control")
         {
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
@@ -175,22 +178,16 @@ public class Tuturial : MonoBehaviour
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
             _wheelRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-                Debug.Log("hi");
-                _killer.SetWithoutDeath(false);
-                ui.SetActive(true);
-                //Destroy(gameObject);
-            }
+            _currentClass++;
         }
     }
     
     private void UpdateInstructions()
     {
         
-        _instructionsN[_currentClass].SetActive(false);
+        _instructions[_currentClass].SetActive(false);
         _currentClass++;
-        _instructionsN[_currentClass].SetActive(true);
+        _instructions[_currentClass].SetActive(true);
     }
     
 
