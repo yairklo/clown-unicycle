@@ -28,6 +28,8 @@ public class WheelControl : MonoBehaviour
     private Vector3 startPosition = Vector3.zero;
     private Vector3 _checkPoint;
     private float _jumpThreshold = Mathf.PI;
+    //SOUND
+    [SerializeField] private AudioSource jumpSoundEffect;
     
     private void Awake()
     {
@@ -49,6 +51,8 @@ public class WheelControl : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
         {
+            //SOUND
+            jumpSoundEffect.Play();
             var xVelocity =  _rigidbody2D.velocity.x;
             var momentumFrac = JumpCurve(xVelocity);
             var clownAngFrac = 1 - momentumFrac;

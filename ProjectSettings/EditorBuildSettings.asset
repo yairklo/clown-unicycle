@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Old scenes/StartMenu.unity
     guid: 4b4f60bcad75f2e40bf14f3ef1639e6a
-  - enabled: 1
-    path: Assets/Scenes/NatansClownCopy.unity
-    guid: 6d918088069e7b14fbe0fac3915e854a
+  - enabled: 0
+    path: 
+    guid: 00000000000000000000000000000000
   m_configObjects: {}
