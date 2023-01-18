@@ -9,6 +9,7 @@ public class NatanSpotLight : MonoBehaviour
     [SerializeField] private Transform clown;
     // [SerializeField] private Transform ground;
     [SerializeField] private float spotLightOffset = 23.7f;
+    [SerializeField] private float hideCircleOffset = 2f;
     [SerializeField] private LayerMask groundMask;
 
 
@@ -28,9 +29,16 @@ public class NatanSpotLight : MonoBehaviour
         var hit = Physics2D.Raycast(spotLightPosition, Vector2.down, 100f, groundMask);
         if (hit.collider != null)
         {
-            // spotLightPosition.y = (spotLightPosition + Vector3.down * res.distance).y;
-            spotLightPosition.y = hit.point.y + spotLightOffset;
-
+            // This lowers the spotlight if the ground is on an incline so that the spot of light
+            // doesnt half float in the air.
+            if (hit.transform.rotation.z == 0)
+            {
+                spotLightPosition.y = hit.point.y + spotLightOffset;
+            }
+            else
+            {
+                spotLightPosition.y = hit.point.y + spotLightOffset - hideCircleOffset;
+            }
         }
         transform.position = spotLightPosition;
 
