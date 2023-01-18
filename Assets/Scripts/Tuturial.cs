@@ -48,7 +48,7 @@ public class Tuturial : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        //ui.SetActive(false);
+        ui.SetActive(false);
         for (int i = 0; i < _instructions.Length; i++)
         {
             _instructions[i] = canvas.transform.GetChild(i).gameObject;
