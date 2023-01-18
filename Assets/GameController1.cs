@@ -35,7 +35,7 @@ public class GameController1 : MonoBehaviour
             uiStoryScreen.SetActive(false);
             tutorial.SetActive(true);
             
-            uiPoints.SetActive(true);
+            //uiPoints.SetActive(true);
         }
     }
 

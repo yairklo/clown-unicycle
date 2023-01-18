@@ -15,6 +15,7 @@ public class Tuturial : MonoBehaviour
     public GameObject canvas;
     private GameObject[] _instructions = new GameObject[9];
     private Vector3 _startPosition;
+    [SerializeField] private GameObject uiPoints;
 
     public GameObject tutorialGround;
     public GameObject ui;
@@ -179,6 +180,7 @@ public class Tuturial : MonoBehaviour
             //_clownRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
             //_wheelRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
             EventManager.TriggerEvent("Freeze", null);
+            uiPoints.SetActive(true);
             _currentClass++;
         }
     }
