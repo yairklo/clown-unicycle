@@ -218,7 +218,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ff18d3e0f66e4a4cade26875bfc639e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  deathDelay: 0
+  deathDelay: 1
   withoutDeath: 0
   gameOverCanvas: {fileID: 0}
   lifeInBeginning: 3
@@ -370,6 +370,7 @@ MonoBehaviour:
   _speed: 100
   speedForAnimation: 0
   _fallGravity: 3
+  jumpSoundEffect: {fileID: 0}
 --- !u!1 &6118912007635183489
 GameObject:
   m_ObjectHideFlags: 0
