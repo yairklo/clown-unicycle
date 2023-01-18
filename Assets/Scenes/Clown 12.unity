@@ -2638,9 +2638,10 @@ GameObject:
   m_Component:
   - component: {fileID: 241635812}
   - component: {fileID: 241635811}
-  m_Layer: 0
+  - component: {fileID: 241635813}
+  m_Layer: 11
   m_Name: right circle
-  m_TagString: Untagged
+  m_TagString: Jumpable & Deadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2714,6 +2715,32 @@ Transform:
   m_Father: {fileID: 492004960}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &241635813
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 241635810}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.7660208, y: -3.4317737}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.5092592, y: 7.203704}
+    newSize: {x: 1.5092592, y: 7.203704}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 2.6123295, y: 0.34015656}
+  m_EdgeRadius: 0
 --- !u!1 &245077806
 GameObject:
   m_ObjectHideFlags: 0
@@ -5508,9 +5535,10 @@ GameObject:
   - component: {fileID: 444018850}
   - component: {fileID: 444018852}
   - component: {fileID: 444018851}
-  m_Layer: 0
+  - component: {fileID: 444018853}
+  m_Layer: 11
   m_Name: Fire circle
-  m_TagString: Untagged
+  m_TagString: Jumpable & Deadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5602,6 +5630,32 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!61 &444018853
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444018849}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 2.0545645}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 5.7685184, y: 11.814815}
+    newSize: {x: 3.1111112, y: 9.305555}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 3.0414631, y: 0.3289814}
+  m_EdgeRadius: 0
 --- !u!1 &462774212
 GameObject:
   m_ObjectHideFlags: 0
@@ -5900,7 +5954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3186408088710294025, guid: 2fdf9251cd457ac478a077d3d8d8a110, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3186408088710294135, guid: 2fdf9251cd457ac478a077d3d8d8a110, type: 3}
       propertyPath: ui
@@ -5953,6 +6007,10 @@ PrefabInstance:
     - target: {fileID: 7101940757510368432, guid: 2fdf9251cd457ac478a077d3d8d8a110, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 188
+      objectReference: {fileID: 0}
+    - target: {fileID: 8070916879662179665, guid: 2fdf9251cd457ac478a077d3d8d8a110, type: 3}
+      propertyPath: m_margin.z
+      value: -181.39012
       objectReference: {fileID: 0}
     - target: {fileID: 8167747751639566585, guid: 2fdf9251cd457ac478a077d3d8d8a110, type: 3}
       propertyPath: m_fontSize
@@ -9019,7 +9077,7 @@ GameObject:
   - component: {fileID: 820737888}
   - component: {fileID: 820737889}
   - component: {fileID: 820737890}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14920,7 +14978,7 @@ GameObject:
   - component: {fileID: 1159147655}
   - component: {fileID: 1159147656}
   - component: {fileID: 1159147657}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Stand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
