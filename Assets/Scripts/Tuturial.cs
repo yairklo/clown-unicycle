@@ -15,7 +15,10 @@ public class Tuturial : MonoBehaviour
     
     public TextMeshProUGUI instructions;
     public TextMeshProUGUI readyToContinue;
-    
+
+
+    public GameObject canvas;
+    private GameObject[] _instructionsN = new GameObject[10];
     private Vector3 _startPosition;
 
     public GameObject tutorialGround;
@@ -41,9 +44,7 @@ public class Tuturial : MonoBehaviour
         "Clown Direction Jump",
         "Full Control",
         "Deadly Objects",
-        "collectibles",
         "Begin"
-        
     };
         
     private int  _currentClass = 0;
@@ -76,8 +77,6 @@ public class Tuturial : MonoBehaviour
         
         "Beware of deadly objects, and always watch your head",
         
-        "Keep conscious of collectibles",
-        
         "You're ready. Press space to begin"
     };
     
@@ -88,6 +87,10 @@ public class Tuturial : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        for (int i = 0; i < _instructionsN.Length; i++)
+        {
+            _instructionsN[i] = canvas.transform.GetChild(i).gameObject;
+        }
         tutorialGround.SetActive(false);
         _killer = clown.GetComponent<NewKiller>();
         _startPosition = _killer.GetStartPosition();
@@ -104,20 +107,20 @@ public class Tuturial : MonoBehaviour
         _clownRigidbody.bodyType = RigidbodyType2D.Kinematic;
         _wheelRigidbody.bodyType = RigidbodyType2D.Kinematic;
         
-        instructions.text = _instructions[_currentInstruction];
-        StartCoroutine(FadeIn(instructions, _InstructionFadeRate));
-        readyToContinue.text = _skipToNextClass;
+        //instructions.text = _instructions[_currentInstruction];
+        //StartCoroutine(FadeIn(instructions, _InstructionFadeRate));
+        //readyToContinue.text = _skipToNextClass;
     }
     
     // Update is called once per frame
     void Update()
     {
-        StartCoroutine(SkipSignFader());
+        //StartCoroutine(SkipSignFader());
         
         //TODO DISABLE HORIZONTAL JUMP
         
         // Skip
-        if (Input.GetKeyDown(KeyCode.Space) & _classes[_currentClass] != "Welcome")
+        if (Input.GetKeyDown(KeyCode.Space) & _classes[_currentClass] != "Welcome" & _classes[_currentClass] != "Begin")
         {
             ResetTransform(_clownTransform);
             ResetTransform(_wheelTransform);
@@ -127,8 +130,9 @@ public class Tuturial : MonoBehaviour
             _wheelRigidbody.bodyType = RigidbodyType2D.Kinematic;
             _clownRigidbody.velocity = Vector2.zero;
             _wheelRigidbody.velocity = Vector2.zero;
-            StartCoroutine(ChangeInstructions());
+            UpdateInstructions();
             tutorialGround.SetActive(false);
+            _killer.SetWithoutDeath(true);
             _wheelControl.ResetJumpSpeed();
         }
         
@@ -136,7 +140,8 @@ public class Tuturial : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Welcome")
         {
             _wheelControl.ZeroJumpSpeed();
-            StartCoroutine(ChangeInstructions());
+            UpdateInstructions();
+            //StartCoroutine(ChangeInstructions());
 
         }
         
@@ -201,13 +206,38 @@ public class Tuturial : MonoBehaviour
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
         }
+        
+        // Deadly Objects
+        if (_classes[_currentClass] == "Deadly Objects")
+        {
+            tutorialGround.SetActive(true);
+            _killer.SetWithoutDeath(false);
+            _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            if (Input.GetKeyDown(KeyCode.F))
+            {
+                _clownRigidbody.AddForce(Vector2.up);
+            }
+        }
+        
+        // Begin
+        if (_classes[_currentClass] == "Begin")
+        {
+            
+            _killer.SetWithoutDeath(false);
+            _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
+        }
     }
     
-    private void UpdateInstructions(string nextInstruction)
+    private void UpdateInstructions()
     {
-        instructions.text = nextInstruction;
+        
+        _instructionsN[_currentClass].SetActive(false);
+        _currentClass++;
+        _instructionsN[_currentClass].SetActive(true);
     }
-
+    
     private IEnumerator ChangeInstructions()
     {
         StartCoroutine(FadeOut(instructions, _InstructionFadeRate));

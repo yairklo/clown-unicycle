@@ -1,0 +1,24 @@
+fileFormatVersion: 2
+guid: 535c8ea4ec626124095e711530a550c9
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Zilla Slab
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: b4d0655a13d810b49a241e401b82d914, type: 3}
+  - {fileID: 12800000, guid: 4055163327cdbc24984eb0972e8cc700, type: 3}
+  - {fileID: 12800000, guid: c63aa98eb5c779a43bf4c232dd42e321, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -142,7 +142,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!50 &7078017805105248879
@@ -541,7 +541,7 @@ MonoBehaviour:
   basketCenter: {fileID: 2463765052844335302}
   wheelCenter: {fileID: 425871941236024454}
   stabilizer: {fileID: 4847792903662219810}
-  maxForceMagnitude: 25
+  maxForceMagnitude: 50
   minForceMagnitude: 5
   curve:
     serializedVersion: 2

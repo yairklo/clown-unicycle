@@ -6,34 +6,22 @@ EditorUserSettings:
   serializedVersion: 4
   m_ConfigSettings:
     RecentlyUsedSceneGuid-0:
-      value: 5255070303575a5f0e5f097042270f44474f417d747c2734282f4b64e7e36d6d
+      value: 0005060004510a5f080d547a13260a4442164073787970632e7c1c37bbe23161
       flags: 0
     RecentlyUsedSceneGuid-1:
-      value: 560802545c060a0c0c5d0d7513275c4441164a292e2b73627a2c4a32bbe56639
+      value: 07540c5f50000b02595e5d7147260e44154e4d787e7975637e781960e4e1376f
       flags: 0
     RecentlyUsedSceneGuid-2:
-      value: 0604500503510c035c5b5d2144755c414f164a7b7d702269787b4e61bbb33761
-      flags: 0
-    RecentlyUsedSceneGuid-3:
-      value: 56060300550d5e095c575b7144260d4317114d78747b23362c7c1f6abab5653d
-      flags: 0
-    RecentlyUsedSceneGuid-4:
-      value: 02530d5f520d5b0d545c5e734622594413161c722a2972682e2c4962bbb5376f
-      flags: 0
-    RecentlyUsedSceneGuid-5:
       value: 515500040651510d590a542016775b464416417d7c7125312b7a4966b5b63639
       flags: 0
-    RecentlyUsedSceneGuid-6:
+    RecentlyUsedSceneGuid-3:
+      value: 560802545c060a0c0c5d0d7513275c4441164a292e2b73627a2c4a32bbe56639
+      flags: 0
+    RecentlyUsedSceneGuid-4:
+      value: 01035250570358085d5b547a117106444f4e4e737e7a2331287d1e63b3b3313d
+      flags: 0
+    RecentlyUsedSceneGuid-5:
       value: 5b01510451535c0e0f5f5b7344700f1514164e78797f24337b704c62e4e46761
-      flags: 0
-    RecentlyUsedSceneGuid-7:
-      value: 5255525506065c0e5a5c552011700744464e1a2e78797e6629281c66e0b2373b
-      flags: 0
-    RecentlyUsedSceneGuid-8:
-      value: 5753570557015e025a08597647255c4417154873787c27677f781f62b1e2633a
-      flags: 0
-    RecentlyUsedSceneGuid-9:
-      value: 555007555d070f085a5c5575447009444e151b7f7f7d2534787a4a6ae1b46c3e
       flags: 0
     vcSharedLogLevel:
       value: 0d5e400f0650
@@ -43,7 +31,7 @@ EditorUserSettings:
   m_VCDebugCmd: 0
   m_VCDebugOut: 0
   m_SemanticMergeMode: 2
-  m_DesiredImportWorkerCount: 2
+  m_DesiredImportWorkerCount: 4
   m_StandbyImportWorkerCount: 2
   m_IdleImportWorkerShutdownDelay: 60000
   m_VCShowFailedCheckout: 1
