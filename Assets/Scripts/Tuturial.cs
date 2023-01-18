@@ -176,8 +176,9 @@ public class Tuturial : MonoBehaviour
         {
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
-            _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
-            _wheelRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
+            //_clownRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
+            //_wheelRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
+            EventManager.TriggerEvent("Freeze", null);
             _currentClass++;
         }
     }
