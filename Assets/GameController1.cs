@@ -34,7 +34,8 @@ public class GameController1 : MonoBehaviour
         if (Input.anyKeyDown & !firstClick){
             uiStoryScreen.SetActive(false);
             //tutorial.SetActive(true);
-
+            
+            uiPoints.SetActive(true);
         }
     }
 
