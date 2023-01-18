@@ -141,6 +141,8 @@ public class NewKiller : MonoBehaviour
             isDead = true;
             DoFreeze();
             StartCoroutine(kill());
+            EventManager.TriggerEvent("Death", null);
+
         }
     }
 
