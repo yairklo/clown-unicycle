@@ -584,6 +584,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   instructions: {fileID: 3186408089265836298}
   readyToContinue: {fileID: 3186408088941368638}
+  canvas: {fileID: 3186408088226272897}
   tutorialGround: {fileID: 3186408088728156956}
   clown: {fileID: 0}
   wheel: {fileID: 0}
@@ -1517,7 +1518,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3836518669654368976
 RectTransform:
   m_ObjectHideFlags: 0
