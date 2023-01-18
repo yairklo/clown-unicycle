@@ -13,9 +13,9 @@ using Vector3 = UnityEngine.Vector3;
 public class Tuturial : MonoBehaviour
 {
     public GameObject canvas;
-    private GameObject[] _instructions = new GameObject[9];
+    private GameObject[] _instructions = new GameObject[8];
     private Vector3 _startPosition;
-    [SerializeField] private GameObject uiPoints;
+    //[SerializeField] private GameObject uiPoints;
 
     public GameObject tutorialGround;
     public GameObject ui;
@@ -31,7 +31,6 @@ public class Tuturial : MonoBehaviour
     private NewKiller _killer;
     private string[] _classes = new string[]
     {
-        "Welcome",
         "Stabilize",
         "Move",
         "Half Full Control",
@@ -68,10 +67,6 @@ public class Tuturial : MonoBehaviour
         
         _clownRigidbody.bodyType = RigidbodyType2D.Kinematic;
         _wheelRigidbody.bodyType = RigidbodyType2D.Kinematic;
-        
-        //instructions.text = _instructions[_currentInstruction];
-        //StartCoroutine(FadeIn(instructions, _InstructionFadeRate));
-        //readyToContinue.text = _skipToNextClass;
     }
     
     // Update is called once per frame
@@ -98,24 +93,17 @@ public class Tuturial : MonoBehaviour
         
         if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Start")
         {
+            //uiPoints.SetActive(true);
             _killer.SetWithoutDeath(false);
             ui.SetActive(true);
             Destroy(gameObject);
         }
-        
-        // Welcome
-        if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Welcome")
-        {
-            _wheelControl.ZeroJumpSpeed();
-            UpdateInstructions();
-        }
-        
+
         // Stabilize
         if (_classes[_currentClass] == "Stabilize")
         {
             if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.RightArrow))
             {
-                _wheelControl.ZeroJumpSpeed();
                 _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             }
         }
@@ -177,92 +165,22 @@ public class Tuturial : MonoBehaviour
         {
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
-            //_clownRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
-            //_wheelRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
             EventManager.TriggerEvent("Freeze", null);
-            uiPoints.SetActive(true);
+            //uiPoints.SetActive(true);
             _currentClass++;
         }
     }
     
     private void UpdateInstructions()
     {
-        
         _instructions[_currentClass].SetActive(false);
         _currentClass++;
         _instructions[_currentClass].SetActive(true);
     }
     
-
     private void ResetTransform(Transform t)
     {
         t.localPosition = Vector3.zero;
         t.rotation = Quaternion.identity;
     }
-    
-    private IEnumerator FadeOut(TextMeshProUGUI display, float fadeDuration)
-    {
-        var currentTime = 0f;
-        while (currentTime < fadeDuration)
-        {
-            var alpha = Mathf.Lerp(1f, 0f, currentTime / fadeDuration);
-            display.color = new Color(display.color.r, display.color.g, display.color.b, alpha);
-            currentTime += Time.deltaTime;
-            yield return null;
-        }
-        yield break;
-    }
-    
-    private IEnumerator FadeIn(TextMeshProUGUI display, float fadeDuration)
-    {
-        var currentTime = 0f;
-        while (currentTime < fadeDuration)
-        {
-            var alpha = Mathf.Lerp(0f, 1f, currentTime / fadeDuration);
-            display.color = new Color(display.color.r, display.color.g, display.color.b, alpha);
-            currentTime += Time.deltaTime;
-            yield return null;
-        }
-        yield break;
-    }
-    
-    /*private string _skipToNextClass = "Click space when ready to continue";
-
-    private string[] _instructions = new string[]
-    {
-        "Welcome, press the Space key to start",
-        
-        "Use the left and Right arrows to Stabilize the clown",
-        
-        "Use the A and D keys to control the unicycle",
-        
-        "Now let's try it together",
-        
-        "Great. Now, Use the W key to Jump",
-        
-        "The jumping direction will come naturally with the direction of the movement." +
-        "\nUse the A and D keys to push the unicycle and increase your momentum, and than press W to jump." +
-        "\nGive it a few tries",
-        
-        "Fantastic. Were almost done." +
-        "\nNow, when moving slowly, you can control the direction of the jump by adjusting the direction of the Clown." +
-        "\nUse the left and Right arrows to direct the clown, and than click the W key to jump",
-
-        "Now try the controller with full control over the character",
-        
-        "Beware of deadly objects, and always watch your head",
-        
-        "You're ready. Press space to begin"
-    };*/
-    
-    /*private IEnumerator ChangeInstructions()
-{
-    StartCoroutine(FadeOut(instructions, _InstructionFadeRate));
-    _currentClass++;
-    _currentInstruction++;
-    yield return new WaitForSeconds(_InstructionFadeRate);
-    instructions.text = _instructions[_currentInstruction];
-    StartCoroutine(FadeIn(instructions, _InstructionFadeRate));
-}*/
-    
 }

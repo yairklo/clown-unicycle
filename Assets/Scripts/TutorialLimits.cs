@@ -16,7 +16,12 @@ public class TutorialLimits : MonoBehaviour
     void Update()
     {
     }
-    
+
+    private void OnTriggerEnter2D(Collider2D col)
+    {
+        wheelRigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
+    }
+
     private void OnCollisionEnter2D(Collision2D col)
     {
         if (col.gameObject.CompareTag("wheel"))
