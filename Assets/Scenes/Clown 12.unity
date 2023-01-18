@@ -601,7 +601,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 57b1e7ae3a92422999bc82de923f4e93, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -20165,10 +20165,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e053cfb5224fdbd438a3281c8721a258, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiPoints: {fileID: 915907533}
-  uiStoryScreen: {fileID: 876632192}
-  tutorial: {fileID: 368973548}
-  firstClick: 1
 --- !u!114 &1545105005
 MonoBehaviour:
   m_ObjectHideFlags: 0
