@@ -15,7 +15,7 @@ public class Tuturial : MonoBehaviour
     
     public TextMeshProUGUI instructions;
     public TextMeshProUGUI readyToContinue;
-    
+    private GameObject[] _instructionsN;
     private Vector3 _startPosition;
 
     public GameObject tutorialGround;
@@ -41,9 +41,7 @@ public class Tuturial : MonoBehaviour
         "Clown Direction Jump",
         "Full Control",
         "Deadly Objects",
-        "collectibles",
         "Begin"
-        
     };
         
     private int  _currentClass = 0;
@@ -75,8 +73,6 @@ public class Tuturial : MonoBehaviour
         "Now try the controller with full control over the character",
         
         "Beware of deadly objects, and always watch your head",
-        
-        "Keep conscious of collectibles",
         
         "You're ready. Press space to begin"
     };
@@ -117,7 +113,7 @@ public class Tuturial : MonoBehaviour
         //TODO DISABLE HORIZONTAL JUMP
         
         // Skip
-        if (Input.GetKeyDown(KeyCode.Space) & _classes[_currentClass] != "Welcome")
+        if (Input.GetKeyDown(KeyCode.Space) & _classes[_currentClass] != "Welcome" & _classes[_currentClass] != "Begin")
         {
             ResetTransform(_clownTransform);
             ResetTransform(_wheelTransform);
@@ -129,6 +125,7 @@ public class Tuturial : MonoBehaviour
             _wheelRigidbody.velocity = Vector2.zero;
             StartCoroutine(ChangeInstructions());
             tutorialGround.SetActive(false);
+            _killer.SetWithoutDeath(true);
             _wheelControl.ResetJumpSpeed();
         }
         
@@ -198,6 +195,28 @@ public class Tuturial : MonoBehaviour
         // Full Control
         if (_classes[_currentClass] == "Full Control")
         {
+            _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
+        }
+        
+        // Deadly Objects
+        if (_classes[_currentClass] == "Deadly Objects")
+        {
+            tutorialGround.SetActive(true);
+            _killer.SetWithoutDeath(false);
+            _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            if (Input.GetKeyDown(KeyCode.F))
+            {
+                _clownRigidbody.AddForce(Vector2.up);
+            }
+        }
+        
+        // Begin
+        if (_classes[_currentClass] == "Begin")
+        {
+            
+            _killer.SetWithoutDeath(false);
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
         }
