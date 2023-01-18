@@ -680,8 +680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clown: {fileID: 0}
-  spotLightOffset: 26.1
-  initialGround: {fileID: 0}
+  spotLightOffset: 23.7
   groundMask:
     serializedVersion: 2
     m_Bits: 8
