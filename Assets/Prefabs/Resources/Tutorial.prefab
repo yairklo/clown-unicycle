@@ -1108,9 +1108,9 @@ GameObject:
   - component: {fileID: 3186408088282777095}
   - component: {fileID: 3186408088282777112}
   - component: {fileID: 3186408088282777093}
-  m_Layer: 11
+  m_Layer: 12
   m_Name: TutorialLeftWall
-  m_TagString: Jumpable & Deadly
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1255,6 +1255,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvas: {fileID: 3186408088226272897}
+  ReadyToContinue: {fileID: 3186408088941368624}
   tutorialGround: {fileID: 3186408088728156956}
   ui: {fileID: 0}
   clown: {fileID: 0}
@@ -1401,7 +1402,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3186408088941368639
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1665,9 +1666,9 @@ GameObject:
   - component: {fileID: 3186408089663598773}
   - component: {fileID: 3186408089663598774}
   - component: {fileID: 3186408089663598771}
-  m_Layer: 11
+  m_Layer: 12
   m_Name: TutorialRightWall
-  m_TagString: Jumpable & Deadly
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

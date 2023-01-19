@@ -14,6 +14,7 @@ public class Tuturial : MonoBehaviour
 {
     public GameObject canvas;
     private GameObject[] _instructions = new GameObject[8];
+    public GameObject ReadyToContinue;
     private Vector3 _startPosition;
     //[SerializeField] private GameObject uiPoints;
 
@@ -52,6 +53,8 @@ public class Tuturial : MonoBehaviour
         {
             _instructions[i] = canvas.transform.GetChild(i).gameObject;
         }
+        _instructions[_currentClass].SetActive(true);
+        ReadyToContinue.SetActive(true);
         tutorialGround.SetActive(false);
         _killer = clown.GetComponent<NewKiller>();
         _startPosition = _killer.GetStartPosition();
@@ -94,6 +97,9 @@ public class Tuturial : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Start")
         {
             //uiPoints.SetActive(true);
+            _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            EventManager.TriggerEvent("Freeze", null);
             _killer.SetWithoutDeath(false);
             ui.SetActive(true);
             Destroy(gameObject);
@@ -163,11 +169,8 @@ public class Tuturial : MonoBehaviour
         // Begin
         if (_classes[_currentClass] == "Begin")
         {
-            _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
-            _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
-            EventManager.TriggerEvent("Freeze", null);
+            ReadyToContinue.SetActive(false);
             //uiPoints.SetActive(true);
-            
             _currentClass++;
         }
     }
