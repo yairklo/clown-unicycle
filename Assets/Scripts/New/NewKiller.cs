@@ -63,7 +63,7 @@ public class NewKiller : MonoBehaviour
     }
 
 
-    private void ResetPlayer()
+    public void ResetPlayer()
     {
         //_capsuleCollider2D.enabled = false;
         transform.parent.position = _checkPoint;
