@@ -13,6 +13,7 @@ public class NewKiller : MonoBehaviour
     [SerializeField] private bool withoutDeath;
     [SerializeField] private GameObject gameOverCanvas;
     [SerializeField] private int lifeInBeginning;
+    [SerializeField] private bool withoutLife;
     private int life;
     
     private bool isDead = false;
@@ -50,7 +51,7 @@ public class NewKiller : MonoBehaviour
         _checkPoint = startPosition;
         DoFreeze();
         isDead = false;
-        transform.position = Vector3.zero;
+        transform.localPosition = Vector3.zero;
         transform.rotation = Quaternion.identity;
         EventManager.TriggerEvent("Reset", life);
         _killMe = false;
@@ -66,7 +67,7 @@ public class NewKiller : MonoBehaviour
     {
         //_capsuleCollider2D.enabled = false;
         transform.parent.position = _checkPoint;
-        transform.position = Vector3.zero;
+        transform.localPosition = Vector3.zero;
         transform.rotation = Quaternion.identity;
         EventManager.TriggerEvent("Reset", life);
         
@@ -131,9 +132,9 @@ public class NewKiller : MonoBehaviour
         {
             if (isFrozen)
             { 
-                isFrozen = false;
-               _rigidbody2D.constraints = RigidbodyConstraints2D.None;
-               EventManager.TriggerEvent("UnFreeze", _checkPoint);
+                isFrozen = false; 
+                _rigidbody2D.constraints = RigidbodyConstraints2D.None; 
+                EventManager.TriggerEvent("UnFreeze", _checkPoint);
             }
         }
         if (_killMe & !withoutDeath & !isDead)
@@ -149,6 +150,10 @@ public class NewKiller : MonoBehaviour
     private IEnumerator kill()
     {
         yield return new WaitForSeconds(deathDelay);
+        if (withoutLife)
+        {
+            ResetPlayer();
+        }
         life -= 1;
         if (life <= 0)
         {

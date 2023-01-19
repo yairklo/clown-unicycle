@@ -185,6 +185,8 @@ public class WheelControl : MonoBehaviour
     {
         _rigidbody2D.constraints = RigidbodyConstraints2D.None;
         isFrozen = false;
+        if (obj != null)
+            _checkPoint = (Vector3)obj;
     }
 
     private void Reset(object obj)

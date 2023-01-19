@@ -9,6 +9,7 @@ public class GameController1 : MonoBehaviour
     [SerializeField] private GameObject tutorial;
     [SerializeField] private GameObject uiStart;
     private bool firstClick = true;
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -34,7 +35,7 @@ public class GameController1 : MonoBehaviour
         if (Input.anyKeyDown & !firstClick){
             uiStoryScreen.SetActive(false);
             tutorial.SetActive(true);
-            
+            gameObject.SetActive(false);
             //uiPoints.SetActive(true);
         }
     }

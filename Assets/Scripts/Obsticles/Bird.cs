@@ -73,9 +73,19 @@ public class Bird : MonoBehaviour
     private IEnumerator FadeOut(SpriteRenderer renderer)
     {
         Color c = renderer.color;
-        for (float i = 0.25f; i >= 0; i -= Time.deltaTime)
+        for (float i = 0.2f; i >= 0; i -= Time.deltaTime)
         {
-            renderer.color = new Color(c.r, c.g, c.b, i * 4);
+            renderer.color = new Color(c.r, c.g, c.b, i * 5);
+            yield return null;
+        }
+        for (float i = 0; i <= 0.2f; i += Time.deltaTime)
+        {
+            renderer.color = new Color(c.r, c.g, c.b, i * 5);
+            yield return null;
+        }
+        for (float i = 0.2f; i >= 0; i -= Time.deltaTime)
+        {
+            renderer.color = new Color(c.r, c.g, c.b, i * 5);
             yield return null;
         }
         gameObject.SetActive(false);

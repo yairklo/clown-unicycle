@@ -482,7 +482,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8824210383514181752, guid: 84018101b6fc0204da2755a094b447f0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.15906987
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8824210383514181752, guid: 84018101b6fc0204da2755a094b447f0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -756,6 +756,11 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!50 &55967283 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 456194344425322446, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
+  m_PrefabInstance: {fileID: 1050796182}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &72974422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -789,7 +794,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8824210383514181752, guid: 84018101b6fc0204da2755a094b447f0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.15906987
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8824210383514181752, guid: 84018101b6fc0204da2755a094b447f0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -921,9 +926,9 @@ GameObject:
   - component: {fileID: 102758764}
   - component: {fileID: 102758763}
   - component: {fileID: 102758762}
-  m_Layer: 12
+  m_Layer: 11
   m_Name: flag (1)
-  m_TagString: Jumpable & Undeadly
+  m_TagString: Jumpable & Deadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6284,6 +6289,10 @@ PrefabInstance:
       propertyPath: uiPoints
       value: 
       objectReference: {fileID: 915907533}
+    - target: {fileID: 3186408088728156953, guid: 2fdf9251cd457ac478a077d3d8d8a110, type: 3}
+      propertyPath: wheelRigidbody
+      value: 
+      objectReference: {fileID: 55967283}
     - target: {fileID: 3186408088941368638, guid: 2fdf9251cd457ac478a077d3d8d8a110, type: 3}
       propertyPath: m_fontSize
       value: 37.1
@@ -15170,7 +15179,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8824210383514181752, guid: 84018101b6fc0204da2755a094b447f0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.15906987
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8824210383514181752, guid: 84018101b6fc0204da2755a094b447f0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -19890,7 +19899,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8824210383514181752, guid: 84018101b6fc0204da2755a094b447f0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.15906987
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8824210383514181752, guid: 84018101b6fc0204da2755a094b447f0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -25703,9 +25712,9 @@ GameObject:
   - component: {fileID: 2134531374}
   - component: {fileID: 2134531373}
   - component: {fileID: 2134531375}
-  m_Layer: 12
+  m_Layer: 11
   m_Name: flag
-  m_TagString: Jumpable & Undeadly
+  m_TagString: Jumpable & Deadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
