@@ -6,7 +6,6 @@ using UnityEngine;
 public class ResetPosition : MonoBehaviour
 {
     private Vector3 startPosition;
-
     private Quaternion startRotation;
     // Start is called before the first frame update
     void Start()
