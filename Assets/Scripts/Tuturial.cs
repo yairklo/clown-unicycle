@@ -99,10 +99,9 @@ public class Tuturial : MonoBehaviour
             //uiPoints.SetActive(true);
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
-            EventManager.TriggerEvent("Freeze", null);
             _killer.SetWithoutDeath(false);
             ui.SetActive(true);
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
 
         // Stabilize
@@ -170,6 +169,8 @@ public class Tuturial : MonoBehaviour
         if (_classes[_currentClass] == "Begin")
         {
             ReadyToContinue.SetActive(false);
+            _clownRigidbody.bodyType = RigidbodyType2D.Static;
+            _wheelRigidbody.bodyType = RigidbodyType2D.Static;
             //uiPoints.SetActive(true);
             _currentClass++;
         }
