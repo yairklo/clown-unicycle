@@ -154,14 +154,17 @@ public class NewKiller : MonoBehaviour
         {
             ResetPlayer();
         }
-        life -= 1;
-        if (life <= 0)
-        {
-            RestartGame();
-        }
         else
         {
-            ResetPlayer();
+            life -= 1;
+            if (life <= 0)
+            {
+                RestartGame();
+            }
+            else
+            {
+                ResetPlayer();
+            }
         }
     }
 
