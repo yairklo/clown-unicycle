@@ -7,11 +7,18 @@ public class ResetPosition : MonoBehaviour
 {
     private Vector3 startPosition;
     private Quaternion startRotation;
-    // Start is called before the first frame update
-    void Start()
+
+    private void Awake()
     {
         startPosition = transform.position;
         startRotation = transform.rotation;
+        
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        
     }
 
     // Update is called once per frame
@@ -22,7 +29,7 @@ public class ResetPosition : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.StartListening("Reset",
+        EventManager.StartListening("Death",
             (x)=>(transform.position, transform.rotation) = (startPosition, startRotation));
     }
 }
