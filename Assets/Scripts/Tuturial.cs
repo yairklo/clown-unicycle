@@ -167,6 +167,7 @@ public class Tuturial : MonoBehaviour
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             EventManager.TriggerEvent("Freeze", null);
             //uiPoints.SetActive(true);
+            
             _currentClass++;
         }
     }

@@ -3206,6 +3206,7 @@ GameObject:
   - component: {fileID: 311034524}
   - component: {fileID: 311034526}
   - component: {fileID: 311034527}
+  - component: {fileID: 311034528}
   m_Layer: 12
   m_Name: box 1 (3)
   m_TagString: Jumpable & Undeadly
@@ -3306,6 +3307,27 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 2.1603699, y: 2.1340222}
   m_EdgeRadius: 0
+--- !u!50 &311034528
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 311034523}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &312697266
 GameObject:
   m_ObjectHideFlags: 0
@@ -6143,12 +6165,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3186408088710294025, guid: 2fdf9251cd457ac478a077d3d8d8a110, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3186408088710294135, guid: 2fdf9251cd457ac478a077d3d8d8a110, type: 3}
       propertyPath: ui
       value: 
-      objectReference: {fileID: 1500940083}
+      objectReference: {fileID: 915907533}
     - target: {fileID: 3186408088710294135, guid: 2fdf9251cd457ac478a077d3d8d8a110, type: 3}
       propertyPath: clown
       value: 
@@ -24322,6 +24344,7 @@ GameObject:
   - component: {fileID: 1950245588}
   - component: {fileID: 1950245587}
   - component: {fileID: 1950245589}
+  - component: {fileID: 1950245590}
   m_Layer: 12
   m_Name: box 1
   m_TagString: Jumpable & Undeadly
@@ -24422,6 +24445,27 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 2.1585083, y: 2.1515312}
   m_EdgeRadius: 0
+--- !u!50 &1950245590
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950245585}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &1954681428
 GameObject:
   m_ObjectHideFlags: 0
