@@ -9,6 +9,7 @@ public class soundScript : MonoBehaviour
 {
     [SerializeField] private AudioSource looseLife;
     [SerializeField] private AudioSource deathSound;
+    [SerializeField] private AudioSource aww;
     [SerializeField] private AudioSource collectedLifeSound;
     [SerializeField] private AudioSource collectedItemSound;
 
@@ -31,6 +32,7 @@ public class soundScript : MonoBehaviour
         EventManager.StartListening("LifeTaken",(x)=> collectedLifeSound.Play());
         EventManager.StartListening("PointTaken",(x)=> collectedItemSound.Play());
         EventManager.StartListening("Death",(x)=> looseLife.Play());
+        EventManager.StartListening("Death",(x)=> aww.Play());
         EventManager.StartListening("Restart",(x)=> deathSound.Play());
     }
 
