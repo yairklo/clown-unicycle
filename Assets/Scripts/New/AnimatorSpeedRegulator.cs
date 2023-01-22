@@ -17,7 +17,8 @@ public class AnimatorSpeedRegulator : MonoBehaviour
     private int _CurrentState = 1;
     private int _previousState = 1;
     private float _prevStateTime;
-
+    private int _animatorSpeedHash = Animator.StringToHash("Speed");
+    private int _animatorIsDeadHash = Animator.StringToHash("isDead");
     // Start is called before the first frame update
     void Start()
     {
@@ -27,7 +28,7 @@ public class AnimatorSpeedRegulator : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _previousState = _CurrentState;
+        /*_previousState = _CurrentState;
         var animationState1 = _animator.GetCurrentAnimatorStateInfo(0);
         var stateTime = _animator.GetCurrentAnimatorStateInfo(0).normalizedTime % 1;
         _CurrentState = animationState1.IsName(_states[0]) ? 0 : 1;
@@ -39,7 +40,7 @@ public class AnimatorSpeedRegulator : MonoBehaviour
         if (Mathf.Abs(wheel.velocity.x * speedmul) >= 0.1f)
         {
             _animator.SetFloat("Speed", wheel.velocity.x * speedmul);
-        }
+        }*/
         
         /*var animationState2 = _animator.GetCurrentAnimatorStateInfo(0);
         if (animationState2.IsName(_stateName1))
@@ -57,7 +58,7 @@ public class AnimatorSpeedRegulator : MonoBehaviour
             //_animator.Play(_animator.GetCurrentAnimatorClipInfo(0)[0].clip.name, 0, myAnimatorClip[0].clip.length - myTime + 1);
         }*/
         
-        _animator.SetFloat("AbsSpeed", Mathf.Min(Mathf.Abs(wheel.velocity.x * speedmul), _maxAnimation));
-        _animator.SetBool("isDead", _resetPlayers2.IsDead());  // TODO not every frame
+        _animator.SetFloat(_animatorSpeedHash, Mathf.Max(Mathf.Min(wheel.velocity.x * speedmul, _maxAnimation), -_maxAnimation));
+        _animator.SetBool(_animatorIsDeadHash, _resetPlayers2.IsDead());  // TODO not every frame
     }
 }
