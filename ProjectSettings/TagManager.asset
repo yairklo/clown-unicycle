@@ -49,6 +49,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Parallax
+    uniqueID: 1962204655
+    locked: 0
   - name: Background
     uniqueID: 3229637453
     locked: 0
