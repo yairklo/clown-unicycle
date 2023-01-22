@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 4400496047200968608}
   - component: {fileID: 4145995055180055378}
   - component: {fileID: 8184158196405232544}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Bench
-  m_TagString: Untagged
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
