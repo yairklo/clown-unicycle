@@ -58,6 +58,6 @@ public class AnimatorSpeedRegulator : MonoBehaviour
         }*/
         
         _animator.SetFloat("AbsSpeed", Mathf.Min(Mathf.Abs(wheel.velocity.x * speedmul), _maxAnimation));
-        _animator.SetBool("isDead", _resetPlayers2.IsDead());
+        _animator.SetBool("isDead", _resetPlayers2.IsDead());  // TODO not every frame
     }
 }

@@ -10,6 +10,9 @@
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/Amir/Reverse Speed test/ReverseAnimation.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
@@ -116,7 +119,7 @@
       <workItem from="1673458086819" duration="15615000" />
       <workItem from="1673872645178" duration="51009000" />
       <workItem from="1674077170743" duration="17426000" />
-      <workItem from="1674381978320" duration="3201000" />
+      <workItem from="1674381978320" duration="5295000" />
     </task>
     <task id="LOCAL-00001" summary="Made camera follow clown, and added start menu and game over screen">
       <created>1672245329172</created>
