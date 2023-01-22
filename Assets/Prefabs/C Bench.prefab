@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8729625322862314573}
   - component: {fileID: 1673308326165556873}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: C Bench
-  m_TagString: Untagged
+  m_TagString: Jumpable & Undeadly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81,6 +81,6 @@ SpriteRenderer:
   m_Size: {x: 5.9166665, y: 2.675926}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 1
   m_SpriteSortPoint: 0
