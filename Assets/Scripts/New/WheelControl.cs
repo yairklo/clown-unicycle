@@ -30,6 +30,8 @@ public class WheelControl : MonoBehaviour
     private float _jumpThreshold = Mathf.PI;
     //SOUND
     [SerializeField] private AudioSource jumpSoundEffect;
+    private float _horizonatlJumpActivator = 1;
+    
     
     private void Awake()
     {
@@ -58,8 +60,8 @@ public class WheelControl : MonoBehaviour
             var clownAngFrac = 1 - momentumFrac;
             
             // Momentum Direction Section
-            _rigidbody2D.velocity += momentumFrac * jumpSpeed * Vector2.up + momentumFrac * xVelocity * Vector2.right;
-            clown.velocity += momentumFrac * jumpSpeed * Vector2.up + momentumFrac * xVelocity * Vector2.right;
+            _rigidbody2D.velocity += momentumFrac * jumpSpeed * Vector2.up + _horizonatlJumpActivator * momentumFrac * xVelocity * Vector2.right;
+            clown.velocity += momentumFrac * jumpSpeed * Vector2.up + _horizonatlJumpActivator * momentumFrac * xVelocity * Vector2.right;
             
             // Clown Direction section
             var clownDirection = Mathf.Deg2Rad * _basketTransform.rotation.eulerAngles.z + Mathf.PI / 2;
@@ -203,5 +205,15 @@ public class WheelControl : MonoBehaviour
     public void ResetJumpSpeed()
     {
         jumpSpeed = _originaljumpSpeed;
+    }
+    
+    public void ActivateHorizontalJump()
+    {
+        _horizonatlJumpActivator = 1;
+    }
+    
+    public void DeactivateHorizontalJump()
+    {
+        _horizonatlJumpActivator = 0;
     }
 }
