@@ -92,6 +92,7 @@ public class Tuturial : MonoBehaviour
             tutorialGround.SetActive(false);
             _killer.SetWithoutDeath(true);
             _wheelControl.ResetJumpSpeed();
+            _wheelControl.ActivateHorizontalJump();
         }
         
         if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Start")
@@ -121,6 +122,7 @@ public class Tuturial : MonoBehaviour
             _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelControl.ZeroJumpSpeed();
+            _wheelControl.DeactivateHorizontalJump();
         }
         
         // Half Full Control
@@ -129,6 +131,7 @@ public class Tuturial : MonoBehaviour
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelControl.ZeroJumpSpeed();
+            _wheelControl.DeactivateHorizontalJump();
         }
         
         // VerticalJump
