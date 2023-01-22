@@ -3468,7 +3468,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43197c8af94f2184b9c8ee603204a759, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shift: 0.08
+  shift: 0.12
   camera: {fileID: 812998161}
 --- !u!212 &160963256
 SpriteRenderer:
@@ -9982,7 +9982,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43197c8af94f2184b9c8ee603204a759, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shift: 0.1
+  shift: 0.09
   camera: {fileID: 812998161}
 --- !u!1 &812998161
 GameObject:
