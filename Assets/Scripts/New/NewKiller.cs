@@ -107,7 +107,7 @@ public class NewKiller : MonoBehaviour
             || col.gameObject.CompareTag("Jumpable & Deadly")
             || col.gameObject.CompareTag("Deadly Only"))
         {
-            
+            _killMe = true;
         }  
     }
 
