@@ -99,6 +99,7 @@ public class Tuturial : MonoBehaviour
             //uiPoints.SetActive(true);
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
+            _killer.UndoKillMe();
             _killer.SetWithoutDeath(false);
             ui.SetActive(true);
             gameObject.SetActive(false);
