@@ -52,6 +52,9 @@ TagManager:
   - name: Background
     uniqueID: 3229637453
     locked: 0
+  - name: Color background
+    uniqueID: 897019763
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
