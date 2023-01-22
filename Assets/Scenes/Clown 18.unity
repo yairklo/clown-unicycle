@@ -5350,6 +5350,10 @@ PrefabInstance:
       propertyPath: id
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 6089472964689948099, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
+      propertyPath: icon
+      value: 
+      objectReference: {fileID: 752061673}
     - target: {fileID: 8516740478613868529, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -10308,6 +10312,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6089472964689948099, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
+      propertyPath: icon
+      value: 
+      objectReference: {fileID: 915750530}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
 --- !u!4 &725498847 stripped
@@ -11017,7 +11025,6 @@ GameObject:
   m_Component:
   - component: {fileID: 766840478}
   - component: {fileID: 766840479}
-  - component: {fileID: 766840480}
   - component: {fileID: 766840481}
   m_Layer: 12
   m_Name: ramp
@@ -11095,32 +11102,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!61 &766840480
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 766840477}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.5923103, y: -0.16653109}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 7.4259257, y: 2.9537036}
-    newSize: {x: 7.4259257, y: 2.9537036}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 4.2061577, y: 2.6206412}
-  m_EdgeRadius: 0
 --- !u!60 &766840481
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -16569,6 +16550,10 @@ PrefabInstance:
       propertyPath: id
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6089472964689948099, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
+      propertyPath: icon
+      value: 
+      objectReference: {fileID: 1574712695}
     - target: {fileID: 8516740478613868529, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -17794,6 +17779,10 @@ PrefabInstance:
       propertyPath: id
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 6089472964689948099, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
+      propertyPath: icon
+      value: 
+      objectReference: {fileID: 1401920066}
     - target: {fileID: 8516740478613868529, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -21167,6 +21156,10 @@ PrefabInstance:
       propertyPath: id
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6089472964689948099, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
+      propertyPath: icon
+      value: 
+      objectReference: {fileID: 1834504442}
     - target: {fileID: 8516740478613868529, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -22576,7 +22569,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1500940084
 Transform:
   m_ObjectHideFlags: 0
@@ -25079,6 +25072,10 @@ PrefabInstance:
       propertyPath: id
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 6089472964689948099, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
+      propertyPath: icon
+      value: 
+      objectReference: {fileID: 1102398207}
     - target: {fileID: 8516740478613868529, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -25418,6 +25415,10 @@ PrefabInstance:
       propertyPath: id
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 6089472964689948099, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
+      propertyPath: icon
+      value: 
+      objectReference: {fileID: 187087345}
     - target: {fileID: 8516740478613868529, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
       propertyPath: m_Sprite
       value: 

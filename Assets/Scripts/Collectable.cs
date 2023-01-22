@@ -10,7 +10,10 @@ public class Collectable : MonoBehaviour
 
     private float upDownTimer;
     [SerializeField] private float timeForMoving = 0.5f;
+    [SerializeField] private Transform icon;
+    private bool isJumping = true;
     private bool isUp = true;
+    private bool isSentToUI = false;
 
     private Vector3 upPosition;
     private Vector3 downPosition;
@@ -28,15 +31,19 @@ public class Collectable : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        upDownTimer -= Time.deltaTime;
-        if (upDownTimer <= 0)
+        if (isJumping)
         {
-            transform.DOKill();
-            upDownTimer = timeForMoving;
-            Vector3 temp = isUp ? downPosition : upPosition;
-            isUp = !isUp;
-            transform.DOMove(temp, timeForMoving).SetEase(Ease.InOutSine);
+            upDownTimer -= Time.deltaTime;
+            if (upDownTimer <= 0)
+            {
+                transform.DOKill();
+                upDownTimer = timeForMoving;
+                Vector3 temp = isUp ? downPosition : upPosition;
+                isUp = !isUp;
+                transform.DOMove(temp, timeForMoving).SetEase(Ease.InOutSine);
+            }
         }
+
         //transform.DOMoveY(distanceMove, timeForMoving).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine);
 
     }
@@ -51,9 +58,25 @@ public class Collectable : MonoBehaviour
         if (col.CompareTag("ClownCatalyst") || col.CompareTag("wheel"))
         {
             EventManager.TriggerEvent("PointTaken", id);
-            gameObject.SetActive(false);
+            transform.parent = icon;
+            isJumping = false;
+            if (!isSentToUI)
+            {
+                transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic);
+                transform.DOScale(Vector3.one * 0.3f, 1f).SetEase(Ease.InCubic);
+                Invoke(nameof(TurnOff), 0.9f);
+                isSentToUI = true;
+            }
+            //gameObject.SetActive(false);
             //Destroy(gameObject);
         }
     }
+
+    private void TurnOff()
+    {
+        gameObject.SetActive(false);
+    }
+
     
+
 }
