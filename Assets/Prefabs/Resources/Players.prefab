@@ -222,6 +222,7 @@ MonoBehaviour:
   withoutDeath: 0
   gameOverCanvas: {fileID: 0}
   lifeInBeginning: 3
+  withoutLife: 0
   _capsuleCollider2D: {fileID: 0}
   _stabilizers: {fileID: 8363681209716987239}
   deathAngle: 80
@@ -420,6 +421,7 @@ MonoBehaviour:
   withoutDeath: 0
   gameOverCanvas: {fileID: 0}
   lifeInBeginning: 0
+  withoutLife: 0
   _capsuleCollider2D: {fileID: 0}
   _stabilizers: {fileID: 8363681209716987239}
   deathAngle: 80
@@ -776,7 +778,7 @@ Animator:
   m_GameObject: {fileID: 6681228682128459138}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e4d76f89d8a9ac54890464fdd457eb08, type: 2}
+  m_Controller: {fileID: 9100000, guid: 76c43407199c79f448abf86968d6aae4, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

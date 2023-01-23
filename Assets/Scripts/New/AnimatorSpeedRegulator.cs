@@ -9,14 +9,7 @@ public class AnimatorSpeedRegulator : MonoBehaviour
     private Animator _animator;
     [SerializeField] private float speedmul = 1;
     [SerializeField] private NewKiller _resetPlayers2;
-    private const float _regulator = 10;
     private float _maxAnimation = 2.5f;
-    private string _stateName1 = "clown_cycling";
-    private string _stateName2 = "clown_cycling_back";
-    private string[] _states = new string[] {"clown_cycling", "clown_cycling_back"};
-    private int _CurrentState = 1;
-    private int _previousState = 1;
-    private float _prevStateTime;
     private int _animatorSpeedHash = Animator.StringToHash("Speed");
     private int _animatorIsDeadHash = Animator.StringToHash("isDead");
     // Start is called before the first frame update
