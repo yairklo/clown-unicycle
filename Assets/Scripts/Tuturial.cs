@@ -13,12 +13,9 @@ using Vector3 = UnityEngine.Vector3;
 public class Tuturial : MonoBehaviour
 {
     public GameObject canvas;
-    private GameObject[] _instructions = new GameObject[8];
+    private GameObject[] _instructions = new GameObject[5];
     public GameObject ReadyToContinue;
-    private Vector3 _startPosition;
-    //[SerializeField] private GameObject uiPoints;
-
-    public GameObject tutorialGround;
+    //public GameObject tutorialGround;
     public GameObject ui;
     public GameObject clown;
     private Rigidbody2D _clownRigidbody;
@@ -35,9 +32,6 @@ public class Tuturial : MonoBehaviour
         "Stabilize",
         "Move",
         "Half Full Control",
-        "Vertical Jump",
-        "momentum Jump",
-        "Clown Direction Jump",
         "Full Control",
         "Begin",
         "Start"
@@ -55,9 +49,8 @@ public class Tuturial : MonoBehaviour
         }
         _instructions[_currentClass].SetActive(true);
         ReadyToContinue.SetActive(true);
-        tutorialGround.SetActive(false);
+        //tutorialGround.SetActive(false);
         _killer = clown.GetComponent<NewKiller>();
-        _startPosition = _killer.GetStartPosition();
         _killer.SetWithoutDeath(true);
 
         _wheelRigidbody = wheel.GetComponent<Rigidbody2D>();
@@ -75,10 +68,8 @@ public class Tuturial : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //TODO DISABLE HORIZONTAL JUMP
-        
         // Skip
-        if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] != "Welcome" && _classes[_currentClass] != "Start")
+        if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] != "Start")
         {
             ResetTransform(_clownTransform);
             ResetTransform(_wheelTransform);
@@ -89,7 +80,7 @@ public class Tuturial : MonoBehaviour
             _clownRigidbody.velocity = Vector2.zero;
             _wheelRigidbody.velocity = Vector2.zero;
             UpdateInstructions();
-            tutorialGround.SetActive(false);
+            //tutorialGround.SetActive(false);
             _killer.SetWithoutDeath(true);
             _wheelControl.ResetJumpSpeed();
             _wheelControl.ActivateHorizontalJump();
@@ -97,7 +88,6 @@ public class Tuturial : MonoBehaviour
         
         if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Start")
         {
-            //uiPoints.SetActive(true);
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _killer.UndoKillMe();
@@ -134,22 +124,25 @@ public class Tuturial : MonoBehaviour
             _wheelControl.DeactivateHorizontalJump();
         }
         
+        /*
         // VerticalJump
         if (_classes[_currentClass] == "Vertical Jump")
         {
             _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeRotation | RigidbodyConstraints2D.FreezePositionX;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
-        }
+        }*/
 
+        /*
         // momentumJump
         if (_classes[_currentClass] == "momentum Jump")
         {
             _clownRigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
-        }
-
+        }*/
+        
+        /*
         // ClownDirJumpExample
         if (_classes[_currentClass] == "Clown Direction Jump")
         {
@@ -160,7 +153,7 @@ public class Tuturial : MonoBehaviour
             {
                 _wheelRigidbody.constraints = RigidbodyConstraints2D.None;
             }
-        }  
+        }*/  
         
         // Full Control
         if (_classes[_currentClass] == "Full Control")
@@ -175,7 +168,6 @@ public class Tuturial : MonoBehaviour
             ReadyToContinue.SetActive(false);
             _clownRigidbody.bodyType = RigidbodyType2D.Static;
             _wheelRigidbody.bodyType = RigidbodyType2D.Static;
-            //uiPoints.SetActive(true);
             _currentClass++;
         }
     }

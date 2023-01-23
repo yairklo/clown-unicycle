@@ -194,10 +194,4 @@ public class NewKiller : MonoBehaviour
     {
         withoutDeath = withDeath;
     }
-    
-    public Vector3 GetStartPosition()
-    {
-        return startPosition;
-    }
-
 }
