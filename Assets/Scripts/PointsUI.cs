@@ -39,8 +39,10 @@ public class PointsUI : MonoBehaviour
         int i = (int)obj;
         if (i >= transform.childCount)
             return;
-        var temp = _images[i].color;
-        _images[i].color = new Color(temp.r, temp.g, temp.b, 1);
+        //var temp = _images[i].color;
+        //_images[i].color = new Color(temp.r, temp.g, temp.b, 1);
+        _images[i].enabled = false;
+        transform.GetChild(i).GetChild(0).gameObject.SetActive(true);
     }
 
     private void FadeOutAll(object obj)
