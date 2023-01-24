@@ -15659,7 +15659,7 @@ SpriteRenderer:
   m_SortingLayerID: -1065329843
   m_SortingLayer: -2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: b375750402cd74f29a2be8d042d5bbd7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8d7903d4ad05e4026903a3971cdc3fc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -32449,7 +32449,7 @@ SpriteRenderer:
   m_SortingLayerID: 757006159
   m_SortingLayer: 3
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: d33a20ce45264469eb23a4cb1ffc5cb9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f43703fe627694955b27486f86d63351, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
