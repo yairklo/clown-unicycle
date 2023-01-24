@@ -2588,7 +2588,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3199117002449459403, guid: 31822c7f5bb274945be514f421989429, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 505.6
+      value: 64.9
       objectReference: {fileID: 0}
     - target: {fileID: 3199117002449459403, guid: 31822c7f5bb274945be514f421989429, type: 3}
       propertyPath: m_LocalPosition.y
@@ -13087,9 +13087,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 892741299}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: -0.33, z: 0.081421174}
-  m_LocalScale: {x: 3.6623323, y: 3.6623323, z: 3.6623323}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0.01, y: 0.01, z: 0.081421174}
+  m_LocalScale: {x: 2.09, y: 2.09, z: 2.09}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1746884831}
   m_RootOrder: 0
@@ -13132,9 +13132,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 757006159
+  m_SortingLayer: 3
+  m_SortingOrder: 10
   m_Sprite: {fileID: 21300000, guid: 4563ca7edde754a0e89c7541e177e4be, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -27990,11 +27990,15 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 8b756c263a8109248b6ccb1bcf5352aa, type: 3}
     - target: {fileID: 8516740478613868529, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
       propertyPath: m_SortingLayer
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8516740478613868529, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
       propertyPath: m_SortingLayerID
-      value: 757006159
+      value: 2077275167
+      objectReference: {fileID: 0}
+    - target: {fileID: 8516740478613868529, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
+      propertyPath: m_MaskInteraction
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1dad726fa51055145ac914890dc2f266, type: 3}
