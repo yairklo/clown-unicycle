@@ -11,6 +11,7 @@ public class Collectable : MonoBehaviour
     private float upDownTimer;
     [SerializeField] private float timeForMoving = 0.5f;
     [SerializeField] private Transform icon;
+    [SerializeField] private float timeToTurnOff = 1;
     private bool isJumping = true;
     private bool isUp = true;
     private bool isSentToUI = false;
@@ -64,8 +65,8 @@ public class Collectable : MonoBehaviour
                 isJumping = false;
                 transform.DOKill();
                 //transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic);
-                transform.DOScale(Vector3.one * 0.08f, 1f).SetEase(Ease.InCubic);
-                Invoke(nameof(TurnOff), 0.98f);
+                transform.DOScale(Vector3.one * 0.08f, timeToTurnOff).SetEase(Ease.InCubic);
+                Invoke(nameof(TurnOff), timeToTurnOff - 0.02f);
                 isSentToUI = true;
             }
             //gameObject.SetActive(false);
