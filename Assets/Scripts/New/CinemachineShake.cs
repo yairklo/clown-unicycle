@@ -11,8 +11,8 @@ public class CinemachineShake : MonoBehaviour
     
     private CinemachineVirtualCamera cinemachineVirtualCamera;
     private float shakeTimer;
-    [SerializeField] private float strength;
-    [SerializeField] private float howLong;
+    [SerializeField] private float strength = 2f;
+    [SerializeField] private float howLong = 0.2f;
 
     private void Awake()
     {
