@@ -2580,7 +2580,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3199117002449459403, guid: 31822c7f5bb274945be514f421989429, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 150.4
+      value: 109.4
       objectReference: {fileID: 0}
     - target: {fileID: 3199117002449459403, guid: 31822c7f5bb274945be514f421989429, type: 3}
       propertyPath: m_LocalPosition.y
@@ -15518,7 +15518,7 @@ GameObject:
   - component: {fileID: 1061964444}
   - component: {fileID: 1061964445}
   m_Layer: 0
-  m_Name: color store
+  m_Name: C store
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15580,7 +15580,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 31541ccb47e3ba64eb223668f179ae17, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5886fb1b73b04457db7b4255f9722b3e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -24860,7 +24860,7 @@ SpriteRenderer:
   m_SortingLayerID: 897019763
   m_SortingLayer: -1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 31541ccb47e3ba64eb223668f179ae17, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5886fb1b73b04457db7b4255f9722b3e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -30198,7 +30198,7 @@ GameObject:
   - component: {fileID: 1965412667}
   - component: {fileID: 1965412668}
   m_Layer: 0
-  m_Name: color store
+  m_Name: C store
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30260,7 +30260,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 31541ccb47e3ba64eb223668f179ae17, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5886fb1b73b04457db7b4255f9722b3e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
