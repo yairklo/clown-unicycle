@@ -23317,11 +23317,15 @@ PrefabInstance:
       objectReference: {fileID: 44687782}
     - target: {fileID: 3199117002449459402, guid: 31822c7f5bb274945be514f421989429, type: 3}
       propertyPath: spotLightOffset
-      value: 23.5
+      value: 35.5
       objectReference: {fileID: 0}
     - target: {fileID: 3199117002449459403, guid: 31822c7f5bb274945be514f421989429, type: 3}
       propertyPath: m_RootOrder
       value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 3199117002449459403, guid: 31822c7f5bb274945be514f421989429, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3199117002449459403, guid: 31822c7f5bb274945be514f421989429, type: 3}
       propertyPath: m_LocalPosition.x
