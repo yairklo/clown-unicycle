@@ -43,5 +43,9 @@ public class NatanSpotLight : MonoBehaviour
         transform.position = spotLightPosition;
 
     }
-    
+
+    private void OnEnable()
+    {
+        EventManager.StartListening("Office", (x)=> gameObject.SetActive(false));
+    }
 }
