@@ -10328,6 +10328,7 @@ GameObject:
   - component: {fileID: 521650971}
   - component: {fileID: 521650970}
   - component: {fileID: 521650972}
+  - component: {fileID: 521650973}
   m_Layer: 0
   m_Name: victor's office door1
   m_TagString: Untagged
@@ -10373,8 +10374,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 757006159
-  m_SortingLayer: 3
+  m_SortingLayerID: -1065329843
+  m_SortingLayer: -2
   m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: c0190496859e84e5f80954a7d8927432, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -10402,19 +10403,44 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 25
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &521650972
-BoxCollider:
+--- !u!61 &521650972
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 521650969}
+  m_Enabled: 1
+  m_Density: 1
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.5178325, y: 3.4627829}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2.4166667, y: 6.212963}
+    newSize: {x: 2.61, y: 6.71}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2.4166667, y: 8.646355, z: 0.2}
-  m_Center: {x: 0, y: 1.2166958, z: 0}
+  m_Size: {x: 1.381002, y: 13.138529}
+  m_EdgeRadius: 0
+--- !u!114 &521650973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521650969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6327891abfbe2d47b94e15c9c428a7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &521711651 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5498345080207414587, guid: 42376e4acfcf77a4b8065141a32ccaa8, type: 3}
