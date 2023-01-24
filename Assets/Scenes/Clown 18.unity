@@ -11305,6 +11305,7 @@ GameObject:
   - component: {fileID: 812998163}
   - component: {fileID: 812998162}
   - component: {fileID: 812998164}
+  - component: {fileID: 812998165}
   m_Layer: 0
   m_Name: CM Clown Follower
   m_TagString: Untagged
@@ -11383,6 +11384,20 @@ MonoBehaviour:
   m_BoundingShape2D: {fileID: 1377160416}
   m_ConfineScreenEdges: 1
   m_Damping: 0
+--- !u!114 &812998165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812998161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6427b061d7dc2354aace8ff58b2beec7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  strength: 2
+  howLong: 0.2
 --- !u!1 &815419317
 GameObject:
   m_ObjectHideFlags: 0
@@ -21495,6 +21510,7 @@ GameObject:
   - component: {fileID: 1411241746}
   - component: {fileID: 1411241748}
   - component: {fileID: 1411241747}
+  - component: {fileID: 1411241749}
   m_Layer: 0
   m_Name: cm
   m_TagString: Untagged
@@ -21572,6 +21588,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1411241749
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411241745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bb026fafb42b14791938953eaace77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_NoiseProfile: {fileID: 11400000, guid: 69ce8388f6785dd4c8c39915efece2f4, type: 2}
+  m_PivotOffset: {x: 0, y: 0, z: 0}
+  m_AmplitudeGain: 0
+  m_FrequencyGain: 5
+  mNoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1001 &1422422124
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24060,7 +24093,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1534749092}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.73, y: -3.03, z: 0.069440894}
+  m_LocalPosition: {x: -3.7299995, y: -3.0299997, z: 0.069440894}
   m_LocalScale: {x: 1, y: 1.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
