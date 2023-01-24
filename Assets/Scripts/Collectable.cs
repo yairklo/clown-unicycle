@@ -60,7 +60,7 @@ public class Collectable : MonoBehaviour
             if (!isSentToUI)
             {
                 EventManager.TriggerEvent("PointTaken", id);
-                transform.parent = icon;
+                //transform.parent = icon;
                 isJumping = false;
                 transform.DOKill();
                 //transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic);

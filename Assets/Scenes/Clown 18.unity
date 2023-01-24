@@ -33760,6 +33760,10 @@ PrefabInstance:
       propertyPath: m_TranslationOffsets.Array.data[0].z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1810667295307670228, guid: d71df4745c3aa0745b31f7b92cea5359, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2531998394382688176, guid: d71df4745c3aa0745b31f7b92cea5359, type: 3}
       propertyPath: m_RootOrder
       value: 2
