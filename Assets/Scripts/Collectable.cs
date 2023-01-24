@@ -63,9 +63,9 @@ public class Collectable : MonoBehaviour
                 transform.parent = icon;
                 isJumping = false;
                 transform.DOKill();
-                transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic);
-                transform.DOScale(Vector3.one * 0.3f, 1f).SetEase(Ease.InCubic);
-                Invoke(nameof(TurnOff), 0.9f);
+                //transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic);
+                transform.DOScale(Vector3.one * 0.08f, 1f).SetEase(Ease.InCubic);
+                Invoke(nameof(TurnOff), 0.98f);
                 isSentToUI = true;
             }
             //gameObject.SetActive(false);
