@@ -8,7 +8,7 @@ public class NatanSpotLight : MonoBehaviour
 {
     [SerializeField] private Transform clown;
     // [SerializeField] private Transform ground;
-    [SerializeField] private float spotLightOffset = 35.5f; // prev: 23.7
+    [SerializeField] private float spotLightOffset = 35.32f; // prev: 23.7
     [SerializeField] private float hideCircleOffset = 2f;
     [SerializeField] private LayerMask groundMask;
 
