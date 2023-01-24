@@ -10329,7 +10329,7 @@ GameObject:
   - component: {fileID: 521650970}
   - component: {fileID: 521650972}
   - component: {fileID: 521650973}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: victor's office door1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
