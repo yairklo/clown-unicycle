@@ -116,4 +116,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 0
   timeForMoving: 0.8
+  icon: {fileID: 0}
   distanceMove: 1
