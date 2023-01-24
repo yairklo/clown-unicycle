@@ -33505,6 +33505,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 681485722, guid: d71df4745c3aa0745b31f7b92cea5359, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 354468362198753550, guid: d71df4745c3aa0745b31f7b92cea5359, type: 3}
       propertyPath: m_SortingOrder
       value: 1
@@ -33576,6 +33580,10 @@ PrefabInstance:
     - target: {fileID: 986182868302729996, guid: d71df4745c3aa0745b31f7b92cea5359, type: 3}
       propertyPath: m_SortingLayerID
       value: -1065329843
+      objectReference: {fileID: 0}
+    - target: {fileID: 1810667295307670228, guid: d71df4745c3aa0745b31f7b92cea5359, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 2301805831628056157, guid: d71df4745c3aa0745b31f7b92cea5359, type: 3}
       propertyPath: m_SortingOrder
