@@ -58,8 +58,14 @@ TagManager:
   - name: Background
     uniqueID: 3229637453
     locked: 0
+  - name: Ground under building
+    uniqueID: 2171071801
+    locked: 0
   - name: Color background
     uniqueID: 897019763
+    locked: 0
+  - name: Color ground under
+    uniqueID: 2484173071
     locked: 0
   - name: Default
     uniqueID: 0
