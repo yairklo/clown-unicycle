@@ -10327,6 +10327,7 @@ GameObject:
   m_Component:
   - component: {fileID: 521650971}
   - component: {fileID: 521650970}
+  - component: {fileID: 521650972}
   m_Layer: 0
   m_Name: victor's office door1
   m_TagString: Untagged
@@ -10401,6 +10402,19 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 25
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &521650972
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521650969}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 2.4166667, y: 8.646355, z: 0.2}
+  m_Center: {x: 0, y: 1.2166958, z: 0}
 --- !u!4 &521711651 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5498345080207414587, guid: 42376e4acfcf77a4b8065141a32ccaa8, type: 3}
