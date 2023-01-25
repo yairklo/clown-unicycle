@@ -23,7 +23,7 @@ public class CheckPoint : MonoBehaviour
     {
         if (col.CompareTag("ClownCatalyst") || col.CompareTag("wheel"))
         {
-            EventManager.TriggerEvent("CheckPoint", transform.position + Vector3.up);
+            EventManager.TriggerEvent("CheckPoint", transform.position);
             //Destroy(gameObject); 
         }
         
