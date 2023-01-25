@@ -6972,7 +6972,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 1
   m_UsedByComposite: 0
-  m_Offset: {x: 0.015090942, y: -0.95905066}
+  m_Offset: {x: 0.015090942, y: -0.040397882}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -6983,7 +6983,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.17501831, y: 4.5726395}
+  m_Size: {x: 0.17501831, y: 6.409945}
   m_EdgeRadius: 0
 --- !u!212 &339321411
 SpriteRenderer:
@@ -34992,7 +34992,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 1
   m_UsedByComposite: 0
-  m_Offset: {x: 0.015090942, y: -0.95905066}
+  m_Offset: {x: 0.015090942, y: -0.06944418}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -35003,7 +35003,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.17501831, y: 4.5726395}
+  m_Size: {x: 0.17501831, y: 6.3518524}
   m_EdgeRadius: 0
 --- !u!212 &1692441269
 SpriteRenderer:
@@ -36740,7 +36740,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 1
   m_UsedByComposite: 0
-  m_Offset: {x: 0.015090942, y: -0.95905066}
+  m_Offset: {x: 0.015090942, y: -0.06944299}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -36751,7 +36751,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.17501831, y: 4.5726395}
+  m_Size: {x: 0.17501831, y: 6.351855}
   m_EdgeRadius: 0
 --- !u!212 &1792699334
 SpriteRenderer:
