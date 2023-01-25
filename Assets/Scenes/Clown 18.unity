@@ -4640,6 +4640,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   camera: {fileID: 812998162}
+  players: {fileID: 0}
 --- !u!4 &205902210
 Transform:
   m_ObjectHideFlags: 0
@@ -19487,6 +19488,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ff18d3e0f66e4a4cade26875bfc639e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1050796185 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1342547519562306141, guid: 89271af3d8a8457383112952c19dfab6, type: 3}
+  m_PrefabInstance: {fileID: 1050796182}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1053270787
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21306,6 +21312,7 @@ GameObject:
   - component: {fileID: 1114061218}
   - component: {fileID: 1114061217}
   - component: {fileID: 1114061216}
+  - component: {fileID: 1114061219}
   m_Layer: 0
   m_Name: EndScene
   m_TagString: Untagged
@@ -21400,6 +21407,19 @@ Transform:
   m_Father: {fileID: 205902210}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1114061219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114061215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75e6c53e9b6a5384abbf0df3c7f59e0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1050796185}
 --- !u!1 &1115724240
 GameObject:
   m_ObjectHideFlags: 0
