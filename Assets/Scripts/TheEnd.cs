@@ -9,9 +9,6 @@ public class TheEnd : MonoBehaviour
 {
     [SerializeField] private CinemachineVirtualCamera camera;
 
-    [SerializeField] private AnimationEvent _event;
-
-    [SerializeField] private GameObject players;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,10 +18,6 @@ public class TheEnd : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (true)
-        {
-            
-        }
         
     }
 
@@ -38,6 +31,7 @@ public class TheEnd : MonoBehaviour
         int i = (int)obj;
         if (i == 6)
         {
+            EventManager.TriggerEvent("Freeze", null);
             transform.GetChild(0).gameObject.SetActive(true);
             camera.Follow = transform.GetChild(0);
         }
