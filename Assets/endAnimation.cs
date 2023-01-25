@@ -4,7 +4,11 @@ using UnityEngine;
 
 public class endAnimation : MonoBehaviour
 {
-    [SerializeField] private GameObject player; 
+    [SerializeField] private GameObject player;
+
+    [SerializeField] private GameObject UIEndScreen;
+
+    [SerializeField] private GameObject UIPoint;
     // Start is called before the first frame update
     void Start()
     {
@@ -20,5 +24,11 @@ public class endAnimation : MonoBehaviour
     public void TurnOffPlayer()
     {
         player.SetActive(false);
+    }
+
+    public void TurnOnUIEndScreen()
+    {
+        UIPoint.SetActive(false);
+        UIEndScreen.SetActive(true);
     }
 }
