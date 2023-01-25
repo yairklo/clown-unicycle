@@ -55,6 +55,9 @@ TagManager:
   - name: Ground
     uniqueID: 2190192831
     locked: 0
+  - name: OfficeBack
+    uniqueID: 216590569
+    locked: 0
   - name: Background
     uniqueID: 3229637453
     locked: 0
@@ -78,6 +81,9 @@ TagManager:
     locked: 0
   - name: Foreground
     uniqueID: 757006159
+    locked: 0
+  - name: Office
+    uniqueID: 1739049537
     locked: 0
   - name: Color foreground
     uniqueID: 2077275167
