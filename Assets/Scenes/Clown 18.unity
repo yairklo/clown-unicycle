@@ -11208,6 +11208,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 494117669}
     m_Modifications:
+    - target: {fileID: 3055760459497575600, guid: a9cc7ea230da18c46a88f0f83053b229, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4345169490653040756, guid: a9cc7ea230da18c46a88f0f83053b229, type: 3}
       propertyPath: m_Name
       value: Static pigeon (3)
@@ -26367,6 +26371,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 494117669}
     m_Modifications:
+    - target: {fileID: 3055760459497575600, guid: a9cc7ea230da18c46a88f0f83053b229, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4345169490653040756, guid: a9cc7ea230da18c46a88f0f83053b229, type: 3}
       propertyPath: m_Name
       value: Static pigeon (1)
@@ -28502,6 +28510,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 494117669}
     m_Modifications:
+    - target: {fileID: 3055760459497575600, guid: a9cc7ea230da18c46a88f0f83053b229, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4345169490653040756, guid: a9cc7ea230da18c46a88f0f83053b229, type: 3}
       propertyPath: m_Name
       value: Static pigeon (2)
