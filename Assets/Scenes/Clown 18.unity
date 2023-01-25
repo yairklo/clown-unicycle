@@ -14514,7 +14514,7 @@ MonoBehaviour:
   m_BoundingVolume: {fileID: 0}
   m_BoundingShape2D: {fileID: 1377160416}
   m_ConfineScreenEdges: 1
-  m_Damping: 0
+  m_Damping: 1.6
 --- !u!114 &812998165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21419,6 +21419,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1050796185}
+  UIEndScreen: {fileID: 1282122989}
+  UIPoint: {fileID: 915907533}
 --- !u!1 &1115724240
 GameObject:
   m_ObjectHideFlags: 0
