@@ -45,7 +45,7 @@ public class NewKiller : MonoBehaviour
 
     private void RestartGame()
     {
-        EventManager.TriggerEvent("Restart", null);
+        //EventManager.TriggerEvent("Restart", null);
         life = lifeInBeginning;
         transform.parent.position = startPosition;
         _checkPoint = startPosition;
@@ -126,6 +126,8 @@ public class NewKiller : MonoBehaviour
                                                                             lifeInBeginning : (life + (int)x));
         EventManager.StartListening("Freeze", (x)=>DoFreeze());
         EventManager.StartListening("UnFreeze", (x)=>UnFreeze());
+        
+        EventManager.StartListening("Restart", (x)=>RestartGame());
     }
     
     // Update is called once per frame

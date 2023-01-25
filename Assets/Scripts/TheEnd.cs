@@ -36,12 +36,7 @@ public class TheEnd : MonoBehaviour
             transform.GetChild(0).gameObject.SetActive(true);
             camera.Follow = transform.GetChild(0);
             camera.LookAt = transform.GetChild(0);
-            var ease = DOTween.To(
-                () => camera.m_Lens.OrthographicSize,
-                size => camera.m_Lens.OrthographicSize = size,
-                2f, 1f
-            );
-            ease.SetEase(Ease.InOutCubic);
+            
         }
     }
 }

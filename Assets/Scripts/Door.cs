@@ -28,5 +28,6 @@ public class Door : MonoBehaviour
     private void OnEnable()
     {
         EventManager.StartListening("PointTaken", (x)=>objectCollected+=1);
+        EventManager.StartListening("Restart", (x)=> objectCollected = 0);
     }
 }
