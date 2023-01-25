@@ -343,7 +343,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &32967470
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -8994,7 +8994,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 24.453703, y: 12.62037}
+    oldSize: {x: 24.444445, y: 12.62037}
     newSize: {x: 24.453703, y: 12.62037}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -11433,7 +11433,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &581753712
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -21417,7 +21417,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!95 &1114061216
 Animator:
   serializedVersion: 4
@@ -27742,7 +27742,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1398905966
 Transform:
   m_ObjectHideFlags: 0
@@ -31428,7 +31428,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1540615534
 SpriteRenderer:
   m_ObjectHideFlags: 0
