@@ -20,6 +20,11 @@ public class JumpLevel : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!Input.GetKey(KeyCode.LeftControl))
+        {
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.Alpha0))
         {
             EventManager.TriggerEvent("CheckPoint", levels[0].position);
