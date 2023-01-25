@@ -4648,7 +4648,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 205902208}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 684.41, y: 3.61, z: 0}
+  m_LocalPosition: {x: 683.24, y: 2.83, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21421,6 +21421,7 @@ MonoBehaviour:
   player: {fileID: 1050796185}
   UIEndScreen: {fileID: 1282122989}
   UIPoint: {fileID: 915907533}
+  camera: {fileID: 812998162}
 --- !u!1 &1115724240
 GameObject:
   m_ObjectHideFlags: 0

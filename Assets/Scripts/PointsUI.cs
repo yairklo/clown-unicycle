@@ -31,7 +31,7 @@ public class PointsUI : MonoBehaviour
     private void OnEnable()
     {
         EventManager.StartListening("PointTaken", FadeIn);
-        EventManager.StartListening("Restart", FadeOutAll);
+        //EventManager.StartListening("Restart", FadeOutAll);
     }
 
     private void FadeIn(object obj)

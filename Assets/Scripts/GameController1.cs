@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameController1 : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class GameController1 : MonoBehaviour
     [SerializeField] private GameObject tutorial;
     [SerializeField] private GameObject uiStart;
     private bool firstClick = true;
+    private bool gameOn = false;
     
     // Start is called before the first frame update
     void Start()
@@ -19,12 +21,12 @@ public class GameController1 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKey(KeyCode.Escape))
+        if (Input.GetKey(KeyCode.Escape) & !gameOn)
         {
             QuitGame();
             return;
         }
-        if (Input.anyKey & firstClick)
+        if (Input.anyKey & firstClick & !gameOn)
         {
             firstClick = false;
             uiStoryScreen.SetActive(true);
@@ -32,11 +34,16 @@ public class GameController1 : MonoBehaviour
             uiStart.SetActive(false);
             return;
         }
-        if (Input.anyKeyDown & !firstClick){
+        if (Input.anyKeyDown & !firstClick & !gameOn){
             uiStoryScreen.SetActive(false);
             tutorial.SetActive(true);
-            gameObject.SetActive(false);
+            gameOn = true;
             //uiPoints.SetActive(true);
+        }
+
+        if (gameOn & Input.GetKey(KeyCode.Escape))
+        {
+            SceneManager.LoadScene(0);
         }
     }
 
