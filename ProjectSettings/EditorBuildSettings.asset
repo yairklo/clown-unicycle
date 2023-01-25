@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 0
     path: 
     guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Scenes/Clown 18.unity
+    guid: eaaec69f5a33646278410abdc9c01e61
   m_configObjects: {}
