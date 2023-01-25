@@ -11524,6 +11524,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cheer (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5498345080207414591, guid: 42376e4acfcf77a4b8065141a32ccaa8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 42376e4acfcf77a4b8065141a32ccaa8, type: 3}
 --- !u!1 &590915804
