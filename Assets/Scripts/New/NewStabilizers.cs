@@ -37,19 +37,19 @@ public class NewStabilizers : MonoBehaviour
     void Update()
     {
         //_checkDeath(BasketAngle() * Mathf.Rad2Deg);
-        if (isFrozen | (!Input.GetKey(KeyCode.RightArrow) & !Input.GetKey(KeyCode.LeftArrow))) /*| (Input.GetKey(KeyCode.D) & Input.GetKey(KeyCode.A))*/
+        if (isFrozen | (!VirtualKeys.GetKey(KeyCode.RightArrow) & !VirtualKeys.GetKey(KeyCode.LeftArrow)))
         {
             stabilizer.forceMagnitude = 0;
             return;
         }
 
-        if (Input.GetKey(KeyCode.RightArrow))
+        if (VirtualKeys.GetKey(KeyCode.RightArrow))
         {
             stabilizer.transform.localPosition = Vector3.right;
             stabilizer.forceMagnitude =  AnimationCurveRegulation();
         }
         
-        if (Input.GetKey(KeyCode.LeftArrow))
+        if (VirtualKeys.GetKey(KeyCode.LeftArrow))
         {
             stabilizer.transform.localPosition = Vector3.left;
             stabilizer.forceMagnitude =  AnimationCurveRegulation();

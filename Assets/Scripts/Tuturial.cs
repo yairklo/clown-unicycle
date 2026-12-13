@@ -1,14 +1,5 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Numerics;
-using Mono.Collections.Generic;
-using UnityEngine;
 using TMPro;
-using UnityEngine.Serialization;
-using Quaternion = UnityEngine.Quaternion;
-using Vector2 = UnityEngine.Vector2;
-using Vector3 = UnityEngine.Vector3;
+using UnityEngine;
 
 public class Tuturial : MonoBehaviour
 {
@@ -48,7 +39,24 @@ public class Tuturial : MonoBehaviour
             _instructions[i] = canvas.transform.GetChild(i).gameObject;
         }
         _instructions[_currentClass].SetActive(true);
-        ReadyToContinue.SetActive(true);
+        ReadyToContinue.SetActive(!VirtualKeys.TouchEnabled);
+        if (VirtualKeys.TouchEnabled)
+        {
+            string[] lessons =
+            {
+                "Hold Balance left or right to steady the clown",
+                "Hold Move left or right to ride",
+                "Try moving and balancing together",
+                "Tap Jump to leap",
+                "You're ready. Tap Next to begin"
+            };
+            for (int i = 0; i < _instructions.Length; i++)
+            {
+                TMP_Text label = _instructions[i].GetComponent<TMP_Text>();
+                label.text = lessons[i];
+                label.fontSize = 54;
+            }
+        }
         //tutorialGround.SetActive(false);
         _killer = clown.GetComponent<NewKiller>();
         _killer.SetWithoutDeath(true);
@@ -69,7 +77,7 @@ public class Tuturial : MonoBehaviour
     void Update()
     {
         // Skip
-        if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] != "Start")
+        if (VirtualKeys.GetKeyDown(KeyCode.Space) && _classes[_currentClass] != "Start")
         {
             ResetTransform(_clownTransform);
             ResetTransform(_wheelTransform);
@@ -86,7 +94,7 @@ public class Tuturial : MonoBehaviour
             _wheelControl.ActivateHorizontalJump();
         }
         
-        if (Input.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Start")
+        if (VirtualKeys.GetKeyDown(KeyCode.Space) && _classes[_currentClass] == "Start")
         {
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
@@ -99,7 +107,7 @@ public class Tuturial : MonoBehaviour
         // Stabilize
         if (_classes[_currentClass] == "Stabilize")
         {
-            if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.RightArrow))
+            if (VirtualKeys.GetKey(KeyCode.LeftArrow) || VirtualKeys.GetKey(KeyCode.RightArrow))
             {
                 _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
             }
@@ -149,7 +157,7 @@ public class Tuturial : MonoBehaviour
             tutorialGround.SetActive(true);
             _wheelRigidbody.bodyType = RigidbodyType2D.Dynamic;
             _clownRigidbody.bodyType = RigidbodyType2D.Dynamic;
-            if (Input.GetKeyDown(KeyCode.W))
+            if (VirtualKeys.GetKeyDown(KeyCode.W))
             {
                 _wheelRigidbody.constraints = RigidbodyConstraints2D.None;
             }

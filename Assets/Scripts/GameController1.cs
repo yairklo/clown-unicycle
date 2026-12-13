@@ -11,21 +11,34 @@ public class GameController1 : MonoBehaviour
     private bool firstClick = true;
     private bool gameOn = false;
     
-    // Start is called before the first frame update
-    void Start()
+    public bool GameOn => gameOn;
+
+    public string CurrentScreen
     {
-        
+        get
+        {
+            if (!gameOn) return firstClick ? "title" : "story";
+            if (tutorial.activeSelf) return "tutorial";
+            return uiPoints.activeSelf ? "playing" : "finished";
+        }
     }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    private void Awake()
+    {
+        gameObject.AddComponent<WebGLControls>();
+    }
+#endif
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKey(KeyCode.Escape) & !gameOn)
+        if (VirtualKeys.GetKey(KeyCode.Escape) & !gameOn)
         {
             QuitGame();
             return;
         }
-        if (Input.anyKey & firstClick & !gameOn)
+        if (VirtualKeys.AnyKey & firstClick & !gameOn)
         {
             firstClick = false;
             uiStoryScreen.SetActive(true);
@@ -33,7 +46,7 @@ public class GameController1 : MonoBehaviour
             uiStart.SetActive(false);
             return;
         }
-        if (Input.anyKeyDown & !firstClick & !gameOn){
+        if (VirtualKeys.AnyKeyDown & !firstClick & !gameOn){
             uiStoryScreen.SetActive(false);
             tutorial.SetActive(true);
             gameOn = true;

@@ -29,18 +29,18 @@ public class Stabilizers : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!Input.GetKey(KeyCode.D) & !Input.GetKey(KeyCode.A)) /*| (Input.GetKey(KeyCode.D) & Input.GetKey(KeyCode.A))*/
+        if (!VirtualKeys.GetKey(KeyCode.D) & !VirtualKeys.GetKey(KeyCode.A))
         {
             stabilizer.forceMagnitude = 0;
         }
 
-        if (Input.GetKey(KeyCode.D))
+        if (VirtualKeys.GetKey(KeyCode.D))
         {
             stabilizer.transform.localPosition = Vector3.right;
             stabilizer.forceMagnitude =  AnimationCurveRegulation();
         }
         
-        if (Input.GetKey(KeyCode.A))
+        if (VirtualKeys.GetKey(KeyCode.A))
         {
             stabilizer.transform.localPosition = Vector3.left;
             stabilizer.forceMagnitude =  AnimationCurveRegulation();
