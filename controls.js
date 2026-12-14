@@ -1,30 +1,80 @@
 (() => {
   "use strict";
 
+  const body = document.body;
   const safe = document.getElementById("safe");
   const stage = document.getElementById("stage");
-  const touch = navigator.maxTouchPoints > 0 ||
-    (navigator.maxTouchPoints === undefined && "ontouchstart" in window);
-  const orientation = window.matchMedia("(orientation: portrait)");
-  document.body.classList.toggle("touch", touch);
-
-  // Keep the scene's 16:9 composition inside the safe area. Unity tracks the
-  // canvas CSS size and manages the backing buffer at the configured pixel ratio.
-  function fit() {
-    const width = Math.min(safe.clientWidth, safe.clientHeight * 16 / 9);
-    stage.style.width = width + "px";
-    stage.style.height = width * 9 / 16 + "px";
-  }
-  fit();
-  window.addEventListener("resize", fit);
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(safe);
-
+  const pad = document.getElementById("pad");
+  const move = document.getElementById("move");
+  const jump = document.getElementById("jump");
+  const intro = document.getElementById("intro");
+  const enable = document.getElementById("enable-tilt");
+  const recalibrate = document.getElementById("recalibrate");
+  const status = document.getElementById("tilt-status");
+  const toggle = document.getElementById("touch-toggle");
+  const preferenceKey = "clown-unicycle.touchControls";
+  const desktopPointer = window.matchMedia("(any-pointer: fine), (any-hover: hover)");
+  const coarse = window.matchMedia("(pointer: coarse)");
+  const portrait = window.matchMedia("(orientation: portrait)");
+  const tilt = new TiltBalance();
   const fingers = new Map();
+  let preference = null;
+  try {
+    const saved = localStorage.getItem(preferenceKey);
+    if (saved === "on" || saved === "off") preference = saved === "on";
+  } catch {
+    // Storage can be disabled in private or embedded browsing.
+  }
+  let touch = false;
+  let keyboard = false;
+  let blurred = false;
   let held = 0;
   let pressed = 0;
+  let lastBalance = 0;
+
+  // Maximize the 16:9 scene inside the safe area. Reserve the smaller amount of
+  // space needed for controls beside or below it. Never cover the playfield.
+  function fit() {
+    const aspect = 16 / 9;
+    const w = safe.clientWidth;
+    const h = safe.clientHeight;
+    let width = w;
+    let height = h;
+    let left = 0;
+    if (pad.offsetWidth && !portrait.matches) {
+      const gap = pad.offsetLeft * 2;
+      const sideWidth = w - move.offsetWidth - jump.offsetWidth - 2 * gap;
+      const bottomHeight = h - jump.offsetHeight - gap;
+      const sides = sideWidth >= bottomHeight * aspect;
+      pad.classList.toggle("sides", sides);
+      if (sides) {
+        left = move.offsetWidth + gap;
+        width = sideWidth;
+      } else {
+        height = bottomHeight;
+      }
+    }
+    // Use an existing black margin for the toggle, or reserve a narrow strip
+    // on whichever axis costs less of the 16:9 picture.
+    const corner = toggle.offsetLeft * 2 + toggle.offsetWidth;
+    let top = 0;
+    if (!left) {
+      if (w - corner >= (height - corner) * aspect) {
+        width -= corner;
+        left = corner;
+      } else {
+        top = corner;
+      }
+    }
+    const size = Math.max(0, Math.min(width, (height - top) * aspect));
+    stage.style.width = size + "px";
+    stage.style.height = size / aspect + "px";
+    stage.style.left = Math.max(left, (w - size) / 2) + "px";
+    stage.style.top = Math.max(top, (height - size / aspect) / 2) + "px";
+  }
 
   function press(event) {
-    if (orientation.matches || event.button !== 0) return;
+    if (!touch || portrait.matches || event.button !== 0) return;
     event.preventDefault();
     const button = event.currentTarget;
     button.setPointerCapture(event.pointerId);
@@ -52,44 +102,152 @@
   function clear() {
     for (const button of fingers.values()) button.classList.remove("held");
     fingers.clear();
-    held = pressed = 0;
+    held = pressed = lastBalance = 0;
   }
 
-  if (touch) {
-    for (const button of document.querySelectorAll("[data-key]")) {
-      button.addEventListener("pointerdown", press);
-    }
-    window.addEventListener("pointerup", release);
-    window.addEventListener("pointercancel", release);
-    window.addEventListener("lostpointercapture", release);
-    window.addEventListener("blur", clear);
-    window.addEventListener("pagehide", clear);
-    document.addEventListener("visibilitychange", clear);
-    orientation.addListener(clear);
+  function reset() {
+    clear();
+    tilt.reset();
   }
+
+  function sample(event) {
+    if (!portrait.matches && !document.hidden && !blurred) tilt.update(event);
+  }
+
+  const sensor = window.DeviceOrientationEvent;
+  let needsPermission = typeof sensor?.requestPermission === "function";
+  let allowed = !!sensor && !needsPermission;
+  if (!sensor) intro.querySelector("small").textContent = "Tilt unavailable. Use arrow keys to balance.";
+
+  // Some touchscreen laptops report a coarse primary pointer. Require a mobile
+  // browser as well, and opt hybrids and unknown devices out by default.
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+  function setInputMode() {
+    touch = preference ?? (mobile && coarse.matches && !desktopPointer.matches && !keyboard);
+    toggle.setAttribute("aria-pressed", String(touch));
+    toggle.title = touch ? "Hide touch controls" : "Show touch controls";
+    reset();
+    body.classList.toggle("touch", touch);
+    body.classList.toggle("needs-permission", touch && needsPermission);
+    if (touch && allowed) {
+      window.addEventListener("deviceorientation", sample);
+    } else {
+      window.removeEventListener("deviceorientation", sample);
+    }
+    fit();
+  }
+
+  // Safari requires this call in the click itself, before any asynchronous work.
+  async function requestTilt() {
+    enable.disabled = true;
+    try {
+      allowed = await sensor.requestPermission() === "granted";
+    } catch (error) {
+      console.warn("Tilt permission unavailable", error);
+    }
+    needsPermission = false;
+    if (!allowed) intro.querySelector("small").textContent = "Tilt blocked. Use arrow keys to balance.";
+    setInputMode();
+  }
+  enable.addEventListener("click", requestTilt);
+
+  // Keep the toggle out of Unity's click-to-start and keyboard input.
+  toggle.addEventListener("pointerdown", event => event.preventDefault());
+  toggle.addEventListener("click", () => {
+    preference = !touch;
+    try {
+      localStorage.setItem(preferenceKey, preference ? "on" : "off");
+    } catch {
+      // Retain the in-memory override for the rest of this page visit.
+    }
+    setInputMode();
+    document.getElementById("unity-canvas").focus({ preventScroll: true });
+    if (touch && needsPermission && body.dataset.screen && body.dataset.screen !== "title") {
+      requestTilt();
+    }
+  });
+
+  recalibrate.addEventListener("click", () => {
+    tilt.calibrate();
+    status.textContent = tilt.neutral === null
+      ? "No tilt signal. Check motion permissions."
+      : "Neutral position saved.";
+  });
+
+  for (const button of document.querySelectorAll("[data-key]")) {
+    button.addEventListener("pointerdown", press);
+  }
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
+  window.addEventListener("lostpointercapture", release);
+  window.addEventListener("blur", () => { blurred = true; reset(); });
+  window.addEventListener("focus", () => { blurred = false; });
+  window.addEventListener("pagehide", reset);
+  document.addEventListener("visibilitychange", reset);
+  portrait.addListener(reset);
+  if (screen.orientation?.addEventListener) screen.orientation.addEventListener("change", reset);
+  else window.addEventListener("orientationchange", reset);
+  window.addEventListener("resize", fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(safe);
+
+  function detectPointer() {
+    if (preference === null) setInputMode();
+  }
+  coarse.addListener(detectPointer);
+  desktopPointer.addListener(detectPointer);
+  window.addEventListener("keydown", event => {
+    if (event.target === toggle && (event.key === " " || event.key === "Enter")) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    if (preference === null && !keyboard) {
+      keyboard = true;
+      setInputMode();
+    }
+    // With touch pinned on, VirtualKeys accepts only template presses on the
+    // intro screens. Keep "press any key" working without dismissing the pad.
+    const screen = body.dataset.screen;
+    if (touch && !portrait.matches && !event.repeat && (screen === "title" || screen === "story")) {
+      pressed |= Number(intro.dataset.key);
+    }
+  }, true);
+  setInputMode();
 
   // Unity polls once before gameplay Update. Latch short taps until that read.
   window.clownControls = {
     read() {
       if (!touch) return 0;
-      const portrait = orientation.matches ? 1 << 17 : 0;
-      const state = held | (pressed << 8) | (1 << 16) | portrait;
+      if (portrait.matches) return (1 << 16) | (1 << 17);
+      const screen = body.dataset.screen;
+      const balance = screen === "tutorial" || screen === "playing" ? tilt.read() : 0;
+      pressed |= balance & ~lastBalance;
+      lastBalance = balance;
+      const state = held | balance | (pressed << 8) | (1 << 16);
       pressed = 0;
       return state;
     },
 
     show(screen) {
+      const previous = body.dataset.screen;
       // Preserve held gameplay buttons across the last tutorial step.
-      if (screen === "playing" && document.body.dataset.screen === "tutorial") {
+      if (screen === "playing" && previous === "tutorial") {
         for (const [pointerId, button] of fingers) {
           if (button.id === "next") release({ pointerId });
         }
       } else {
         clear();
       }
-      document.body.dataset.screen = screen;
-      document.querySelector("#intro span").textContent =
-        screen === "title" ? "Tap to start" : "Tap to continue";
+      if (screen === "paused") {
+        status.textContent = tilt.sample === null
+          ? "No tilt signal. Check motion permissions."
+          : "Hold your phone at rest to recalibrate.";
+      } else if (previous !== "paused" && (screen === "tutorial" || screen === "playing")) {
+        tilt.calibrate();
+      }
+      body.dataset.screen = screen;
+      intro.querySelector("span").textContent = screen === "title" ? "Tap to start" : "Tap to continue";
+      fit();
     }
   };
 
