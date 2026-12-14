@@ -11,40 +11,38 @@
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <defs>
       <path id="arrow" d="M4 20 21 4v9h14v14H21v9Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/>
-      <path id="lean" d="M3 19 8 4l5 6C28 4 37 16 36 33c-5-14-13-17-18-14l4 6Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/>
     </defs>
   </svg>
   <main id="safe">
     <div id="stage">
       <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" tabindex="-1"></canvas>
-      <button id="intro" data-key="32"><span class="ticket"></span></button>
+      <button id="intro" data-key="32"><span class="ticket"></span><small></small></button>
+      <button id="enable-tilt"><span class="ticket">Tap to enable tilt</span></button>
     </div>
 
     <div id="pad">
-      <div class="pair move">
-        <button class="disc" data-key="1" aria-label="Move left"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg></button>
-        <button class="disc right" data-key="2" aria-label="Move right"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg></button>
-        <span>Move</span>
+      <div id="move">
+        <button class="disc" data-key="1" aria-label="Move left"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg>Left</button>
+        <button class="disc right" data-key="2" aria-label="Move right"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg>Right</button>
       </div>
-      <div class="pair balance">
-        <button class="disc" data-key="4" aria-label="Balance left"><svg viewBox="0 0 40 40"><use href="#lean"/></svg></button>
-        <button class="disc right" data-key="8" aria-label="Balance right"><svg viewBox="0 0 40 40"><use href="#lean"/></svg></button>
-        <span>Balance</span>
+      <div id="tools">
+        <button id="next" class="ticket" data-key="32">Next</button>
+        <button id="pause" class="disc" data-key="64" aria-label="Pause">
+          <svg viewBox="0 0 40 40" fill="currentColor"><rect x="6" y="4" width="10" height="32" rx="2"/><rect x="24" y="4" width="10" height="32" rx="2"/></svg>
+        </button>
       </div>
       <button id="jump" class="disc" data-key="16">
         <svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>
         Jump
-      </button>
-      <button id="next" class="ticket" data-key="32">Next</button>
-      <button id="pause" class="disc" data-key="64" aria-label="Pause">
-        <svg viewBox="0 0 40 40" fill="currentColor"><rect x="6" y="4" width="10" height="32" rx="2"/><rect x="24" y="4" width="10" height="32" rx="2"/></svg>
       </button>
     </div>
 
     <div id="paused" class="curtain">
       <h1>Paused</h1>
       <button id="resume" class="ticket" data-key="64">Resume</button>
-      <p>Press Esc to resume</p>
+      <button id="recalibrate" class="ticket">Recalibrate</button>
+      <p id="tilt-status" role="status"></p>
+      <p id="keyboard-hint">Press Esc to resume</p>
     </div>
     <div id="loading" class="curtain" role="status">
       <h1>More than a Clown</h1>
@@ -61,6 +59,7 @@
     </div>
   </main>
 
+  <script src="tilt.js"></script>
   <script src="controls.js"></script>
   <script>
     const canvas = document.getElementById("unity-canvas");

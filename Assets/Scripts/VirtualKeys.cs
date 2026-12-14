@@ -13,13 +13,16 @@ public static class VirtualKeys
     internal static void SetTouchState(bool enabled, int heldKeys, int newPresses)
     {
         TouchEnabled = enabled;
-        previouslyHeld = held;
+        previouslyHeld = enabled ? held : 0;
         held = heldKeys;
         pressed = newPresses;
     }
 
-    public static bool AnyKey => !Suspended && (Input.anyKey || (held | pressed) != 0);
-    public static bool AnyKeyDown => !Suspended && (Input.anyKeyDown || pressed != 0);
+    // In touch mode only the template's virtual keys should advance the intro.
+    // Unity can also report the iOS permission tap as a mouse button. A physical
+    // keydown switches the template back to keyboard mode before this frame.
+    public static bool AnyKey => !Suspended && (TouchEnabled ? (held | pressed) != 0 : Input.anyKey);
+    public static bool AnyKeyDown => !Suspended && (TouchEnabled ? pressed != 0 : Input.anyKeyDown);
 
     public static bool GetKey(KeyCode key)
     {

@@ -39,24 +39,7 @@ public class Tuturial : MonoBehaviour
             _instructions[i] = canvas.transform.GetChild(i).gameObject;
         }
         _instructions[_currentClass].SetActive(true);
-        ReadyToContinue.SetActive(!VirtualKeys.TouchEnabled);
-        if (VirtualKeys.TouchEnabled)
-        {
-            string[] lessons =
-            {
-                "Hold Balance left or right to steady the clown",
-                "Hold Move left or right to ride",
-                "Try moving and balancing together",
-                "Tap Jump to leap",
-                "You're ready. Tap Next to begin"
-            };
-            for (int i = 0; i < _instructions.Length; i++)
-            {
-                TMP_Text label = _instructions[i].GetComponent<TMP_Text>();
-                label.text = lessons[i];
-                label.fontSize = 54;
-            }
-        }
+        UpdateControlHints();
         //tutorialGround.SetActive(false);
         _killer = clown.GetComponent<NewKiller>();
         _killer.SetWithoutDeath(true);
@@ -73,9 +56,44 @@ public class Tuturial : MonoBehaviour
         _wheelRigidbody.bodyType = RigidbodyType2D.Kinematic;
     }
     
+    private static readonly string[] PhoneLessons =
+    {
+        "Tilt left or right to balance. Pause to recalibrate.",
+        "Hold Left or Right to ride",
+        "Try moving and tilting together",
+        "Tap Jump to leap",
+        "You're ready. Tap Next to begin"
+    };
+
+    private readonly string[] keyboardLessons = new string[PhoneLessons.Length];
+    private readonly float[] keyboardSizes = new float[PhoneLessons.Length];
+    private bool showingPhoneHints;
+
+    // A keyboard press can switch a coarse-pointer device mid-lesson.
+    private void UpdateControlHints()
+    {
+        ReadyToContinue.SetActive(!VirtualKeys.TouchEnabled && _currentClass < _instructions.Length);
+        if (showingPhoneHints == VirtualKeys.TouchEnabled) return;
+
+        showingPhoneHints = VirtualKeys.TouchEnabled;
+        for (int i = 0; i < _instructions.Length; i++)
+        {
+            TMP_Text label = _instructions[i].GetComponent<TMP_Text>();
+            if (showingPhoneHints)
+            {
+                keyboardLessons[i] = label.text;
+                keyboardSizes[i] = label.fontSize;
+            }
+            label.text = showingPhoneHints ? PhoneLessons[i] : keyboardLessons[i];
+            label.fontSize = showingPhoneHints ? 54 : keyboardSizes[i];
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
+        if (showingPhoneHints != VirtualKeys.TouchEnabled) UpdateControlHints();
+
         // Skip
         if (VirtualKeys.GetKeyDown(KeyCode.Space) && _classes[_currentClass] != "Start")
         {
