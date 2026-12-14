@@ -48,16 +48,19 @@ button {
   cursor: pointer;
 }
 button * { pointer-events: none; }
-#touch-toggle {
+#page-controls {
+  display: flex;
   position: absolute;
   top: 4px;
   left: 4px;
+}
+#page-controls button {
   width: var(--toggle-size);
   height: var(--toggle-size);
   border-radius: 50%;
   color: #b6b2ac;
 }
-#touch-toggle svg {
+#page-controls svg {
   width: 32px;
   height: 32px;
   padding: 5px;
@@ -65,8 +68,22 @@ button * { pointer-events: none; }
   border: 1px solid #504d53;
   border-radius: 50%;
 }
-#touch-toggle[aria-pressed="true"] { color: var(--gold); }
-#touch-toggle:hover svg, #touch-toggle:focus-visible svg { border-color: currentColor; }
+#page-controls [aria-pressed="true"] { color: var(--gold); }
+#page-controls button:hover svg, #page-controls button:focus-visible svg { border-color: currentColor; }
+#fullscreen-toggle[hidden], #fullscreen-toggle:not([aria-pressed="true"]) .shrink,
+#fullscreen-toggle[aria-pressed="true"] .expand, #fullscreen-hint:empty { display: none; }
+#fullscreen-hint {
+  position: absolute;
+  top: 6px;
+  left: calc(2 * var(--toggle-size) + 10px);
+  max-width: min(26em, 65%);
+  padding: .6em .9em;
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  font-size: 15px;
+  pointer-events: none;
+}
 
 #intro, #enable-tilt, #pad, #next, #resume, #recalibrate, #tilt-status,
 #paused, #rotate, .touch #keyboard-hint { display: none; }
