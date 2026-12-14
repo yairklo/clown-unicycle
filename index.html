@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#222124">
+  <title>MoreThanAClown</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <path id="arrow" d="M4 20 21 4v9h14v14H21v9Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/>
+      <path id="lean" d="M3 19 8 4l5 6C28 4 37 16 36 33c-5-14-13-17-18-14l4 6Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/>
+    </defs>
+  </svg>
+  <main id="safe">
+    <div id="stage">
+      <canvas id="unity-canvas" width="960" height="540" tabindex="-1"></canvas>
+      <button id="intro" data-key="32"><span class="ticket"></span></button>
+    </div>
+
+    <div id="pad">
+      <div class="pair move">
+        <button class="disc" data-key="1" aria-label="Move left"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg></button>
+        <button class="disc right" data-key="2" aria-label="Move right"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg></button>
+        <span>Move</span>
+      </div>
+      <div class="pair balance">
+        <button class="disc" data-key="4" aria-label="Balance left"><svg viewBox="0 0 40 40"><use href="#lean"/></svg></button>
+        <button class="disc right" data-key="8" aria-label="Balance right"><svg viewBox="0 0 40 40"><use href="#lean"/></svg></button>
+        <span>Balance</span>
+      </div>
+      <button id="jump" class="disc" data-key="16">
+        <svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>
+        Jump
+      </button>
+      <button id="next" class="ticket" data-key="32">Next</button>
+      <button id="pause" class="disc" data-key="64" aria-label="Pause">
+        <svg viewBox="0 0 40 40" fill="currentColor"><rect x="6" y="4" width="10" height="32" rx="2"/><rect x="24" y="4" width="10" height="32" rx="2"/></svg>
+      </button>
+    </div>
+
+    <div id="paused" class="curtain">
+      <h1>Paused</h1>
+      <button id="resume" class="ticket" data-key="64">Resume</button>
+      <p>Press Esc to resume</p>
+    </div>
+    <div id="loading" class="curtain" role="status">
+      <h1>More than a Clown</h1>
+      <progress max="1" value="0"></progress>
+    </div>
+    <div id="rotate" class="curtain" role="status">
+      <svg viewBox="0 0 112 96" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="8" width="45" height="77" rx="7" opacity=".4"/>
+        <rect x="24" y="41" width="79" height="46" rx="7" fill="#222124"/>
+        <path d="M92 60v8M67 9q21 0 21 20l-8-6m8 6 7-8" stroke="#ffca54"/>
+      </svg>
+      <h1>Rotate your phone</h1>
+      <p>Play in landscape to keep your balance.</p>
+    </div>
+  </main>
+
+  <script src="controls.js"></script>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const loading = document.getElementById("loading");
+    const progress = loading.querySelector("progress");
+    const build = "Build/";
+    const config = {
+      dataUrl: build + "clown-webgl.data",
+      frameworkUrl: build + "clown-webgl.framework.js",
+      codeUrl: build + "clown-webgl.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "MoreThanAClown",
+      productVersion: "1.0",
+      matchWebGLToCanvasSize: true,
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    };
+
+    function failed(error) {
+      console.error(error);
+      loading.textContent = "Unable to load the game. Reload the page to try again.";
+    }
+
+    const loader = document.createElement("script");
+    loader.src = build + "clown-webgl.loader.js";
+    loader.onerror = failed;
+    loader.onload = function () {
+      createUnityInstance(canvas, config, value => progress.value = value)
+        .then(() => {
+          loading.remove();
+          canvas.focus({ preventScroll: true });
+        })
+        .catch(failed);
+    };
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>
