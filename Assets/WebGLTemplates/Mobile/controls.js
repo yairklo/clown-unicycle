@@ -11,7 +11,9 @@
   const enable = document.getElementById("enable-tilt");
   const recalibrate = document.getElementById("recalibrate");
   const status = document.getElementById("tilt-status");
+  const pageControls = document.getElementById("page-controls");
   const toggle = document.getElementById("touch-toggle");
+  const fullscreen = document.getElementById("fullscreen-toggle");
   const preferenceKey = "clown-unicycle.touchControls";
   const desktopPointer = window.matchMedia("(any-pointer: fine), (any-hover: hover)");
   const coarse = window.matchMedia("(pointer: coarse)");
@@ -54,16 +56,17 @@
         height = bottomHeight;
       }
     }
-    // Use an existing black margin for the toggle, or reserve a narrow strip
-    // on whichever axis costs less of the 16:9 picture.
-    const corner = toggle.offsetLeft * 2 + toggle.offsetWidth;
+    // The side layout already has a left gutter. Otherwise fit the actual
+    // button group into whichever margin costs less of the 16:9 picture.
     let top = 0;
     if (!left) {
-      if (w - corner >= (height - corner) * aspect) {
-        width -= corner;
-        left = corner;
+      const cornerWidth = pageControls.offsetLeft * 2 + pageControls.offsetWidth;
+      const cornerHeight = pageControls.offsetTop * 2 + pageControls.offsetHeight;
+      if (w - cornerWidth >= (height - cornerHeight) * aspect) {
+        width -= cornerWidth;
+        left = cornerWidth;
       } else {
-        top = corner;
+        top = cornerHeight;
       }
     }
     const size = Math.max(0, Math.min(width, (height - top) * aspect));
@@ -152,8 +155,68 @@
   }
   enable.addEventListener("click", requestTilt);
 
-  // Keep the toggle out of Unity's click-to-start and keyboard input.
-  toggle.addEventListener("pointerdown", event => event.preventDefault());
+  // Fullscreen the page body so both the canvas and the pads stay in view.
+  // The inner #safe element keeps its notch insets even in the top layer.
+  const enterFullscreen = body.requestFullscreen || body.webkitRequestFullscreen;
+  const exitFullscreen = document.exitFullscreen || document.webkitExitFullscreen;
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const hint = document.getElementById("fullscreen-hint");
+  let hintTimeout;
+
+  function showHint(message) {
+    hint.textContent = message;
+    clearTimeout(hintTimeout);
+    hintTimeout = setTimeout(() => { hint.textContent = ""; }, 4000);
+  }
+
+  function isFullscreen() {
+    return (document.fullscreenElement || document.webkitFullscreenElement) === body;
+  }
+
+  async function fullscreenChanged() {
+    // Also runs on browser-initiated exits. Let the new viewport settle before
+    // measuring. ResizeObserver handles any later changes to the safe area.
+    requestAnimationFrame(fit);
+    const active = isFullscreen();
+    if (fullscreen.getAttribute("aria-pressed") === String(active)) return;
+    fullscreen.setAttribute("aria-pressed", String(active));
+    fullscreen.title = active ? "Exit fullscreen" : "Enter fullscreen";
+    if (!mobile) return;
+    try {
+      if (active) await screen.orientation?.lock?.("landscape");
+      else screen.orientation?.unlock?.();
+    } catch {
+      // The portrait prompt remains available where locking isn't supported.
+    }
+  }
+
+  if (isIOS) {
+    fullscreen.hidden = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+    fullscreen.removeAttribute("aria-pressed");
+    fullscreen.title = "Play fullscreen from the Home Screen";
+    fullscreen.setAttribute("aria-label", fullscreen.title);
+    fullscreen.addEventListener("click", () => showHint("In Safari, tap Share, then Add to Home Screen."));
+  } else if (enterFullscreen && exitFullscreen) {
+    document.addEventListener("fullscreenchange", fullscreenChanged);
+    document.addEventListener("webkitfullscreenchange", fullscreenChanged);
+    fullscreen.addEventListener("click", async () => {
+      try {
+        if (isFullscreen()) await exitFullscreen.call(document);
+        else await enterFullscreen.call(body);
+      } catch {
+        showHint("Fullscreen is unavailable in this browser.");
+      }
+    });
+  } else {
+    fullscreen.hidden = true;
+  }
+
+  // Keep the page controls out of Unity's click-to-start and keyboard input.
+  pageControls.addEventListener("pointerdown", event => event.preventDefault());
+  pageControls.addEventListener("click", () => {
+    document.getElementById("unity-canvas").focus({ preventScroll: true });
+  });
   toggle.addEventListener("click", () => {
     preference = !touch;
     try {
@@ -162,7 +225,6 @@
       // Retain the in-memory override for the rest of this page visit.
     }
     setInputMode();
-    document.getElementById("unity-canvas").focus({ preventScroll: true });
     if (touch && needsPermission && body.dataset.screen && body.dataset.screen !== "title") {
       requestTilt();
     }
@@ -197,7 +259,8 @@
   coarse.addListener(detectPointer);
   desktopPointer.addListener(detectPointer);
   window.addEventListener("keydown", event => {
-    if (event.target === toggle && (event.key === " " || event.key === "Enter")) {
+    if ((event.target === toggle || event.target === fullscreen) &&
+        (event.key === " " || event.key === "Enter")) {
       event.stopImmediatePropagation();
       return;
     }
