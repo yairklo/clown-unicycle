@@ -11,10 +11,20 @@
   const enable = document.getElementById("enable-tilt");
   const recalibrate = document.getElementById("recalibrate");
   const status = document.getElementById("tilt-status");
+  const toggle = document.getElementById("touch-toggle");
+  const preferenceKey = "clown-unicycle.touchControls";
+  const desktopPointer = window.matchMedia("(any-pointer: fine), (any-hover: hover)");
   const coarse = window.matchMedia("(pointer: coarse)");
   const portrait = window.matchMedia("(orientation: portrait)");
   const tilt = new TiltBalance();
   const fingers = new Map();
+  let preference = null;
+  try {
+    const saved = localStorage.getItem(preferenceKey);
+    if (saved === "on" || saved === "off") preference = saved === "on";
+  } catch {
+    // Storage can be disabled in private or embedded browsing.
+  }
   let touch = false;
   let keyboard = false;
   let blurred = false;
@@ -44,11 +54,23 @@
         height = bottomHeight;
       }
     }
-    const size = Math.max(0, Math.min(width, height * aspect));
+    // Use an existing black margin for the toggle, or reserve a narrow strip
+    // on whichever axis costs less of the 16:9 picture.
+    const corner = toggle.offsetLeft * 2 + toggle.offsetWidth;
+    let top = 0;
+    if (!left) {
+      if (w - corner >= (height - corner) * aspect) {
+        width -= corner;
+        left = corner;
+      } else {
+        top = corner;
+      }
+    }
+    const size = Math.max(0, Math.min(width, (height - top) * aspect));
     stage.style.width = size + "px";
     stage.style.height = size / aspect + "px";
     stage.style.left = Math.max(left, (w - size) / 2) + "px";
-    stage.style.top = (height - size / aspect) / 2 + "px";
+    stage.style.top = Math.max(top, (height - size / aspect) / 2) + "px";
   }
 
   function press(event) {
@@ -97,8 +119,14 @@
   let allowed = !!sensor && !needsPermission;
   if (!sensor) intro.querySelector("small").textContent = "Tilt unavailable. Use arrow keys to balance.";
 
+  // Some touchscreen laptops report a coarse primary pointer. Require a mobile
+  // browser as well, and opt hybrids and unknown devices out by default.
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
   function setInputMode() {
-    touch = coarse.matches && !keyboard;
+    touch = preference ?? (mobile && coarse.matches && !desktopPointer.matches && !keyboard);
+    toggle.setAttribute("aria-pressed", String(touch));
+    toggle.title = touch ? "Hide touch controls" : "Show touch controls";
     reset();
     body.classList.toggle("touch", touch);
     body.classList.toggle("needs-permission", touch && needsPermission);
@@ -111,7 +139,7 @@
   }
 
   // Safari requires this call in the click itself, before any asynchronous work.
-  enable.addEventListener("click", async () => {
+  async function requestTilt() {
     enable.disabled = true;
     try {
       allowed = await sensor.requestPermission() === "granted";
@@ -121,6 +149,23 @@
     needsPermission = false;
     if (!allowed) intro.querySelector("small").textContent = "Tilt blocked. Use arrow keys to balance.";
     setInputMode();
+  }
+  enable.addEventListener("click", requestTilt);
+
+  // Keep the toggle out of Unity's click-to-start and keyboard input.
+  toggle.addEventListener("pointerdown", event => event.preventDefault());
+  toggle.addEventListener("click", () => {
+    preference = !touch;
+    try {
+      localStorage.setItem(preferenceKey, preference ? "on" : "off");
+    } catch {
+      // Retain the in-memory override for the rest of this page visit.
+    }
+    setInputMode();
+    document.getElementById("unity-canvas").focus({ preventScroll: true });
+    if (touch && needsPermission && body.dataset.screen && body.dataset.screen !== "title") {
+      requestTilt();
+    }
   });
 
   recalibrate.addEventListener("click", () => {
@@ -145,12 +190,28 @@
   else window.addEventListener("orientationchange", reset);
   window.addEventListener("resize", fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(safe);
-  coarse.addListener(setInputMode);
-  // Primary pointer only. A touchscreen on a laptop does not imply phone UI.
-  window.addEventListener("keydown", () => {
-    keyboard = true;
-    setInputMode();
-  }, { capture: true, once: true });
+
+  function detectPointer() {
+    if (preference === null) setInputMode();
+  }
+  coarse.addListener(detectPointer);
+  desktopPointer.addListener(detectPointer);
+  window.addEventListener("keydown", event => {
+    if (event.target === toggle && (event.key === " " || event.key === "Enter")) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    if (preference === null && !keyboard) {
+      keyboard = true;
+      setInputMode();
+    }
+    // With touch pinned on, VirtualKeys accepts only template presses on the
+    // intro screens. Keep "press any key" working without dismissing the pad.
+    const screen = body.dataset.screen;
+    if (touch && !portrait.matches && !event.repeat && (screen === "title" || screen === "story")) {
+      pressed |= Number(intro.dataset.key);
+    }
+  }, true);
   setInputMode();
 
   // Unity polls once before gameplay Update. Latch short taps until that read.

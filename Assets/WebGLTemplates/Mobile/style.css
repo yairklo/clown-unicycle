@@ -3,6 +3,7 @@
   --ink: #222124;
   --gold: #ffca54;
   --size: clamp(48px, min(18vh, 10vw), 88px);
+  --toggle-size: 44px;
   --edge: clamp(10px, 3.5vmin, 26px);
 }
 
@@ -47,6 +48,26 @@ button {
   cursor: pointer;
 }
 button * { pointer-events: none; }
+#touch-toggle {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: var(--toggle-size);
+  height: var(--toggle-size);
+  border-radius: 50%;
+  color: #b6b2ac;
+}
+#touch-toggle svg {
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  background: var(--ink);
+  border: 1px solid #504d53;
+  border-radius: 50%;
+}
+#touch-toggle[aria-pressed="true"] { color: var(--gold); }
+#touch-toggle:hover svg, #touch-toggle:focus-visible svg { border-color: currentColor; }
+
 #intro, #enable-tilt, #pad, #next, #resume, #recalibrate, #tilt-status,
 #paused, #rotate, .touch #keyboard-hint { display: none; }
 .touch[data-screen="title"]:not(.needs-permission) #intro,
@@ -123,7 +144,7 @@ button * { pointer-events: none; }
 .sides #next {
   position: absolute;
   left: 0;
-  top: 0;
+  top: calc(var(--toggle-size) + 6px);
   width: calc(var(--size) * 2.14);
 }
 .sides #pause { position: absolute; right: 0; top: 0; }
