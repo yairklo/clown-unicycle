@@ -1,7 +1,13 @@
 // Screen-relative roll, in degrees. The virtual keys are the same left/right
 // arrows that the tutorial, unfreeze check and stabilizer read on the keyboard.
 class TiltBalance {
-  constructor() {
+  constructor(options, now) {
+    // Live object: the settings bar changes it while the game runs.
+    this.options = options || {
+      response: "switch", full: 18, dead: 5, curve: 1, strength: 100,
+      smooth: 65, predict: 0, drift: "off", invert: false
+    };
+    this.now = now || (() => performance.now());
     this.reset();
   }
 
@@ -14,8 +20,14 @@ class TiltBalance {
   calibrate() {
     this.neutral = this.sample;
     this.filtered = 0;
-    this.key = 0;
-    this.lastRead = performance.now();
+    this.rate = 0;
+    this.value = 0;  // degrees from neutral after smoothing and look-ahead
+    this.level = 0;  // signed share of the full balancing force, -1 to 1
+    this.side = 0;
+    this.carry = 0;
+    this.lean = 0;
+    this.edge = 0;   // key of a deliberate lean, used to restart after a fall
+    this.lastRead = this.now();
   }
 
   update(event) {
@@ -40,19 +52,65 @@ class TiltBalance {
     this.angle = angle;
   }
 
-  // Smooth at the game's polling rate, even if the platform sends samples only
-  // on change. Engage at 5 degrees and release at 3 to avoid chatter.
+  // Smooth at the polling rate, even if the platform sends samples only on change.
+  advance() {
+    if (this.neutral === null) return;
+    const o = this.options;
+    const now = this.now();
+    const dt = Math.max(0, now - this.lastRead);
+    this.lastRead = now;
+    if (dt) {
+      const before = this.filtered;
+      const weight = o.smooth > 0 ? 1 - Math.exp(-dt / o.smooth) : 1;
+      this.filtered += weight * (this.sample - this.neutral - this.filtered);
+      this.rate += (1 - Math.exp(-dt / 40)) * ((this.filtered - before) / dt - this.rate);
+      // Optionally let neutral follow the way the player's grip slowly shifts.
+      if (o.drift !== "off") {
+        const step = this.filtered * (1 - Math.exp(-dt / (o.drift === "fast" ? 12000 : 40000)));
+        this.neutral += step;
+        this.filtered -= step;
+      }
+    }
+    const value = (this.filtered + this.rate * o.predict) * (o.invert ? -1 : 1);
+    this.value = value;
+
+    let level;
+    if (o.response === "gradual") {
+      const reach = (Math.abs(value) - o.dead) / Math.max(1, o.full - o.dead);
+      level = reach > 0 ? Math.sign(value) * Math.pow(Math.min(1, reach), o.curve) : 0;
+    } else {
+      // Engage at the edge of the dead zone and release at 60% of it, so the
+      // key doesn't chatter.
+      this.side = this.hold(this.side, value, o.dead);
+      level = this.side;
+    }
+    this.level = level * o.strength / 100;
+
+    this.lean = this.hold(this.lean, value, Math.max(5, o.dead));
+    this.edge = this.lean < 0 ? 4 : this.lean > 0 ? 8 : 0;
+  }
+
+  hold(side, value, on) {
+    if (value <= -on && value < 0) return -1;
+    if (value >= on && value > 0) return 1;
+    if ((side < 0 && value > -on * 0.6) || (side > 0 && value < on * 0.6)) return 0;
+    return side;
+  }
+
+  // The game only knows "arrow held" or "not held". Partial force is made by
+  // holding the arrow on a matching share of frames, spread evenly. The clown's
+  // inertia averages them into a steady, weaker push.
   read() {
     if (this.neutral === null) return 0;
-    const now = performance.now();
-    const weight = 1 - Math.exp(-(now - this.lastRead) / 65);
-    this.lastRead = now;
-    this.filtered += weight * (this.sample - this.neutral - this.filtered);
-
-    if (this.filtered <= -5) this.key = 4;
-    else if (this.filtered >= 5) this.key = 8;
-    else if ((this.key === 4 && this.filtered > -3) ||
-             (this.key === 8 && this.filtered < 3)) this.key = 0;
-    return this.key;
+    this.advance();
+    if (!this.level) {
+      this.carry = 0;
+      return 0;
+    }
+    if (this.carry * this.level < 0) this.carry = 0;
+    this.carry += this.level;
+    if (Math.abs(this.carry) < 0.999) return 0;
+    this.carry -= Math.sign(this.level);
+    return this.level < 0 ? 4 : 8;
   }
 }

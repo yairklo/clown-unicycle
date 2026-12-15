@@ -5,8 +5,11 @@
   const safe = document.getElementById("safe");
   const stage = document.getElementById("stage");
   const pad = document.getElementById("pad");
-  const move = document.getElementById("move");
-  const jump = document.getElementById("jump");
+  const zones = document.getElementById("zones");
+  const discs = {};
+  for (const id of ["left", "right", "jump-left", "jump-right", "pause"]) discs[id] = document.getElementById(id);
+  const settings = window.clownSettings;
+  const options = settings.values;
   const intro = document.getElementById("intro");
   const enable = document.getElementById("enable-tilt");
   const recalibrate = document.getElementById("recalibrate");
@@ -18,7 +21,7 @@
   const desktopPointer = window.matchMedia("(any-pointer: fine), (any-hover: hover)");
   const coarse = window.matchMedia("(pointer: coarse)");
   const portrait = window.matchMedia("(orientation: portrait)");
-  const tilt = new TiltBalance();
+  const tilt = new TiltBalance(options, settings.realNow);
   const fingers = new Map();
   let preference = null;
   try {
@@ -30,82 +33,216 @@
   let touch = false;
   let keyboard = false;
   let blurred = false;
-  let held = 0;
   let pressed = 0;
-  let lastBalance = 0;
+  let lastLean = 0;
+  let pauseWanted = null;
+  let editing = false;
 
-  // Maximize the 16:9 scene inside the safe area. Reserve the smaller amount of
-  // space needed for controls beside or below it. Never cover the playfield.
+  // Default spots: move left on the left, move right on the right, Jump above.
+  function defaultSpot(id, size, w, h, edge) {
+    const side = id === "left" || id === "jump-left" ? edge + size / 2 : w - edge - size / 2;
+    if (id === "pause") return [w - edge / 2 - discs.pause.offsetWidth / 2, edge / 2 + discs.pause.offsetHeight / 2];
+    const bottom = h - edge - size / 2;
+    return [side, id === "left" || id === "right" ? bottom : bottom - size * 1.2];
+  }
+
+  // Place the buttons, then give the 16:9 scene the largest space that keeps it
+  // clear of them. With "overlay" on, or without buttons, it fills the screen.
   function fit() {
     const aspect = 16 / 9;
     const w = safe.clientWidth;
     const h = safe.clientHeight;
-    let width = w;
-    let height = h;
-    let left = 0;
-    if (pad.offsetWidth && !portrait.matches) {
-      const gap = pad.offsetLeft * 2;
-      const sideWidth = w - move.offsetWidth - jump.offsetWidth - 2 * gap;
-      const bottomHeight = h - jump.offsetHeight - gap;
-      const sides = sideWidth >= bottomHeight * aspect;
-      pad.classList.toggle("sides", sides);
-      if (sides) {
-        left = move.offsetWidth + gap;
-        width = sideWidth;
-      } else {
-        height = bottomHeight;
+    const playing = touch && !portrait.matches && pad.offsetParent !== null;
+    const withButtons = playing && options.scheme === "buttons";
+    let best = null;
+    const consider = (left, top, right, bottom) => {
+      const size = Math.max(0, Math.min(w - left - right, (h - top - bottom) * aspect));
+      if (best && size <= best.size) return;
+      // Centre on the screen where that stays clear of the reserved edges.
+      const x = Math.min(Math.max(left, (w - size) / 2), w - right - size);
+      const y = Math.min(Math.max(top, (h - size / aspect) / 2), h - bottom - size / aspect);
+      best = { size, x, y };
+    };
+
+    const corner = {
+      x: pageControls.offsetLeft * 2 + pageControls.offsetWidth,
+      y: pageControls.offsetTop * 2 + pageControls.offsetHeight
+    };
+    if (playing) {
+      const size = Math.round(Math.min(
+        Math.min(88, Math.max(48, Math.min(innerHeight * 0.18, innerWidth * 0.1))) * options.size / 100, h * 0.26));
+      const edge = Math.min(26, Math.max(10, Math.min(innerWidth, innerHeight) * 0.035));
+      pad.style.setProperty("--size", size + "px");
+      let left = corner.x, right = 0, bottom = 0;
+      for (const id in discs) {
+        const disc = discs[id];
+        if (!disc.offsetWidth) continue;
+        const spot = options.positions[id];
+        const [x, y] = spot ? [spot[0] * w, spot[1] * h] : defaultSpot(id, size, w, h, edge);
+        const rx = disc.offsetWidth / 2;
+        const ry = disc.offsetHeight / 2;
+        const cx = Math.min(Math.max(x, rx), w - rx);
+        const cy = Math.min(Math.max(y, ry), h - ry);
+        disc.style.left = cx - rx + "px";
+        disc.style.top = cy - ry + "px";
+        // A button dragged into the middle is meant to sit on the picture.
+        if (cx < w * 0.25) left = Math.max(left, cx + rx + 8);
+        else if (cx > w * 0.75) right = Math.max(right, w - cx + rx + 8);
+        if (id !== "pause" && cy > h * 0.5) bottom = Math.max(bottom, h - cy + ry + 8);
       }
-    }
-    // The side layout already has a left gutter. Otherwise fit the actual
-    // button group into whichever margin costs less of the 16:9 picture.
-    let top = 0;
-    if (!left) {
-      const cornerWidth = pageControls.offsetLeft * 2 + pageControls.offsetWidth;
-      const cornerHeight = pageControls.offsetTop * 2 + pageControls.offsetHeight;
-      if (w - cornerWidth >= (height - cornerHeight) * aspect) {
-        width -= cornerWidth;
-        left = cornerWidth;
-      } else {
-        top = cornerHeight;
+      if (!withButtons || options.overlay) consider(0, 0, 0, 0);
+      else {
+        consider(left, 0, right, 0);
+        consider(corner.x, 0, corner.x, bottom);
       }
+    } else {
+      // Keep the corner buttons clear in whichever margin costs less.
+      consider(corner.x, 0, 0, 0);
+      consider(0, corner.y, 0, 0);
     }
-    const size = Math.max(0, Math.min(width, (height - top) * aspect));
-    stage.style.width = size + "px";
-    stage.style.height = size / aspect + "px";
-    stage.style.left = Math.max(left, (w - size) / 2) + "px";
-    stage.style.top = Math.max(top, (height - size / aspect) / 2) + "px";
+    stage.style.width = best.size + "px";
+    stage.style.height = best.size / aspect + "px";
+    stage.style.left = best.x + "px";
+    stage.style.top = best.y + "px";
+  }
+
+  // Each finger holds its own keys. The same key can be held by several.
+  function held() {
+    let keys = 0;
+    for (const finger of fingers.values()) keys |= finger.keys;
+    return keys;
+  }
+
+  function highlight() {
+    const on = new Set();
+    for (const finger of fingers.values()) {
+      if (finger.element) on.add(finger.element);
+      if (finger.over) on.add(finger.over);
+    }
+    for (const element of document.querySelectorAll("[data-key]")) element.classList.toggle("held", on.has(element));
+    const keys = held();
+    document.getElementById("zone-left").classList.toggle("held", !!(keys & 1));
+    document.getElementById("zone-right").classList.toggle("held", !!(keys & 2));
+  }
+
+  function flashJump() {
+    const zone = document.getElementById("zone-jump");
+    zone.classList.remove("flash");
+    void zone.offsetWidth;
+    zone.classList.add("flash");
+  }
+
+  function accepts(event) {
+    return touch && !portrait.matches && !editing && event.button === 0;
   }
 
   function press(event) {
-    if (!touch || portrait.matches || event.button !== 0) return;
+    if (!accepts(event)) return;
     event.preventDefault();
     const button = event.currentTarget;
-    button.setPointerCapture(event.pointerId);
-    fingers.set(event.pointerId, button);
     const key = Number(button.dataset.key);
-    if (!(held & key)) pressed |= key;
-    held |= key;
-    button.classList.add("held");
+    if (key === 64) pauseWanted = null;
+    button.setPointerCapture(event.pointerId);
+    if (!(held() & key)) pressed |= key;
+    fingers.set(event.pointerId, { keys: key, element: button });
+    highlight();
+  }
+
+  function pressZone(event) {
+    const screen = body.dataset.screen;
+    if (!accepts(event) || (screen !== "tutorial" && screen !== "playing")) return;
+    event.preventDefault();
+    zones.setPointerCapture(event.pointerId);
+    const finger = { zone: true, keys: 0, armed: true, base: event.clientY, since: event.timeStamp, moved: event.timeStamp };
+    if (options.scheme === "zones" && event.clientY < lineY()) {
+      finger.above = true;
+      pressed |= 16;
+      flashJump();
+    } else {
+      steer(finger, event.clientX);
+    }
+    fingers.set(event.pointerId, finger);
+    highlight();
+  }
+
+  // Zones are split over the whole screen, notch margins included.
+  function playWidth() { return zones.clientWidth; }
+  function lineY() { return zones.clientHeight * options.line / 100; }
+
+  function steer(finger, x) {
+    const middle = playWidth() / 2;
+    // A resting thumb near the middle shouldn't flicker between directions.
+    if (finger.keys && Math.abs(x - middle) < 16) return;
+    const key = x < middle ? 1 : 2;
+    if (finger.keys !== key && !(held() & key)) pressed |= key;
+    finger.keys = key;
+  }
+
+  function slide(event) {
+    const finger = fingers.get(event.pointerId);
+    if (!finger) return;
+    if (finger.zone) {
+      if (options.scheme === "zones") {
+        // Sliding up over the line jumps and keeps riding the same way.
+        const line = lineY();
+        if (!finger.above && event.clientY < line - 8) {
+          finger.above = true;
+          pressed |= 16;
+          flashJump();
+        } else if (finger.above && event.clientY > line + 8) {
+          finger.above = false;
+        }
+        if (!finger.above) steer(finger, event.clientX);
+      } else {
+        steer(finger, event.clientX);
+        flick(finger, event);
+      }
+      highlight();
+    } else if (options.slide && (finger.keys & 3)) {
+      // Roll the thumb from a move button onto Jump without letting go.
+      const over = [discs["jump-left"], discs["jump-right"]].find(button => {
+        const box = button.getBoundingClientRect();
+        return box.width && event.clientX >= box.left && event.clientX <= box.right &&
+          event.clientY >= box.top && event.clientY <= box.bottom;
+      });
+      if (over && !finger.over) pressed |= 16;
+      finger.over = over;
+      highlight();
+    }
+  }
+
+  // A quick upward flick anywhere jumps. Slow drift of a resting thumb doesn't.
+  function flick(finger, event) {
+    const y = event.clientY;
+    const time = event.timeStamp;
+    const restart = () => { finger.armed = true; finger.base = y; finger.since = time; };
+    if (!finger.armed) {
+      // One jump per flick: wait for the thumb to dip back or rest.
+      finger.top = Math.min(finger.top, y);
+      if (y > finger.top + 8 || time - finger.moved > 150) restart();
+    } else if (y >= finger.base || time - finger.since > 250) {
+      restart();
+    } else if (finger.base - y >= options.flick) {
+      finger.armed = false;
+      finger.top = y;
+      pressed |= 16;
+      flashJump();
+    }
+    finger.moved = time;
   }
 
   function release(event) {
-    const button = fingers.get(event.pointerId);
-    if (!button) return;
+    const finger = fingers.get(event.pointerId);
+    if (!finger) return;
     fingers.delete(event.pointerId);
-    // More than one finger may be holding the same button.
-    for (const other of fingers.values()) {
-      if (other === button) return;
-    }
-    const key = Number(button.dataset.key);
-    button.classList.remove("held");
-    held &= ~key;
-    if (event.type === "pointercancel") pressed &= ~key;
+    if (event.type === "pointercancel") pressed &= ~(finger.keys & ~held());
+    highlight();
   }
 
   function clear() {
-    for (const button of fingers.values()) button.classList.remove("held");
     fingers.clear();
-    held = pressed = lastBalance = 0;
+    highlight();
+    pressed = lastLean = 0;
   }
 
   function reset() {
@@ -132,6 +269,7 @@
     toggle.title = touch ? "Hide touch controls" : "Show touch controls";
     reset();
     body.classList.toggle("touch", touch);
+    applyOptions();
     body.classList.toggle("needs-permission", touch && needsPermission);
     if (touch && allowed) {
       window.addEventListener("deviceorientation", sample);
@@ -140,6 +278,18 @@
     }
     fit();
   }
+
+  // Reflect the settings that the stylesheet and layout depend on.
+  function applyOptions() {
+    body.dataset.scheme = options.scheme;
+    body.dataset.jumps = options.jumps;
+    body.classList.toggle("guides", options.guides);
+    body.classList.toggle("show-meter", options.meter);
+    pad.style.setProperty("--opacity", options.opacity / 100);
+    zones.style.setProperty("--line", options.line + "%");
+    fit();
+  }
+  settings.onChange(applyOptions);
 
   // Safari requires this call in the click itself, before any asynchronous work.
   async function requestTilt() {
@@ -240,6 +390,8 @@
   for (const button of document.querySelectorAll("[data-key]")) {
     button.addEventListener("pointerdown", press);
   }
+  zones.addEventListener("pointerdown", pressZone);
+  window.addEventListener("pointermove", slide);
   window.addEventListener("pointerup", release);
   window.addEventListener("pointercancel", release);
   window.addEventListener("lostpointercapture", release);
@@ -259,8 +411,9 @@
   coarse.addListener(detectPointer);
   desktopPointer.addListener(detectPointer);
   window.addEventListener("keydown", event => {
-    if ((event.target === toggle || event.target === fullscreen) &&
-        (event.key === " " || event.key === "Enter")) {
+    // Keys typed in the settings bar never reach the game or the input mode.
+    if (event.target.closest?.("#settings, #edit-bar") ||
+        (event.target.closest?.("#page-controls") && (event.key === " " || event.key === "Enter"))) {
       event.stopImmediatePropagation();
       return;
     }
@@ -277,16 +430,29 @@
   }, true);
   setInputMode();
 
+  const isPaused = () => body.dataset.screen === "paused";
+  const canPause = () => ["tutorial", "playing", "finished", "paused"].includes(body.dataset.screen);
+
   // Unity polls once before gameplay Update. Latch short taps until that read.
   window.clownControls = {
     read() {
-      if (!touch) return 0;
+      // Unity ignores Pause in portrait, so a requested change waits for landscape.
+      let escape = 0;
+      if (pauseWanted !== null && !(touch && portrait.matches)) {
+        if (canPause() && pauseWanted !== isPaused()) escape = 64;
+        pauseWanted = null;
+      }
+      if (!touch) return escape << 8;
       if (portrait.matches) return (1 << 16) | (1 << 17);
       const screen = body.dataset.screen;
-      const balance = screen === "tutorial" || screen === "playing" ? tilt.read() : 0;
-      pressed |= balance & ~lastBalance;
-      lastBalance = balance;
-      const state = held | balance | (pressed << 8) | (1 << 16);
+      const active = screen === "tutorial" || screen === "playing";
+      const balance = active ? tilt.read() : 0;
+      const lean = active ? tilt.edge : 0;
+      // A fresh press of any key restarts the clown after a fall. Balance pulses
+      // aren't presses. Only a clear lean is, unless the player prefers a touch.
+      if (options.restart === "tilt") pressed |= lean & ~lastLean;
+      lastLean = lean;
+      const state = held() | balance | ((pressed | escape) << 8) | (1 << 16);
       pressed = 0;
       return state;
     },
@@ -295,8 +461,8 @@
       const previous = body.dataset.screen;
       // Preserve held gameplay buttons across the last tutorial step.
       if (screen === "playing" && previous === "tutorial") {
-        for (const [pointerId, button] of fingers) {
-          if (button.id === "next") release({ pointerId });
+        for (const [pointerId, finger] of fingers) {
+          if (finger.element?.id === "next") release({ pointerId });
         }
       } else {
         clear();
@@ -311,14 +477,50 @@
       body.dataset.screen = screen;
       intro.querySelector("span").textContent = screen === "title" ? "Tap to start" : "Tap to continue";
       fit();
+      if (screen !== previous && (screen === "tutorial" || screen === "playing") && previous !== "paused") {
+        body.classList.add("teach");
+        setTimeout(() => body.classList.remove("teach"), 3500);
+      }
+      for (const listener of screenListeners) listener(screen);
     }
   };
 
-  const prevent = event => event.preventDefault();
+  // For the settings bar.
+  const screenListeners = [];
+  window.clownUI = {
+    tilt,
+    discs,
+    get paused() { return isPaused(); },
+    get canPause() { return canPause(); },
+    get touch() { return touch; },
+    onScreen(listener) { screenListeners.push(listener); },
+    setPaused(value) { pauseWanted = value; },
+    setPanel(open) {
+      body.classList.toggle("panel-open", open);
+      clear();
+      fit();
+    },
+    setEditing(on) {
+      editing = on;
+      body.classList.toggle("editing", on);
+      clear();
+      fit();
+    },
+    calibrate() {
+      tilt.calibrate();
+      return tilt.neutral !== null;
+    },
+    showHint,
+    fit
+  };
+
+  const prevent = event => {
+    if (!event.target.closest?.("#settings")) event.preventDefault();
+  };
   for (const type of ["contextmenu", "touchmove", "gesturestart", "gesturechange"]) {
     document.addEventListener(type, prevent, { passive: false });
   }
   document.addEventListener("wheel", event => {
-    if (event.ctrlKey) prevent(event);
+    if (event.ctrlKey) event.preventDefault();
   }, { passive: false });
 })();
