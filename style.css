@@ -263,6 +263,23 @@ button * { pointer-events: none; }
 .guides #zone-jump.flash { animation: zone-flash .35s; }
 @keyframes zone-flash { from { opacity: .7; background: #ffca5430; } to { opacity: 0; background: transparent; } }
 
+/* Swipe has no Jump button to point at, so the tutorial spells it out. */
+#zones #swipe-hint {
+  left: 50%;
+  top: 25%;
+  transform: translateX(-50%);
+  padding: .45em 1em;
+  border-radius: 999px;
+  background: #222124d9;
+  color: var(--gold);
+  font-size: 15px;
+  text-transform: none;
+  white-space: nowrap;
+}
+body:not([data-scheme="swipe"]) #zones #swipe-hint { display: none; }
+[data-screen="tutorial"] #zones #swipe-hint { opacity: 1; }
+[data-screen="tutorial"] #zones #zone-left, [data-screen="tutorial"] #zones #zone-right { opacity: .6; }
+
 /* On entering a level, in the bar and in the editor: unmistakable. */
 .teach #zones > *, .panel-open #zones > *, .editing #zones > * { opacity: 1 !important; }
 .teach #zone-jump, .panel-open #zone-jump, .editing #zone-jump { background: #ffca5426; }

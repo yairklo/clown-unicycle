@@ -1,26 +1,27 @@
-// Player-tunable values, saved on the device. Defaults reproduce the original
-// tilt feel, so nothing changes until a slider is touched.
+// Player-tunable values, saved on the device. The defaults are the "gradual"
+// tilt preset and the swipe scheme.
 (() => {
   "use strict";
 
   const storageKey = "clown-unicycle.settings";
+  const version = 2;
 
   // [default, min, max] for numbers, [default, ...choices] for text, or a boolean.
   const schema = {
-    response: ["switch", "switch", "gradual"],
-    full: [18, 4, 45],        // degrees of tilt that give full force (gradual)
-    dead: [5, 0, 12],         // degrees around neutral that do nothing
+    response: ["gradual", "switch", "gradual"],
+    full: [16, 4, 45],        // degrees of tilt that give full force (gradual)
+    dead: [2, 0, 12],         // degrees around neutral that do nothing
     curve: [1.2, 0.5, 2.5],   // >1 is gentler near neutral (gradual)
     strength: [100, 20, 100], // percent of the game's balancing force
-    smooth: [65, 0, 300],     // ms of sensor smoothing
-    predict: [0, 0, 250],     // ms of looking ahead along the current motion
+    smooth: [50, 0, 300],     // ms of sensor smoothing
+    predict: [40, 0, 250],     // ms of looking ahead along the current motion
     drift: ["off", "off", "slow", "fast"],
     invert: false,
     restart: ["tilt", "tilt", "touch"],
     speed: [100, 50, 120],    // percent of real time
     meter: false,
 
-    scheme: ["buttons", "buttons", "zones", "swipe"],
+    scheme: ["swipe", "buttons", "zones", "swipe"],
     size: [100, 70, 150],
     opacity: [87, 20, 100],
     jumps: ["both", "both", "right", "left"],
@@ -72,15 +73,27 @@
 
   function changed() {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(values));
+      localStorage.setItem(storageKey, JSON.stringify({ ...values, version }));
     } catch {
       // Private browsing: keep the values for this visit only.
     }
     for (const listener of listeners) listener(values);
   }
 
+  // The first version saved every value, so an untouched original tilt or button
+  // scheme in it is the old default, not a choice. Let the new defaults apply.
+  function upgrade(saved) {
+    if (!saved || typeof saved !== "object" || saved.version >= version) return saved;
+    const kept = { ...saved };
+    if (Object.keys(presets.original).every(key => saved[key] === presets.original[key])) {
+      for (const key in presets.gradual) delete kept[key];
+    }
+    if (saved.scheme === "buttons") delete kept.scheme;
+    return kept;
+  }
+
   try {
-    load(JSON.parse(localStorage.getItem(storageKey)));
+    load(upgrade(JSON.parse(localStorage.getItem(storageKey))));
   } catch {
     // Missing or damaged storage falls back to the defaults.
   }
