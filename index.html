@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <title>MoreThanAClown</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -26,27 +26,31 @@
       <button id="enable-tilt"><span class="ticket">Tap to enable tilt</span></button>
     </div>
 
-    <div id="pad">
-      <div id="move">
-        <button class="disc" data-key="1" aria-label="Move left"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg>Left</button>
-        <button class="disc right" data-key="2" aria-label="Move right"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg>Right</button>
-      </div>
-      <div id="tools">
-        <button id="next" class="ticket" data-key="32">Next</button>
-        <button id="pause" class="disc" data-key="64" aria-label="Pause">
-          <svg viewBox="0 0 40 40" fill="currentColor"><rect x="6" y="4" width="10" height="32" rx="2"/><rect x="24" y="4" width="10" height="32" rx="2"/></svg>
-        </button>
-      </div>
-      <button id="jump" class="disc" data-key="16">
-        <svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>
-        Jump
-      </button>
+    <!-- Whole-screen touch input for the zone and swipe schemes. -->
+    <div id="zones" aria-hidden="true">
+      <div id="zone-jump"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>Jump</div>
+      <div id="zone-left"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg>Left</div>
+      <div id="zone-right"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(180 20 20)"/></svg>Right</div>
+      <div id="zone-line"><span>Drag the line</span></div>
     </div>
+
+    <div id="pad">
+      <button id="left" class="disc" data-key="1" aria-label="Move left"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg>Left</button>
+      <button id="right" class="disc" data-key="2" aria-label="Move right"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(180 20 20)"/></svg>Right</button>
+      <button id="jump-left" class="disc jump" data-key="16"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>Jump</button>
+      <button id="jump-right" class="disc jump" data-key="16"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>Jump</button>
+      <button id="pause" class="disc" data-key="64" aria-label="Pause">
+        <svg viewBox="0 0 40 40" fill="currentColor"><rect x="6" y="4" width="10" height="32" rx="2"/><rect x="24" y="4" width="10" height="32" rx="2"/></svg>
+      </button>
+      <button id="next" class="ticket" data-key="32">Next</button>
+    </div>
+    <button id="game-meter" class="meter" type="button" aria-label="Recalibrate tilt"></button>
 
     <div id="paused" class="curtain">
       <h1>Paused</h1>
       <button id="resume" class="ticket" data-key="64">Resume</button>
       <button id="recalibrate" class="ticket">Recalibrate</button>
+      <button id="open-settings" class="ticket" type="button">Settings</button>
       <p id="tilt-status" role="status"></p>
       <p id="keyboard-hint">Press Esc to resume</p>
     </div>
@@ -76,12 +80,22 @@
           <path class="shrink" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
         </svg>
       </button>
+      <button id="settings-toggle" type="button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9m5 0h2M4 12h2m5 0h9M4 17h7m5 0h4"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="12" r="2.3"/><circle cx="13.5" cy="17" r="2.3"/>
+        </svg>
+      </button>
     </div>
     <div id="fullscreen-hint" role="status"></div>
+    <div id="countdown" role="status"></div>
+    <div id="edit-bar"></div>
   </main>
+  <aside id="settings" aria-label="Settings" hidden></aside>
 
-  <script src="tilt.js"></script>
-  <script src="controls.js"></script>
+  <script src="settings.js?v=3"></script>
+  <script src="tilt.js?v=3"></script>
+  <script src="controls.js?v=3"></script>
+  <script src="panel.js?v=3"></script>
   <script>
     const canvas = document.getElementById("unity-canvas");
     const loading = document.getElementById("loading");
