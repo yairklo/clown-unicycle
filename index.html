@@ -103,9 +103,9 @@
     const progress = loading.querySelector("progress");
     const build = "Build/";
     const config = {
-      dataUrl: build + "clown-fullscreen-webgl.data.unityweb",
-      frameworkUrl: build + "clown-fullscreen-webgl.framework.js.unityweb",
-      codeUrl: build + "clown-fullscreen-webgl.wasm.unityweb",
+      dataUrl: build + "clown-settings-webgl.data.unityweb",
+      frameworkUrl: build + "clown-settings-webgl.framework.js.unityweb",
+      codeUrl: build + "clown-settings-webgl.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "MoreThanAClown",
@@ -120,7 +120,7 @@
     }
 
     const loader = document.createElement("script");
-    loader.src = build + "clown-fullscreen-webgl.loader.js";
+    loader.src = build + "clown-settings-webgl.loader.js";
     loader.onerror = failed;
     loader.onload = function () {
       createUnityInstance(canvas, config, value => progress.value = value)
