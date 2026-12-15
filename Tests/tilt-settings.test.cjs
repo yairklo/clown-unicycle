@@ -76,13 +76,13 @@ function settings(saved) {
 }
 
 test("damaged or out-of-range saved settings are repaired", () => {
-  assert.equal(settings("{broken").settings.values.response, "switch");
+  assert.equal(settings("{broken").settings.values.response, "gradual");
   const { values } = settings(JSON.stringify({
     full: 900, dead: "x", scheme: "constructor", slide: 1, positions: { left: [0.2, 0.5], right: [5, 0], other: [0, 0] }
   })).settings;
   assert.equal(values.full, 45);
-  assert.equal(values.dead, 5);
-  assert.equal(values.scheme, "buttons");
+  assert.equal(values.dead, 2);
+  assert.equal(values.scheme, "swipe");
   assert.equal(values.slide, true);
   assert.equal(JSON.stringify(values.positions), '{"left":[0.2,0.5]}');
 });
@@ -99,4 +99,28 @@ test("game speed scales Unity's clock without a jump, and settings persist", () 
   assert.equal(box.stored().speed, 50);
   box.settings.preset("gradual");
   assert.equal(box.settings.activePreset(), "gradual");
+});
+
+test("gradual and swipe are the defaults, also for untouched first-version settings", () => {
+  const fresh = settings(null).settings;
+  assert.equal(fresh.activePreset(), "gradual");
+  assert.equal(fresh.values.scheme, "swipe");
+
+  const original = { response: "switch", dead: 5, full: 18, curve: 1.2, strength: 100, smooth: 65, predict: 0 };
+  const old = settings(JSON.stringify({ ...original, scheme: "buttons", size: 120 })).settings;
+  assert.equal(old.activePreset(), "gradual");
+  assert.equal(old.values.scheme, "swipe");
+  assert.equal(old.values.size, 120);
+
+  const tuned = settings(JSON.stringify({ ...original, dead: 7, scheme: "zones" })).settings.values;
+  assert.equal(tuned.response, "switch");
+  assert.equal(tuned.dead, 7);
+  assert.equal(tuned.scheme, "zones");
+
+  const chosen = settings(null);
+  chosen.settings.set({ scheme: "buttons" });
+  chosen.settings.preset("original");
+  const again = settings(JSON.stringify(chosen.stored())).settings;
+  assert.equal(again.values.scheme, "buttons");
+  assert.equal(again.activePreset(), "original");
 });

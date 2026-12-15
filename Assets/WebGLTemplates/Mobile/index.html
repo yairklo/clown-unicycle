@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <title>{{{ PRODUCT_NAME }}}</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -31,6 +31,7 @@
       <div id="zone-jump"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>Jump</div>
       <div id="zone-left"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg>Left</div>
       <div id="zone-right"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(180 20 20)"/></svg>Right</div>
+      <div id="swipe-hint">Flick up anywhere to jump</div>
       <div id="zone-line"><span>Drag the line</span></div>
     </div>
 
@@ -92,10 +93,10 @@
   </main>
   <aside id="settings" aria-label="Settings" hidden></aside>
 
-  <script src="settings.js?v=3"></script>
-  <script src="tilt.js?v=3"></script>
-  <script src="controls.js?v=3"></script>
-  <script src="panel.js?v=3"></script>
+  <script src="settings.js?v=4"></script>
+  <script src="tilt.js?v=4"></script>
+  <script src="controls.js?v=4"></script>
+  <script src="panel.js?v=4"></script>
   <script>
     const canvas = document.getElementById("unity-canvas");
     const loading = document.getElementById("loading");
