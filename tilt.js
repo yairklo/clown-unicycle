@@ -8,17 +8,36 @@ class TiltBalance {
       smooth: 65, predict: 0, drift: "off", invert: false
     };
     this.now = now || (() => performance.now());
+    this.chosen = null;  // the player's own balance point, in degrees
     this.reset();
   }
 
+  // Forget the sensor, for example while the page is hidden. A balance point the
+  // player chose survives until they choose another.
   reset() {
     this.angle = null;
     this.sample = null;
+    this.history = [];
     this.calibrate();
   }
 
+  // The player says "this is level". Use the moment before the tap, because the
+  // tap itself nudges the phone.
+  setLevel() {
+    if (this.sample === null) return false;
+    const now = this.now();
+    const held = this.history.filter(([time]) => now - time <= 500);
+    const steady = held.filter(([time]) => now - time >= 80);
+    const used = steady.length ? steady : held;
+    this.chosen = used.length
+      ? used.reduce((sum, [, angle]) => sum + angle, 0) / used.length
+      : this.sample;
+    this.calibrate();
+    return true;
+  }
+
   calibrate() {
-    this.neutral = this.sample;
+    this.neutral = this.sample === null ? null : this.chosen ?? this.sample;
     this.filtered = 0;
     this.rate = 0;
     this.value = 0;  // degrees from neutral after smoothing and look-ahead
@@ -48,8 +67,12 @@ class TiltBalance {
     }
 
     this.sample = Math.asin(down) / radians;
+    if (angle !== this.angle) this.history = [];
     if (this.neutral === null || angle !== this.angle) this.calibrate();
     this.angle = angle;
+    const now = this.now();
+    this.history.push([now, this.sample]);
+    while (now - this.history[0][0] > 500) this.history.shift();
   }
 
   // Smooth at the polling rate, even if the platform sends samples only on change.

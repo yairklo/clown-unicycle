@@ -190,7 +190,7 @@
   }
 
   function calibrate() {
-    ui.showHint(ui.calibrate() ? "Neutral position saved." : "No tilt signal");
+    ui.showHint(ui.calibrate() ? "Balance set." : "No tilt signal");
   }
 
   // ---- Bar ------------------------------------------------------------------
@@ -237,7 +237,7 @@
     "invert", "restart", "speed", "meter"];
   balance.append(
     panelMeter, readout,
-    wide("Set this as level", calibrate, null, true),
+    wide("Set balance", calibrate, null, true),
     presetRow.element,
     choice("response", "Response", "Gradual pushes harder the further you tilt. On/off gives the full push as soon as you leave the dead zone.",
       [["switch", "On/off"], ["gradual", "Gradual"]]),
@@ -251,7 +251,7 @@
     choice("drift", "Level follows your grip", "Corrects itself as your hands slowly shift",
       [["off", "Off"], ["slow", "Slow"], ["fast", "Fast"]]),
     choice("restart", "Restart after a fall", "", [["tilt", "Tilt or touch"], ["touch", "Touch only"]]),
-    toggle("meter", "Show tilt meter in play", "Tap the meter to recalibrate"),
+    toggle("meter", "Show tilt meter in play", "Tap the meter to set balance"),
     toggle("invert", "Invert tilt"),
     wide("Reset balance settings", () => settings.reset(balanceKeys))
   );

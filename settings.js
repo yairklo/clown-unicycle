@@ -53,7 +53,7 @@
   // Button centres the player dragged, as fractions of the safe area.
   function cleanPositions(value) {
     const result = {};
-    for (const id of ["left", "right", "jump-left", "jump-right", "pause"]) {
+    for (const id of ["left", "right", "jump-left", "jump-right", "pause", "level"]) {
       const spot = value?.[id];
       if (Array.isArray(spot) && spot.length === 2 && spot.every(n => Number.isFinite(n) && n >= 0 && n <= 1)) {
         result[id] = [spot[0], spot[1]];

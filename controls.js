@@ -7,7 +7,7 @@
   const pad = document.getElementById("pad");
   const zones = document.getElementById("zones");
   const discs = {};
-  for (const id of ["left", "right", "jump-left", "jump-right", "pause"]) discs[id] = document.getElementById(id);
+  for (const id of ["left", "right", "jump-left", "jump-right", "pause", "level"]) discs[id] = document.getElementById(id);
   const settings = window.clownSettings;
   const options = settings.values;
   const intro = document.getElementById("intro");
@@ -37,11 +37,43 @@
   let lastLean = 0;
   let pauseWanted = null;
   let editing = false;
+  // Waiting for the player to mark their balance point before the tutorial.
+  let leveling = false;
+
+  // One text per tutorial step, matching the touch scheme in use.
+  const lessons = [
+    ["balance", "Tilt your phone left and right to balance"],
+    ["ride", {
+      buttons: "Hold Left or Right to ride",
+      zones: "Hold the left or right side of the screen to ride",
+      swipe: "Hold the left or right side of the screen to ride"
+    }],
+    ["both", "Now ride and tilt together"],
+    ["jump", { buttons: "Tap Jump to leap", zones: "Tap above the line to jump", swipe: "Flick up anywhere to jump" }],
+    ["ready", "You're ready! Tap Next to start"]
+  ];
+  let lesson = 0;
+  let inLessons = false;
+
+  function showLesson() {
+    body.classList.toggle("lessons", inLessons);
+    if (!inLessons) {
+      delete body.dataset.lesson;
+      return;
+    }
+    const [name, text] = lessons[Math.min(lesson, lessons.length - 1)];
+    body.dataset.lesson = name;
+    document.getElementById("lesson").textContent = text[options.scheme] ?? text;
+  }
 
   // Default spots: move left on the left, move right on the right, Jump above.
   function defaultSpot(id, size, w, h, edge) {
     const side = id === "left" || id === "jump-left" ? edge + size / 2 : w - edge - size / 2;
-    if (id === "pause") return [w - edge / 2 - discs.pause.offsetWidth / 2, edge / 2 + discs.pause.offsetHeight / 2];
+    if (id === "pause" || id === "level") {
+      const box = discs.pause;
+      const below = id === "level" ? box.offsetHeight + 10 : 0;
+      return [w - edge / 2 - box.offsetWidth / 2, edge / 2 + box.offsetHeight / 2 + below];
+    }
     const bottom = h - edge - size / 2;
     return [side, id === "left" || id === "right" ? bottom : bottom - size * 1.2];
   }
@@ -88,7 +120,7 @@
         // A button dragged into the middle is meant to sit on the picture.
         if (cx < w * 0.25) left = Math.max(left, cx + rx + 8);
         else if (cx > w * 0.75) right = Math.max(right, w - cx + rx + 8);
-        if (id !== "pause" && cy > h * 0.5) bottom = Math.max(bottom, h - cy + ry + 8);
+        if (id !== "pause" && id !== "level" && cy > h * 0.5) bottom = Math.max(bottom, h - cy + ry + 8);
       }
       if (!withButtons || options.overlay) consider(0, 0, 0, 0);
       else {
@@ -133,7 +165,7 @@
   }
 
   function accepts(event) {
-    return touch && !portrait.matches && !editing && event.button === 0;
+    return touch && !portrait.matches && !editing && !leveling && event.button === 0;
   }
 
   function press(event) {
@@ -287,6 +319,7 @@
     body.classList.toggle("show-meter", options.meter);
     pad.style.setProperty("--opacity", options.opacity / 100);
     zones.style.setProperty("--line", options.line + "%");
+    showLesson();
     fit();
   }
   settings.onChange(applyOptions);
@@ -381,11 +414,63 @@
   });
 
   recalibrate.addEventListener("click", () => {
-    tilt.calibrate();
-    status.textContent = tilt.neutral === null
-      ? "No tilt signal. Check motion permissions."
-      : "Neutral position saved.";
+    status.textContent = tilt.setLevel() ? "Balance set." : "No tilt signal. Check motion permissions.";
   });
+
+  // During play. Acts on touch down, since a click never comes while the other
+  // thumb is holding the screen.
+  discs.level.addEventListener("pointerdown", event => {
+    if (!accepts(event)) return;
+    event.preventDefault();
+    const done = tilt.setLevel();
+    showHint(done ? "Balance set." : "No tilt signal. Check motion permissions.");
+    discs.level.classList.toggle("done", done);
+    setTimeout(() => discs.level.classList.remove("done"), 900);
+  });
+
+  const levelPhone = document.getElementById("level-phone");
+  const levelText = document.getElementById("level-text");
+  const setLevel = document.getElementById("set-level");
+  let levelDone = false;
+
+  function setLeveling(on) {
+    leveling = on;
+    levelDone = false;
+    body.classList.toggle("leveling", on);
+    body.classList.remove("level-done");
+    if (on) requestAnimationFrame(drawLevel);
+  }
+
+  // The drawn phone turns with the real one, so the player sees it responding.
+  function drawLevel() {
+    if (!leveling) return;
+    if (!levelDone) {
+      const signal = tilt.sample !== null;
+      levelPhone.style.transform = `rotate(${signal ? tilt.sample.toFixed(1) : 0}deg)`;
+      levelText.textContent = signal
+        ? "Hold your phone the way you want to play. That's where the clown stands straight."
+        : "No tilt signal. Check motion permissions in your browser.";
+      setLevel.textContent = signal ? "Set balance" : "Continue";
+    }
+    requestAnimationFrame(drawLevel);
+  }
+
+  function finishLevel(event) {
+    if (event.type === "pointerdown" && event.button !== 0) return;
+    event.preventDefault();
+    if (!leveling || levelDone) return;
+    if (!tilt.setLevel()) {
+      setLeveling(false);
+      return;
+    }
+    levelDone = true;
+    body.classList.add("level-done");
+    levelPhone.style.transform = "rotate(0deg)";
+    levelText.textContent = "Balance set!";
+    setTimeout(() => setLeveling(false), 800);
+  }
+  setLevel.addEventListener("pointerdown", finishLevel);
+  setLevel.addEventListener("click", finishLevel);
 
   for (const button of document.querySelectorAll("[data-key]")) {
     button.addEventListener("pointerdown", press);
@@ -421,6 +506,8 @@
       keyboard = true;
       setInputMode();
     }
+    // Keep the lesson in step when the keyboard, not Next, moves the tutorial on.
+    if (!touch && event.key === " " && !event.repeat && body.dataset.screen === "tutorial") nextLesson();
     // With touch pinned on, VirtualKeys accepts only template presses on the
     // intro screens. Keep "press any key" working without dismissing the pad.
     const screen = body.dataset.screen;
@@ -429,6 +516,11 @@
     }
   }, true);
   setInputMode();
+
+  function nextLesson() {
+    lesson++;
+    showLesson();
+  }
 
   const isPaused = () => body.dataset.screen === "paused";
   const canPause = () => ["tutorial", "playing", "finished", "paused"].includes(body.dataset.screen);
@@ -445,6 +537,11 @@
       if (!touch) return escape << 8;
       if (portrait.matches) return (1 << 16) | (1 << 17);
       const screen = body.dataset.screen;
+      if (leveling && screen === "tutorial") {
+        pressed = 0;
+        return (escape << 8) | (1 << 16);
+      }
+      if (screen === "tutorial" && (pressed & 32)) nextLesson();
       const active = screen === "tutorial" || screen === "playing";
       const balance = active ? tilt.read() : 0;
       const lean = active ? tilt.edge : 0;
@@ -470,14 +567,20 @@
       if (screen === "paused") {
         status.textContent = tilt.sample === null
           ? "No tilt signal. Check motion permissions."
-          : "Hold your phone at rest to recalibrate.";
+          : "Hold your phone the way you want to play, then tap Set balance.";
       } else if (previous !== "paused" && (screen === "tutorial" || screen === "playing")) {
         tilt.calibrate();
       }
       body.dataset.screen = screen;
+      if (screen !== "paused" && !(screen === "tutorial" && previous === "paused")) {
+        inLessons = screen === "tutorial";
+        lesson = 0;
+        setLeveling(inLessons);
+        showLesson();
+      }
       intro.querySelector("span").textContent = screen === "title" ? "Tap to start" : "Tap to continue";
       fit();
-      if (screen !== previous && (screen === "tutorial" || screen === "playing") && previous !== "paused") {
+      if (screen === "playing" && previous !== "playing" && previous !== "paused") {
         body.classList.add("teach");
         setTimeout(() => body.classList.remove("teach"), 3500);
       }
@@ -507,8 +610,7 @@
       fit();
     },
     calibrate() {
-      tilt.calibrate();
-      return tilt.neutral !== null;
+      return tilt.setLevel();
     },
     showHint,
     fit

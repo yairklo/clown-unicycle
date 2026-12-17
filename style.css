@@ -87,7 +87,7 @@ button * { pointer-events: none; }
 }
 
 #intro, #enable-tilt, #pad, #next, #resume, #recalibrate, #tilt-status,
-#paused, #rotate, #zones, #game-meter, #edit-bar[hidden], .touch #keyboard-hint { display: none; }
+#paused, #rotate, #lesson, #level-card, #zones, #game-meter, #edit-bar[hidden], .touch #keyboard-hint { display: none; }
 .touch[data-screen="title"]:not(.needs-permission) #intro,
 .touch[data-screen="story"] #intro,
 .touch[data-screen="title"].needs-permission #enable-tilt {
@@ -151,7 +151,7 @@ button * { pointer-events: none; }
 #pad #next { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); }
 .touch[data-screen="tutorial"] #next { display: flex; padding: .3em .6em; }
 .editing #next { display: none !important; }
-.touch:not([data-scheme="buttons"]) #pad .disc:not(#pause),
+.touch:not([data-scheme="buttons"]) #pad .disc:not(#pause):not(#level),
 .touch[data-jumps="right"] #jump-left, .touch[data-jumps="left"] #jump-right { display: none; }
 .touch #page-controls { flex-direction: column; }
 
@@ -186,6 +186,64 @@ button * { pointer-events: none; }
   height: clamp(44px, 11vmin, 62px);
 }
 #pause svg { width: 55%; height: 55%; }
+#level {
+  width: clamp(44px, 11vmin, 62px);
+  height: clamp(44px, 11vmin, 62px);
+  --rim: var(--gold);
+}
+#level svg { width: 66%; height: 66%; }
+#level span {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  width: 60px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  text-shadow: 0 1px 3px #121118, 0 0 6px #121118;
+}
+#level.done { background: var(--gold); color: var(--ink); }
+#level.done span { color: var(--gold); }
+
+/* ---- Marking the balance point, before the tutorial ---- */
+.touch.leveling[data-screen="tutorial"] #level-card { display: flex; gap: 1.6vh; background: #18171b; text-align: center; }
+.leveling[data-screen="tutorial"] #pad, .leveling[data-screen="tutorial"] #lesson,
+.leveling[data-screen="tutorial"] #game-meter { visibility: hidden; }
+.leveling[data-screen="tutorial"] #zones { display: none !important; }
+#level-card h1 { margin: 0; font-size: clamp(24px, 8vh, 44px); }
+#level-card svg { width: min(52vh, 300px); flex: 0 1 auto; min-height: 0; overflow: visible; color: var(--paper); }
+#level-phone { transform-origin: 120px 55px; }
+.level-done #level-phone { color: var(--gold); transition: transform .25s ease-out; }
+#level-text { max-width: 30em; font-size: clamp(15px, 4.6vh, 21px) !important; }
+.level-done #level-text { color: var(--gold); font-weight: bold; }
+#set-level { background: var(--gold); color: var(--ink); padding: .65em 1.6em; font-size: clamp(18px, 5.4vh, 24px); }
+#set-level::before, #set-level::after { color: var(--ink); }
+#level-note { font-size: clamp(12px, 3.5vh, 15px) !important; opacity: .8; }
+.level-done #set-level, .level-done #level-note { visibility: hidden; }
+
+/* ---- Tutorial text ---- */
+#stage { container-type: size; }
+.touch.lessons #lesson {
+  position: absolute;
+  top: 10.5%;
+  left: 17%;
+  right: 17%;
+  height: 14.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1em;
+  border-radius: 10px;
+  background: #222124;
+  color: var(--paper);
+  font-size: 18px;
+  font-size: clamp(13px, 2.75cqw, 30px);
+  text-align: center;
+}
+.touch.lessons.panel-open #lesson { font-size: clamp(11px, 2.75cqw, 30px); }
 
 .curtain {
   position: absolute;
@@ -211,7 +269,7 @@ button * { pointer-events: none; }
 
 @media (orientation: portrait) {
   .touch #rotate { display: flex; }
-  .touch #pad, .touch #stage, .touch #paused, .touch #zones, .touch #settings,
+  .touch #pad, .touch #stage, .touch #paused, .touch #level-card, .touch #zones, .touch #settings,
   .touch #edit-bar, .touch #countdown, .touch #game-meter { visibility: hidden !important; }
 }
 
@@ -277,8 +335,18 @@ button * { pointer-events: none; }
   white-space: nowrap;
 }
 body:not([data-scheme="swipe"]) #zones #swipe-hint { display: none; }
-[data-screen="tutorial"] #zones #swipe-hint { opacity: 1; }
-[data-screen="tutorial"] #zones #zone-left, [data-screen="tutorial"] #zones #zone-right { opacity: .6; }
+
+/* Each tutorial step points only at what it teaches. */
+[data-lesson="ride"] #zones #zone-left, [data-lesson="ride"] #zones #zone-right,
+[data-lesson="both"] #zones #zone-left, [data-lesson="both"] #zones #zone-right { opacity: 1; }
+[data-lesson="ride"] #zone-left { background: linear-gradient(90deg, #ef646059, transparent 60%); }
+[data-lesson="ride"] #zone-right { background: linear-gradient(270deg, #ef646059, transparent 60%); }
+[data-lesson="jump"] #zones #zone-jump, [data-lesson="jump"] #zones #zone-line { opacity: 1; }
+[data-lesson="jump"] #zones #zone-jump { justify-content: flex-end; padding-bottom: 8px; background: #ffca5426; }
+#zones #swipe-arrow { display: none; left: 75%; top: 45%; width: 56px; height: 56px; margin-left: -28px; color: var(--gold); }
+[data-scheme="swipe"][data-lesson="jump"] #zones #swipe-arrow { display: block; opacity: 1; animation: flick-up 1.3s ease-out infinite; }
+@keyframes flick-up { 0% { transform: translateY(40px); opacity: 0; } 25% { opacity: 1; } 70% { transform: translateY(-40px); opacity: 1; } 100% { transform: translateY(-50px); opacity: 0; } }
+[data-lesson="ride"] #left, [data-lesson="ride"] #right, [data-lesson="jump"] .jump { opacity: 1; box-shadow: 0 0 0 5px var(--gold), 0 0 24px var(--gold); }
 
 /* On entering a level, in the bar and in the editor: unmistakable. */
 .teach #zones > *, .panel-open #zones > *, .editing #zones > * { opacity: 1 !important; }
@@ -460,4 +528,4 @@ body:not([data-scheme="swipe"]) #zones #swipe-hint { display: none; }
 }
 .switch[aria-checked="true"] { background: #b98418; }
 .switch[aria-checked="true"]::before { transform: translateX(20px); }
-@media (prefers-reduced-motion: reduce) { #zones > *, .switch::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { [data-lesson="jump"] #zones #swipe-arrow { animation: none !important; } #zones > *, .switch::before { transition: none; } }
