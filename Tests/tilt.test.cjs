@@ -65,3 +65,19 @@ test("small movements and spikes stay neutral, sustained lean holds until releas
   assert.equal(poll(-4), LEFT);
   assert.equal(poll(-2), 0);
 });
+
+test("a chosen balance point ignores the tap's nudge and outlives a reset and a new level", () => {
+  const { tilt, poll } = phone(90);
+  assert.equal(tilt.setLevel(), false);
+  for (let i = 0; i < 20; i++) poll(20, 20);
+  tilt.update({ beta: 32 });
+  assert.equal(tilt.setLevel(), true);
+  assert.ok(Math.abs(tilt.neutral - 20) < 0.01);
+  assert.equal(poll(20), 0);
+  assert.equal(poll(30), RIGHT);
+  tilt.calibrate();
+  assert.equal(poll(20), 0);
+  tilt.reset();
+  assert.equal(poll(10), LEFT);
+  assert.equal(poll(20), 0);
+});
