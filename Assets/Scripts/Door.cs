@@ -15,7 +15,7 @@ public class Door : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKey(KeyCode.Alpha9))
+        if (VirtualKeys.GetKey(KeyCode.Alpha9))
         {
             gameObject.SetActive(false);
         }

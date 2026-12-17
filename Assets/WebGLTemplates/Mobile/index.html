@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#222124">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="More than a Clown">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <title>More Than a Clown</title>
+  <meta name="description" content="Victor the clown quits the circus for the business world, still on his unicycle. A hard, frustrating balance game for people who love them. Free in your browser, on phone or computer.">
+  <!-- Link preview on Facebook, WhatsApp and others. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yairklo.github.io/clown-unicycle/">
+  <meta property="og:title" content="More Than a Clown">
+  <meta property="og:description" content="Victor the clown quits the circus for the business world, still on his unicycle. A hard, frustrating balance game for people who love them. Free in your browser, on phone or computer.">
+  <meta property="og:image" content="https://yairklo.github.io/clown-unicycle/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A clown tipping over on a unicycle in a circus tent">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <path id="arrow" d="M4 20 21 4v9h14v14H21v9Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/>
+    </defs>
+  </svg>
+  <main id="safe">
+    <div id="stage">
+      <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" tabindex="-1"></canvas>
+      <button id="intro" data-key="32"><span class="ticket"></span><small></small></button>
+      <button id="enable-tilt"><span class="ticket">Tap to enable tilt</span></button>
+      <!-- Covers the tutorial text inside the Unity scene, which doesn't know the touch scheme. -->
+      <div id="lesson" role="status"></div>
+    </div>
+
+    <!-- Whole-screen touch input for the zone and swipe schemes. -->
+    <div id="zones" aria-hidden="true">
+      <div id="zone-jump"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>Jump</div>
+      <div id="zone-left"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg>Left</div>
+      <div id="zone-right"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(180 20 20)"/></svg>Right</div>
+      <div id="swipe-hint">Flick up anywhere to jump</div>
+      <svg id="swipe-arrow" viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>
+      <div id="zone-line"><span>Drag the line</span></div>
+    </div>
+
+    <div id="pad">
+      <button id="left" class="disc" data-key="1" aria-label="Move left"><svg viewBox="0 0 40 40"><use href="#arrow"/></svg>Left</button>
+      <button id="right" class="disc" data-key="2" aria-label="Move right"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(180 20 20)"/></svg>Right</button>
+      <button id="jump-left" class="disc jump" data-key="16"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>Jump</button>
+      <button id="jump-right" class="disc jump" data-key="16"><svg viewBox="0 0 40 40"><use href="#arrow" transform="rotate(90 20 20)"/></svg>Jump</button>
+      <button id="pause" class="disc" data-key="64" aria-label="Pause">
+        <svg viewBox="0 0 40 40" fill="currentColor"><rect x="6" y="4" width="10" height="32" rx="2"/><rect x="24" y="4" width="10" height="32" rx="2"/></svg>
+      </button>
+      <button id="level" class="disc" type="button" aria-label="Set balance">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 20h7m20 0h7M20 3v5"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="2.5" fill="currentColor" stroke="none"/></svg>
+        <span>Set balance</span>
+      </button>
+      <button id="next" class="ticket" data-key="32">Next</button>
+    </div>
+    <button id="game-meter" class="meter" type="button" aria-label="Set balance"></button>
+
+    <!-- First thing a phone player does: mark how they hold the phone. -->
+    <section id="level-card" class="curtain" aria-labelledby="level-title">
+      <h1 id="level-title">Set your balance</h1>
+      <svg viewBox="0 0 240 110" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 55h224" stroke="#fff7e8" stroke-width="2" stroke-dasharray="5 7" opacity=".6"/>
+        <g id="level-phone"><rect x="66" y="26" width="108" height="58" rx="10" fill="#222124" stroke="currentColor" stroke-width="5"/><path d="M120 69V43m-9 9 9-9 9 9" stroke="currentColor" stroke-width="4"/></g>
+      </svg>
+      <p id="level-text"></p>
+      <button id="set-level" class="ticket" type="button">Set balance</button>
+      <p id="level-note">Feels off later? Tap Set balance at the top right.</p>
+    </section>
+
+    <div id="paused" class="curtain">
+      <h1>Paused</h1>
+      <button id="resume" class="ticket" data-key="64">Resume</button>
+      <button id="recalibrate" class="ticket">Set balance</button>
+      <button id="open-settings" class="ticket" type="button">Settings</button>
+      <p id="tilt-status" role="status"></p>
+      <p id="keyboard-hint">Press Esc to resume</p>
+    </div>
+    <div id="loading" class="curtain" role="status">
+      <h1>More than a Clown</h1>
+      <progress max="1" value="0"></progress>
+    </div>
+    <div id="rotate" class="curtain" role="status">
+      <svg viewBox="0 0 112 96" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="8" width="45" height="77" rx="7" opacity=".4"/>
+        <rect x="24" y="41" width="79" height="46" rx="7" fill="#222124"/>
+        <path d="M92 60v8M67 9q21 0 21 20l-8-6m8 6 7-8" stroke="#ffca54"/>
+      </svg>
+      <h1>Rotate your phone</h1>
+      <p>Play in landscape to keep your balance.</p>
+    </div>
+    <div id="page-controls">
+      <button id="touch-toggle" type="button" aria-label="Touch controls" aria-pressed="false" aria-controls="pad">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 9a5 5 0 1 1 10 0"/>
+          <path d="M8.5 14V7a1.5 1.5 0 0 1 3 0v5l6 1.5a3 3 0 0 1 2.2 3.4L19 21H9l-5-6a1.7 1.7 0 0 1 2.3-2.4Z"/>
+        </svg>
+      </button>
+      <button id="fullscreen-toggle" type="button" aria-label="Fullscreen" title="Enter fullscreen" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+          <path class="shrink" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
+        </svg>
+      </button>
+      <button id="settings-toggle" type="button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9m5 0h2M4 12h2m5 0h9M4 17h7m5 0h4"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="12" r="2.3"/><circle cx="13.5" cy="17" r="2.3"/>
+        </svg>
+      </button>
+    </div>
+    <div id="fullscreen-hint" role="status"></div>
+    <div id="countdown" role="status"></div>
+    <div id="edit-bar"></div>
+  </main>
+  <aside id="settings" aria-label="Settings" hidden></aside>
+
+  <script src="settings.js?v=5"></script>
+  <script src="tilt.js?v=5"></script>
+  <script src="controls.js?v=5"></script>
+  <script src="panel.js?v=5"></script>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const loading = document.getElementById("loading");
+    const progress = loading.querySelector("progress");
+    const build = "Build/";
+    const config = {
+      dataUrl: build + "{{{ DATA_FILENAME }}}",
+      frameworkUrl: build + "{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: build + "{{{ CODE_FILENAME }}}",
+#if MEMORY_FILENAME
+      memoryUrl: build + "{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: build + "{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      matchWebGLToCanvasSize: true,
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    };
+
+    function failed(error) {
+      console.error(error);
+      loading.textContent = "Unable to load the game. Reload the page to try again.";
+    }
+
+    const loader = document.createElement("script");
+    loader.src = build + "{{{ LOADER_FILENAME }}}";
+    loader.onerror = failed;
+    loader.onload = function () {
+      createUnityInstance(canvas, config, value => progress.value = value)
+        .then(() => {
+          loading.remove();
+          canvas.focus({ preventScroll: true });
+        })
+        .catch(failed);
+    };
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>

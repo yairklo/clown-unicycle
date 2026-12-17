@@ -133,9 +133,9 @@ public class NewKiller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!isDead & (Input.GetKeyDown(KeyCode.A) | Input.GetKeyDown(KeyCode.D) |
-            Input.GetKeyDown(KeyCode.LeftArrow) | Input.GetKeyDown(KeyCode.W) |
-            Input.GetKeyDown(KeyCode.RightArrow)))
+        if (!isDead & (VirtualKeys.GetKeyDown(KeyCode.A) | VirtualKeys.GetKeyDown(KeyCode.D) |
+            VirtualKeys.GetKeyDown(KeyCode.LeftArrow) | VirtualKeys.GetKeyDown(KeyCode.W) |
+            VirtualKeys.GetKeyDown(KeyCode.RightArrow)))
         {
             if (isFrozen)
             { 

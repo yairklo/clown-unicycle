@@ -51,7 +51,7 @@ public class WheelControl : MonoBehaviour
         {
             return;
         }
-        if (Input.GetKeyDown(KeyCode.W) & !_jumpMode)
+        if (VirtualKeys.GetKeyDown(KeyCode.W) & !_jumpMode)
         {
             //SOUND
             jumpSoundEffect.Play();
@@ -86,7 +86,7 @@ public class WheelControl : MonoBehaviour
             //basket.velocity += Vector2.up * (3 * _jumpSpeed);
         }
 
-        if (Input.GetKey(KeyCode.D) & !_jumpMode & !Input.GetKey(KeyCode.A))
+        if (VirtualKeys.GetKey(KeyCode.D) & !_jumpMode & !VirtualKeys.GetKey(KeyCode.A))
         {
             _forceDirection = 1;
             /*if (_direction != FaceDirection.Right & !clownControl.ClownInJump())
@@ -98,7 +98,7 @@ public class WheelControl : MonoBehaviour
             }*/
         }
 
-        if (Input.GetKey(KeyCode.A) & !_jumpMode & !Input.GetKey(KeyCode.D))
+        if (VirtualKeys.GetKey(KeyCode.A) & !_jumpMode & !VirtualKeys.GetKey(KeyCode.D))
         {
             _forceDirection = -1;
             /*if (_direction != FaceDirection.Left  & !clownControl.ClownInJump())
